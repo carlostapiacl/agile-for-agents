@@ -10,23 +10,36 @@
   --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#169C8C; --g3:#C8326E; --g4:#2E9B4E;
   --outcome:#0E8FB8; --learn:#17A2B8; --fail:#D64545; --ok:#2E9B4E; --warn:#E8A317; --feedback:#8E44AD;
   --ease:cubic-bezier(.16,1,.3,1);
+  --link:#2F6FD0; --btn:#1B2233; --btn-ink:#FFFFFF; --seg:#E6EAF2; --hover:#F0F2F7; --soft:#F7F9FC;
+  --thead:#EEF1F7; --colon:#F3F5FA; --band:#F7F9FC; --lane2:#FBFCFE; --line2:#EEF1F6; --nodeline:#C9D6F0;
+  --arrow:#8A93A6; --fbbg:#F3EEFB; --failbg:#FDECEC; --failink:#B83232; --outcome-ink:#0B6F8F; --exec-ink:#B5650C;
+  --warnbg:#FFF4E6; --okbg:#EAF6EE; --exec-ink2:#9A5208; --ok-ink:#1F7A3A; --fb-ink:#7A3A99; --arrow2:#C3CAD8;
+  --shadow:#1b2233; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0E1219; --ink:#E6EAF2; --dim:#A9B2C3; --faint:#8E98AB; --line:#2B3343; --card:#161B25;
+  --link:#86AEF7; --btn:#E6EAF2; --btn-ink:#0E1219; --seg:#232A37; --hover:#232A37; --soft:#1B212C;
+  --thead:#1E2430; --colon:#1B212C; --band:#121720; --lane2:#191E29; --line2:#242B38; --nodeline:#3A5585;
+  --arrow:#7D879A; --fbbg:#2B2340; --failbg:#3A1D21; --failink:#FF9A9A; --outcome-ink:#6BD0EE; --exec-ink:#F4AB60;
+  --warnbg:#33240F; --okbg:#15301F; --exec-ink2:#F4AB60; --ok-ink:#7FD9A0; --fb-ink:#C99BE6; --arrow2:#4A5366;
+  --shadow:#000000; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 .tablewrap{overflow-x:auto;border-radius:14px}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 ::selection{background:#2F6FD033}
-a{color:var(--g0);text-underline-offset:2px}
+a{color:var(--link);text-underline-offset:2px}
 :focus-visible{outline:3px solid var(--g0);outline-offset:2px}
 header{max-width:1440px;margin:0 auto;padding:18px 24px 10px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between}
 h1{margin:0;font-size:26px;letter-spacing:-.01em;line-height:1.2}
 h1 small{display:block;font-size:14px;font-weight:600;color:var(--dim);margin-top:4px}
 .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.seg{display:inline-flex;background:#E6EAF2;border-radius:999px;padding:3px}
+.seg{display:inline-flex;background:var(--seg);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;color:var(--dim);border-radius:999px;padding:6px 16px;font:600 14px system-ui;cursor:pointer;transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #1b223326}
 .seg-label{font-size:13px;color:var(--dim)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font:600 14px system-ui;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:8px 16px;font:600 14px system-ui;text-decoration:none}
 .btn svg{width:14px;height:14px}
 main{padding:0 20px 40px}
 .stage{max-width:1440px;margin:0 auto 28px;background:var(--card);border-radius:18px;box-shadow:0 1px 2px #1b22330f,0 12px 32px #1b22330d;overflow:hidden}
@@ -42,10 +55,10 @@ main{padding:0 20px 40px}
 .flowdash{stroke-dasharray:0 16;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){.flowdash{animation:none;display:none}.mover,.flowpath{transition:none}}
-.example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid #EEF1F6;font-size:14px;color:var(--dim)}
+.example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid var(--line2);font-size:14px;color:var(--dim)}
 .example b{color:var(--ink)}
 .example .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
-.example .bar{width:160px;height:8px;border-radius:6px;background:#E6EAF2;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.example .bar{width:160px;height:8px;border-radius:6px;background:var(--seg);overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
 .example .bar i{display:block;height:100%;background:var(--warn);border-radius:6px;transition:width .7s var(--ease)}
 .example .pill{color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .example .hint{margin-left:auto;font-size:13px;color:var(--faint)}
@@ -57,7 +70,7 @@ aside .chip{width:14px;height:14px;border-radius:4px;margin-top:8px;flex:none}
 aside h2{margin:0;font-size:21px;line-height:1.25}
 aside .sub{color:var(--dim);font-size:13px;margin-top:2px}
 aside .close{margin-left:auto;border:0;background:none;width:36px;height:36px;border-radius:10px;cursor:pointer;color:var(--dim);display:grid;place-items:center}
-aside .close:hover{background:#F0F2F7}
+aside .close:hover{background:var(--hover)}
 aside .body{padding:16px 24px 28px;overflow:auto}
 aside .body h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:18px 0 6px}
 aside .body ul{margin:0;padding-left:18px}
@@ -65,7 +78,7 @@ aside .body li{margin:3px 0}
 .who{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .who div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
 .who div b{display:block;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
-.who div.on{border-color:var(--ink);background:#F0F2F7}
+.who div.on{border-color:var(--ink);background:var(--hover)}
 /* sections */
 section{max-width:1240px;margin:0 auto 36px}
 section>h2{font-size:22px;margin:0 0 4px}
@@ -87,9 +100,9 @@ details ol{margin:10px 0 0;padding-left:22px;columns:2 380px;column-gap:36px}
 details li{break-inside:avoid;margin:0 0 8px}
 table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:14px;overflow:hidden}
 .matrix th,.matrix td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
-.matrix thead th{background:#EEF1F7;font-size:13px}
-.matrix thead th.col-on{background:var(--ink);color:#fff}
-.matrix td.col-on{background:#F3F5FA;font-weight:600}
+.matrix thead th{background:var(--thead);font-size:13px}
+.matrix thead th.col-on{background:var(--btn);color:var(--btn-ink)}
+.matrix td.col-on{background:var(--colon);font-weight:600}
 .matrix th[scope=row]{white-space:nowrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:baseline}
 .ic{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:6px}
@@ -107,11 +120,23 @@ table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var
 .role .commit{color:var(--ink);font-size:13px;margin-top:4px;font-weight:600}
 .role .never{color:var(--fail);font-size:13px;margin-top:4px}
 .anti{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
-.anti div{background:#F7F9FC;border-radius:12px;padding:12px 14px;font-size:14px}
+.anti div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
 .anti b{color:var(--fail)}
 .anti em{font-style:normal;color:var(--ok);font-weight:600}
 footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-size:13px}
+#ah path,#ahd path{fill:var(--arrow)}
+.top-tools{display:inline-flex;gap:8px;align-items:center}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13px system-ui;text-decoration:none;cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.icon-btn svg{width:16px;height:16px}
+:root[data-theme="dark"] .theme-sun{display:none}
+:root:not([data-theme="dark"]) .theme-moon{display:none}
 </style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("afa-theme")}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
 </head>
 <body>
 
@@ -124,6 +149,10 @@ footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-s
       <button data-risk="medium" aria-pressed="true">Medio</button>
       <button data-risk="high">Alto</button>
     </div>
+    <span class="top-tools">
+      <a class="icon-btn" href="/*OTHER_LANG*/index.html" hreflang="/*OTHER_CODE*/" lang="/*OTHER_CODE*/" data-lang-link>/*OTHER_LABEL*/</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro"><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></g></svg></button>
+    </span>
     <a class="btn" href="play.html"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Ver un caso paso a paso</a>
   </div>
 </header>
@@ -416,9 +445,19 @@ const ANTI = [
 ];
 
 /* ---------- svg helpers ---------- */
+// Neutral colours follow the theme: drawn through CSS variables, except white text on a coloured shape.
+const THEMED = { "#FFF": "--card", "#FFFFFF": "--card", "#F7F9FC": "--band", "#FBFCFE": "--lane2", "#EEF1F6": "--line2",
+  "#C9D6F0": "--nodeline", "#8A93A6": "--arrow", "#F3EEFB": "--fbbg", "#E3E7EF": "--line", "#D6DBE6": "--line",
+  "#FDECEC": "--failbg", "#B83232": "--failink", "#1B2233": "--ink", "#5A6478": "--dim", "#667085": "--faint",
+  "#0B6F8F": "--outcome-ink", "#B5650C": "--exec-ink",
+  "#FFF4E6": "--warnbg", "#EAF6EE": "--okbg", "#9A5208": "--exec-ink2", "#1F7A3A": "--ok-ink", "#7A3A99": "--fb-ink", "#C3CAD8": "--arrow2" };
 function el(tag, attrs = {}, parent) {
   const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const [k, v] of Object.entries(attrs)) {
+    const themed = (k === "fill" || k === "stroke") && THEMED[String(v).toUpperCase()];
+    if (themed && !(tag === "text" && /^#fff(fff)?$/i.test(v))) e.style.setProperty(k, `var(${themed})`);
+    else e.setAttribute(k, v);
+  }
   if (parent) parent.appendChild(e);
   return e;
 }
@@ -684,10 +723,10 @@ function updateNodes() {
     }
   });
   const shape = movers.outcome.querySelector("[data-shape]");
-  shape.setAttribute("fill", risk === "low" ? "#fff" : "#0E8FB8");
+  shape.style.fill = risk === "low" ? "var(--card)" : "#0E8FB8";
   shape.setAttribute("stroke", risk === "low" ? "#0E8FB8" : "none");
   shape.setAttribute("stroke-dasharray", risk === "low" ? "5 4" : "");
-  movers.outcome.querySelectorAll("text")[0].setAttribute("fill", risk === "low" ? "#0B6F8F" : "#fff");
+  movers.outcome.querySelectorAll("text")[0].style.fill = risk === "low" ? "var(--outcome-ink)" : "#fff";
 }
 
 drawBackdrop();
@@ -834,6 +873,13 @@ document.getElementById("anti").innerHTML = ANTI.map(([a, b, c]) => `<div><b>${a
 document.querySelectorAll(".seg button[data-risk]").forEach(b => b.onclick = () => { risk = b.dataset.risk; render(); });
 
 render();
+</script>
+<script>
+document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("afa-theme", t); } catch (e) {}
+}));
 </script>
 </body>
 </html>

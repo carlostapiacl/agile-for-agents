@@ -23,8 +23,8 @@ and the agents' adoption reviews) is kept in a separate repository.
 | If you want to | Read |
 |---|---|
 | Understand the idea in two minutes | [Manifesto](MANIFESTO.md) · [en español](MANIFESTO.es.md) |
-| See it as one picture | [visual/index.html](visual/index.html): interactive process map (open in a browser) |
-| Watch it run, step by step | [visual/play.html](visual/play.html): one objective from first line to production incident and back |
+| See it as one picture | [Interactive process map](https://carlostapiacl.github.io/agile-for-agents/) ([en español](https://carlostapiacl.github.io/agile-for-agents/es/)); source in [docs/](docs/index.html) |
+| Watch it run, step by step | [Step-by-step player](https://carlostapiacl.github.io/agile-for-agents/play.html): one objective from first line to production incident and back |
 | Use the method with a team | [The method](method/README.md), then [adoption](method/09-adoption.md) |
 | Write your first intent | [Intent template](spec/examples/intent.yaml) |
 | Build tooling for it | [Specification overview](spec/README.md): core, runtime, schemas, conformance classes; then the [conformance vectors](conformance/README.md) |
@@ -64,7 +64,8 @@ tests/                          reference tests: each negative core or runtime c
                                 that denies it (the conformance vectors are exported from them); binding tests
                                 check round trips and formats
 decisions/                      enhancement proposals (AEPs): every normative change and why
-visual/                         process map and step-by-step player; built by scripts/build_visual.py
+visual/                         templates of the website (process map and step-by-step player) and its English dictionary
+docs/                           the website, in English and Spanish, built by scripts/build_visual.py and served by GitHub Pages
 scripts/                        check.sh (local verification), export_vectors.py, build_visual.py
 LICENSE, LICENSE-SPEC           Apache-2.0 for code, schemas and vectors; CC-BY-4.0 for text
 ```

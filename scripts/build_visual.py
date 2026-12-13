@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
-"""Build the visual pages from their templates.
+"""Build the website from the visual templates.
 
-visual/template.html      -> visual/index.html  (process map; embeds spec/examples/*.json)
-visual/play-template.html -> visual/play.html   (step-by-step scenario; embeds real core evaluator decisions)
+visual/template.html      -> docs/index.html, docs/es/index.html  (process map; embeds spec/examples/*.json)
+visual/play-template.html -> docs/play.html, docs/es/play.html    (step-by-step scenario; real core decisions)
+
+The templates are written in Spanish. The English pages, at the root of the site, apply the exact
+replacements in visual/i18n/en.json, longest first; the build fails if a replacement no longer matches
+its template or if common Spanish words remain in an English page. docs/ is served by GitHub Pages.
 """
 import copy
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference"))
 from validate import judged, load, validate  # noqa: E402
 
+SITE = ROOT / "docs"
+REPO = "https://github.com/carlostapiacl/agile-for-agents/blob/main/"
+LANGS = {  # code: (folder under docs/, html lang, link to the other language, its code and label)
+    "en": ("", "en", "es/", "es", "ES"),
+    "es": ("es/", "es", "../", "en", "EN"),
+}
+SPANISH = re.compile(r"\b(los|las|una|para|que|del|con|está|qué|cómo|también|pero|sobre|desde|según|cuando|sin|hasta)\b"
+                     r"|ción\b")
 EXAMPLES = {"low": "low-risk.json", "medium": "medium-risk-waiver.json", "high": "high-risk.json"}
 
 
@@ -97,11 +110,38 @@ def bind(bundle):
                  subject=judged(w["gate"], bundle))
 
 
+def translate(template, text):
+    pairs = json.loads((ROOT / "visual" / "i18n" / "en.json").read_text(encoding="utf-8"))[template]
+    for es, en in sorted(pairs, key=lambda p: -len(p[0])):
+        assert es in text, f"visual/i18n/en.json: {es!r} no longer appears in {template}"
+        text = text.replace(es, en)
+    return text
+
+
+def visible_spanish(text, payload):
+    """Lines of an English page that still read as Spanish, outside the embedded data and the CSS."""
+    text = text.replace(payload, "")
+    text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
+    return [line.strip()[:120] for line in text.splitlines() if SPANISH.search(line)]
+
+
 def embed(template, marker, data, target):
-    text = (ROOT / "visual" / template).read_text(encoding="utf-8")
-    assert text.count(marker) == 1, f"{template} must contain {marker} once"
+    source = (ROOT / "visual" / template).read_text(encoding="utf-8")
+    assert source.count(marker) == 1, f"{template} must contain {marker} once"
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    (ROOT / "visual" / target).write_text(text.replace(marker, payload), encoding="utf-8")
+    for code, (folder, lang, other, other_code, other_label) in LANGS.items():
+        text = translate(template, source) if code == "en" else source
+        text = text.replace('<html lang="es">', f'<html lang="{lang}">')
+        text = re.sub(r'href="\.\./([^"]+)"', lambda m: f'href="{REPO}{m.group(1)}"', text)
+        text = text.replace("/*OTHER_LANG*/", other).replace("/*OTHER_CODE*/", other_code)
+        text = text.replace("/*OTHER_LABEL*/", other_label)
+        text = text.replace(marker, payload)
+        if code == "en":
+            left = visible_spanish(text, payload)
+            assert not left, f"{template}: Spanish left in the English page:\n  " + "\n  ".join(left[:15])
+        out = SITE / folder / target
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
 
 
 def main():
@@ -116,7 +156,7 @@ def main():
         got = r["decision"] if r["decision"] == "accept" else r["requirement"]
         assert got == want, f"scenario bundle {name}: expected {want}, core evaluator said {r}"
     embed("play-template.html", "/*VALIDATIONS*/null", results, "play.html")
-    print("visual/index.html and visual/play.html built; scenario decisions:",
+    print("docs/ built (en at the root, es under es/); scenario decisions:",
           ", ".join(f"{n}={expected[n]}" for n in expected))
 
 

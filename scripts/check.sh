@@ -28,10 +28,10 @@ else
 fi
 fi
 
-echo "== visual"
+echo "== website"
 python3 scripts/build_visual.py >/dev/null
 stale=0
-for page in visual/index.html visual/play.html; do
+for page in docs/index.html docs/play.html docs/es/index.html docs/es/play.html; do
   if git diff --quiet -- "$page" 2>/dev/null; then
     echo "$page up to date"
   else

@@ -1,0 +1,2914 @@
+{
+ "template.html": [
+  [
+   ", contra cualquier implementación que se llame por línea de comandos. Una segunda implementación, escrita solo desde el texto, ya los corre. Las reglas se aplicaron en sombra, en solo lectura, sobre los registros de un equipo de agentes real (895 tareas aceptadas): sirve para ver qué falta registrar, no para medir si el método funciona mejor. Eso pide un experimento controlado, que todavía no existe.",
+   " against any implementation callable from the command line. A second implementation, written from the specification alone, already runs the vectors. The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run."
+  ],
+  [
+   "Un intent avanza de izquierda a derecha por cinco gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), producción y outcome review. Cada gate está en el carril de quien lo decide: personas, agentes o sistema; el nivel de riesgo lo cambia. Arriba, el objetivo y la capability que recibe las señales de producción; abajo, lo que queda escrito en cada etapa.",
+   "An intent moves left to right through five gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), production and outcome review. Each gate appears in the lane of its decision-maker, whether a person, an agent or the system. The risk tier determines who decides. The objective and the capability that receives production signals are shown above, and the records created at each stage are shown below."
+  ],
+  [
+   "Autoridad, scope, presupuesto y sandbox, aplicados en cada acción del agente. El control plane deja un decision log: el plan aprobado que corre, la reserva antes de cada intento, cada acción permitida o negada (tras una negación el intento se detiene), el orden de dependencias y el costo liquidado desde el registro del proveedor, sin pasar de lo reservado.",
+   "Authority, scope, budget and sandbox limits are enforced on every agent action. The control plane records the approved plan it runs, the reservation before each attempt, each allowed or denied action (a denial ends the attempt), the dependency order and the settled cost from the provider's records. The settled cost cannot exceed the reservation."
+  ],
+  [
+   "Se comprometen en G0 con su digest; las guarda alguien que no produce, en un lugar al que ningún grant (del intent ni de un work unit) llega; G3 corre esa suite y todas sus pruebas. Cada una tiene que fallar en la base; las que se escriben después de ver el cambio son hallazgos: pueden rechazar, nunca aceptar.",
+   "The hidden checks are committed at G0 by their digest and held by someone outside production, where no intent or work unit grant can reach them. G3 runs that suite and all its checks. Each must fail on the base. Checks written after seeing the change are exploratory findings and can only deny acceptance."
+  ],
+  [
+   "Con la prueba de enforcement: una acción que el runtime debe negar junto a una que debe dejar pasar, mirada por un testigo que el runtime no puede escribir. El protocolo está definido; todavía no se corrió contra ningún runtime.",
+   "The enforcement test pairs an action the runtime must deny with one it must allow. A witness the runtime cannot write to observes them. The protocol is defined and has yet to be run against a runtime."
+  ],
+  [
+   "Guarda el estado, agenda el plan, emite y angosta grants, aplica guardrails en cada acción, escribe el decision log, lo cuadra con el ledger y rechaza transiciones ilegales. Es lo único que mueve un intent entre estados.",
+   "Keeps state, schedules the plan, issues and narrows grants, enforces guardrails on every action, writes the decision log, reconciles it with the ledger and denies invalid transitions. Only the control plane can move an intent between states."
+  ],
+  [
+   "Solo por decisión de una persona que no planificó ni produjo el trabajo. Tras un intento abortado, esa decisión queda como un resume en el decision log antes del intento siguiente (R06). Los agentes no deciden seguir.",
+   "A person who did not plan or produce the work must decide. After an aborted attempt, the decision is recorded as a resume event in the decision log before the next attempt (R06)."
+  ],
+  [
+   "Digest que corría → release log (G4) → intents candidatos de ese release → triage → capability atribuida → objetivo. Encontrar los candidatos es una consulta, no arqueología; atribuir es una decisión.",
+   "Deployed digest → release log (G4) → candidate intents in that release → triage → attributed capability → objective. A lookup identifies the candidates. Attribution requires a decision."
+  ],
+  [
+   "Una revisión nueva del intent vence toda la evidencia; un cambio del plan vence G1; un commit nuevo, un rebase u otro lockfile vencen la evidencia sobre el subject. Evidencia vieja cuenta como faltante.",
+   "A new intent revision expires all evidence. A plan change expires G1 evidence. A new commit, a rebase or a different lockfile expires evidence on the subject. Stale evidence counts as missing."
+  ],
+  [
+   "Nadie acepta lo suyo: ni quien produjo ni quien planificó decide G0, G2, G3 ni un waiver; quien planifica nunca aprueba su plan, y desde riesgo medio tampoco quien produce; en alto, G3 es una persona.",
+   "Contributors cannot decide G0, G2, G3 or a waiver. The planner cannot approve their own plan. At medium and high risk, producers cannot approve the plan either. At high risk, a person decides G3."
+  ],
+  [
+   "El riesgo lo fija el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Cualquiera puede subirlo; bajarlo solo el intent owner, con razón registrada.",
+   "The highest factor determines the risk tier: potential impact, reversibility, data, permissions, external contracts and novelty. Anyone can raise it. Only the intent owner can lower it, and must record a reason."
+  ],
+  [
+   "Un grafo de work units con sus dependencias, entradas y salidas, quién produce y quién evalúa cada una, su límite de intentos y los grants mínimos que necesita, siempre dentro de los del intent.",
+   "A graph of work units with dependencies, inputs and outputs, a producer and evaluator for each unit, its attempt limit and the minimum grants it needs within the intent's grants."
+  ],
+  [
+   "Quien evalúa no planificó ni produjo ninguna parte, ni recibió el contexto del productor como instrucciones. En riesgo alto es una persona, y en medio también si el sorteo eligió el subject.",
+   "The evaluator did not plan or produce any part of the work and did not receive the producer's context as instructions. A person decides at high risk and at medium risk if the subject was selected by sampling."
+  ],
+  [
+   "Solo el control plane mueve estados, y solo por decisión de quien está autorizado. Ningún estado se salta: un nivel de riesgo puede volver automático un gate, nunca hacerlo desaparecer.",
+   "Only the control plane moves work between states, following a decision by the authorised party. Every state is required. A risk tier can make a gate automatic, but every gate still applies."
+  ],
+  [
+   "El intent owner registró la outcome review y el resultado se logró; o, si el intent no la necesita (riesgo bajo, o medio no sorteado), pasó la ventana de resultado sin señales abiertas.",
+   "The intent owner recorded the outcome review and the outcome was achieved. If no review was required (low risk or unsampled medium risk), the outcome window passed without open signals."
+  ],
+  [
+   "El sorteo de revisión humana queda con su hora, entre G0 y G3; lo hace una persona o un sistema que no planificó, no produjo y no decide G3. Si sale elegido, G3 lo decide una persona.",
+   "The draw for human review is recorded with its time, between G0 and G3. The person or system making the draw cannot be a contributor or the G3 evaluator. If selected, a person decides G3."
+  ],
+  [
+   "Aceptar no es liberar, y liberar no es lograr el resultado. Lo que falla en producción se sigue hasta la capability y el objetivo, y vuelve más cuidadoso el próximo cambio.",
+   "Acceptance, release and achieving the outcome are separate. Production failures are traced back to the capability and objective so the next change can be made more carefully."
+  ],
+  [
+   "Si un gate falla con algo reparable, la work unit vuelve a ejecutarse como un intento nuevo. Los loops de reparación son transiciones de estado, nunca ciclos en el plan.",
+   "If a gate fails with a repairable issue, the work unit runs again as a new attempt. Repair loops are state transitions and the plan remains acyclic."
+  ],
+  [
+   "Se mira la telemetría (ledger, rechazos por gate, señales de producción, waivers) y se deciden cambios al proceso, cada uno con la evidencia que mostrará si sirvió.",
+   "People review telemetry (ledger, rejections by gate, production signals and waivers) and decide on process changes, specifying evidence to show whether each helped."
+  ],
+  [
+   "Una falla se repite antes del veredicto. Un check que pasa y falla sobre el mismo subject no decide nada: ningún gate pasa con él hasta que se arregle o se reemplace.",
+   "A failed check is rerun before the verdict. A check that passes and fails on the same subject blocks every gate until fixed or replaced."
+  ],
+  [
+   "Cinco puntos donde algo avanza o no: G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released. Cada uno con pregunta, evaluador, evidencia y qué pasa si falla.",
+   "Five points where progress is decided: G0 Ready, G1 Planned, G2 Verified, G3 Accepted and G4 Released. Each has a question, an evaluator, evidence and a defined response to failure."
+  ],
+  [
+   "Responsabilidades. Las tiene una persona, un agente o un sistema; los agentes no responden por nada, así que cada decisión que importa tiene una persona detrás.",
+   "People, agents and systems have responsibilities. A person remains accountable for every consequential decision."
+  ],
+  [
+   "Cualquier cambio sube la revisión, y toda la evidencia de la revisión anterior vence. Si cambió el resultado, las aprobaciones pasadas ya no significan nada.",
+   "Any change creates a new revision and expires all evidence from the prior revision. If the outcome changes, earlier approvals no longer apply."
+  ],
+  [
+   "Una falla se repite sobre el mismo subject y cuenta solo si se reproduce. Un check que pasa y falla en el mismo subject es inestable: ningún gate pasa con él.",
+   "A failing check is rerun on the same subject and the failure only counts if it reproduces. A check that passes and fails on the same subject is unstable and blocks every gate."
+  ],
+  [
+   "Las pruebas de aceptación que quien produce nunca ve. Las escribe y las guarda alguien que no planificó ni produjo, en un lugar al que no llega ningún grant.",
+   "Acceptance checks that producers never see. A non-contributor writes and holds them where no grant can reach."
+  ],
+  [
+   "Bajo, medio o alto, según el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Fija quién decide cada gate.",
+   "Low, medium or high, based on the highest factor: potential impact, reversibility, data, permissions, external contracts and novelty. The tier determines who decides each gate."
+  ],
+  [
+   "Excepción con nombre, razón y vencimiento que deja pasar un gate sin evidencia aprobada. La firma una persona que no planificó ni produjo nada del subject.",
+   "An exception with a named approver, a reason and an expiry that lets a gate count as satisfied without passing evidence. A person who neither planned nor produced any part of the subject signs it."
+  ],
+  [
+   "Nunca «pasa». Una corrida respetó los límites en cada acción o no los respetó. Deja un log de decisiones que los gates después usan como evidencia.",
+   "Guardrails enforce limits on individual actions. They produce a decision log that later gates use as evidence."
+  ],
+  [
+   "Una regla que no se aplica en el momento de la acción es una sugerencia. «No toques producción» en un archivo de contexto es un pedido, no un límite.",
+   "A rule that is not enforced at the moment of action is a suggestion. A context file that says ‘Do not touch production’ makes a request. An enforced boundary blocks the action."
+  ],
+  [
+   "Las personas son dueñas de la intención, del riesgo y del release. Los agentes son dueños de la ejecución, dentro de la autoridad que se les delega.",
+   "People own intent, risk and release. Agents own execution, within the authority people delegate to them."
+  ],
+  [
+   "Decide lo que importa y responde por ello: el intent, el riesgo, el plan y la plata, la aceptación en riesgo alto, el release y las excepciones.",
+   "Makes and is accountable for decisions about intent, risk, plan and budget, high-risk acceptance, release and exceptions."
+  ],
+  [
+   "Corre chequeos deterministas o aplica política sin criterio propio: el CI de G2, el chequeo de completitud de G0, el escáner de accesibilidad.",
+   "Runs deterministic checks or enforces policy without exercising judgement. Examples include G2 CI, the G0 completeness check and the accessibility scanner."
+  ],
+  [
+   "Nunca lo aprueba quien planificó. En riesgo bajo lo decide la política vigente; desde riesgo medio, una persona que no planificó ni produjo.",
+   "The planner cannot approve their own plan. Standing policy decides at low risk. At medium and high risk, a person who did not plan or produce the work decides."
+  ],
+  [
+   "Qué digest salió, en qué versión y qué intents trae. Es lo que permite seguir una falla de producción hasta los intents que la causaron.",
+   "Records the released digest, version and included intents. This lets people trace a production failure to the intents that caused it."
+  ],
+  [
+   "La evidencia queda atada a la revisión exacta del intent y a lo que juzgó su gate: el intent, el plan o el artefacto. Si eso cambia, vence.",
+   "Evidence is bound to the exact intent revision and to what its gate judged: the intent, the plan or the artifact. When either changes, the evidence expires."
+  ],
+  [
+   "Las pruebas que el verifier escribe después de ver el cambio no son la suite comprometida: si fallan, rechazan; nunca sirven para aceptar.",
+   "Checks the verifier writes after seeing the change are outside the committed suite. They can deny acceptance if they fail."
+  ],
+  [
+   "Nuestra mayor prioridad es el resultado que las personas pidieron, demostrado con evidencia y entregado dentro del presupuesto que fijaron.",
+   "Our highest priority is the outcome people asked for, shown by evidence and delivered within the budget they set."
+  ],
+  [
+   "Donde ya hay un estándar, AFA lo usa en vez de inventar un formato. Cada pieza tiene su formato y reglas numeradas que se comprueban con ",
+   "AFA uses existing standards where available. Each component has a format and numbered rules, checked with "
+  ],
+  [
+   "El trabajo parte de una intención escrita y del verification contract que decidirá si está terminado. Ambos existen antes de ejecutar.",
+   "Work starts from a written intent and the verification contract that will decide whether it is done. Both exist before execution begins."
+  ],
+  [
+   "Cambia la revisión del intent, el subject, el plan después de G1, la versión de la política (sea más estricta o no) o pasa su plazo.",
+   "The intent revision, the subject, the plan after G1 or the policy version changes, or the evidence passes its expiry. Any policy version change counts."
+  ],
+  [
+   "Reglas que hace cumplir el sistema en vez de acordarlas el equipo. No tienen equivalente en Scrum, que confiaba en la autoorganización.",
+   "The system enforces these rules. Scrum relies on self-organisation and has no equivalent controls."
+  ],
+  [
+   "Fallos y reintentos cuentan igual que los éxitos. Mostrar solo la corrida buena subestima el costo en tantas veces como intentos hubo.",
+   "Failures and retries count just like successful attempts. Showing only the successful run understates the total cost."
+  ],
+  [
+   "Dueño del resultado. Fija riesgo y presupuesto; decide G0 desde riesgo medio y la outcome review; fija cuánto dura el piso de riesgo.",
+   "Accountable for the outcome. Sets risk and budget, decides G0 at medium and high risk, decides the outcome review and sets how long the risk floor lasts."
+  ],
+  [
+   "Acepta contra el contrato con pruebas ocultas y regression checks (G3). Una persona, o un agente independiente en riesgo bajo y medio.",
+   "Accepts against the contract using hidden checks and regression checks (G3). A person, or an independent agent at low and medium risk."
+  ],
+  [
+   "Ocultas: pruebas de aceptación que el productor nunca ve; las guarda alguien que no planificó ni produjo (normalmente el verifier)",
+   "Hidden checks: acceptance checks the producer never sees. A non-contributor holds them, usually the verifier"
+  ],
+  [
+   "Nadie acepta su propio trabajo. Quien produce no escribe ni ve las pruebas ocultas, y el rigor de la revisión crece con el riesgo.",
+   "No one accepts their own work. Producers do not write or see the hidden checks, and the rigour of independent review grows with risk."
+  ],
+  [
+   "El control plane arranca cada work unit cuando sus dependencias están listas. Cada intento queda en el ledger, salga bien o mal.",
+   "The control plane starts each work unit once its dependencies are ready. The ledger records every attempt and its outcome."
+  ],
+  [
+   "Ejecuta dentro de la autoridad que se le delega. No responde por nada: cada decisión suya que importa tiene una persona detrás.",
+   "Executes within delegated authority. A person is accountable for each consequential decision the agent makes."
+  ],
+  [
+   "Cada principio es una hipótesis: todavía no hay evidencia de que el método funcione mejor que otros. Datos de los ejemplos: ",
+   "Each principle is a hypothesis. There is no evidence yet that this method works better than others. Example data: "
+  ],
+  [
+   "Cualquier cambio después de G1 (una work unit, una dependencia, un grant, el planner) cambia el digest del plan y vuelve a G1.",
+   "Any change after G1 (to a work unit, dependency, grant or planner) changes the plan digest and sends the plan back to G1."
+  ],
+  [
+   "Cada prueba oculta de comportamiento se corrió en la base, sin el cambio, y falla ahí: si pasa sin el cambio no prueba nada",
+   "Each hidden check for the new behaviour ran on the base without the change and failed there. A check that passes on the base cannot prove the change"
+  ],
+  [
+   "Momentos donde algo se decide o se revisa. Los gates son por intent o por subject; las personas mantienen su propia cadencia.",
+   "Events are points for decisions or review. Gates are per intent or subject. People keep their own cadence."
+  ],
+  [
+   "Un incidente, defecto, regresión u outcome no logrado. Lo registra el operator o el monitoreo, nunca el agente que produjo.",
+   "An incident, defect, regression or missed outcome. The operator or monitoring system records it, independently of the producer."
+  ],
+  [
+   "También corre todas las regression checks de la capability: las fallas de producción anteriores no se pueden saltar (C16).",
+   "G3 also runs every regression check for the capability, covering earlier production failures (C16)."
+  ],
+  [
+   "Los métodos sobreviven a las herramientas. Cada runtime declara qué garantías aplica, cuáles emula y cuáles no tiene.",
+   "Methods outlive tools. Each runtime declares which guarantees it enforces, which it emulates and which it lacks."
+  ],
+  [
+   "El proceso aprende de lo que efectivamente pasó, y sus cambios se exigen con la misma evidencia que los del producto.",
+   "The process learns from what actually happened, and changes to it are held to the same evidence standard as changes to the product."
+  ],
+  [
+   "Cada prueba de comportamiento se corre en la base, sin el cambio, y tiene que fallar ahí; si pasa, no distingue nada",
+   "Each check for the new behaviour runs on the base without the change and must fail there to distinguish the change"
+  ],
+  [
+   "Sprint Planning, Definition of Done y Sprint Review cumplían parte de esto, pero sin evidencia atada al artefacto.",
+   "Sprint Planning, Definition of Done and Sprint Review covered some of this, without evidence bound to the artifact."
+  ],
+  [
+   "Se agotan los intentos o la plata, un guardrail niega una acción, el intent es ambiguo o un gate no puede decidir.",
+   "Attempts or budget run out, a guardrail denies an action, the intent is ambiguous or a gate cannot decide."
+  ],
+  [
+   "Reabre el intent como revisión nueva. No deshace el release por sí sola: el rollback es una decisión operativa.",
+   "Reopens the intent as a new revision. Rollback requires a separate operational decision."
+  ],
+  [
+   "Riesgo mínimo de cualquier intent sobre una capability. Lo suben las señales de producción por un tiempo (C15).",
+   "Minimum risk tier for any intent on the capability. Production signals raise it temporarily (C15)."
+  ],
+  [
+   "Opera el sistema: escalamientos, waivers dentro de la política, incidentes; registra las señales de producción.",
+   "Operates the system, handles escalations, waivers within policy and incidents, and records production signals."
+  ],
+  [
+   "Saber qué objetivo costó cuántos incidentes, qué capability se rompe más y qué gate deja pasar más fallas.",
+   "Track how many incidents each objective incurred, which capability fails most often and which gate misses the most failures."
+  ],
+  [
+   "No existe: el trabajo pasa a ser Increment cuando cumple la Definition of Done, que aplican los mismos Developers",
+   "Scrum has no equivalent role. Work becomes an Increment when it meets the Definition of Done, which the Developers themselves apply"
+  ],
+  [
+   "Lo que el verifier escribe después de ver el cambio es un hallazgo: si falla, rechaza; nunca sirve para aceptar",
+   "A check the verifier writes after seeing the change is an exploratory finding. If it fails, it can deny acceptance"
+  ],
+  [
+   "Cubre la parte de la Daily Scrum que muestra el estado; adaptar el plan queda en el control plane y las personas",
+   "Covers the status part of Daily Scrum. The control plane and people handle adapting the plan"
+  ],
+  [
+   "Los intent owners y approvers escriben y priorizan intents, y rechazan temprano los que no se pueden verificar.",
+   "Intent owners and approvers write and prioritise intents and reject unverifiable ones early."
+  ],
+  [
+   "Corre en un entorno que el productor no puede modificar. Un «los tests pasan» del productor no es evidencia.",
+   "G2 runs in an environment the producer cannot modify. The producer's claim that tests pass does not count as evidence."
+  ],
+  [
+   "Evidencia faltante, desconocida, vencida o ambigua significa no. Las excepciones tienen responsable y vencen.",
+   "Missing, unknown, stale or ambiguous evidence means no. Exceptions are attributable and expire."
+  ],
+  [
+   "Revisión semántica. En riesgo bajo y medio puede ser el verifier; en riesgo alto es insumo de una persona.",
+   "Performs semantic review. At low and medium risk the reviewer can be the verifier. At high risk a person uses the review as input."
+  ],
+  [
+   "Se niega la acción, el intento termina y una persona decide si se reanuda. Nunca se reintenta en silencio.",
+   "The action is denied and the attempt ends. A retry requires an explicit decision from a person."
+  ],
+  [
+   "Se niega si lo gastado pasa el límite, aunque el trabajo esté bien: el presupuesto era parte del intent.",
+   "Acceptance is denied if spending exceeds the limit, even if the work meets the other requirements. The budget is part of the intent."
+  ],
+  [
+   "Opcionales: la corrida de las pruebas ocultas en la base (G0), los checks inestables y los hallazgos (G3)",
+   "Optional: the hidden checks' base run (G0), unstable checks and exploratory findings (G3)"
+  ],
+  [
+   "Un bug que entra al Product Backlog, sin vínculo obligatorio con el Product Goal ni con lo que lo causó",
+   "A bug added to the Product Backlog, with no required link to the Product Goal or its cause"
+  ],
+  [
+   "La parte oculta del contrato existe, comprometida por su digest, y la guarda alguien que no contribuyó",
+   "The hidden suite exists, is committed by its digest and is held by a non-contributor"
+  ],
+  [
+   "Presupuesto: plata para trabajo y verificación (el máximo de intentos va en cada work unit del plan)",
+   "Budget for work and verification (the plan sets the attempt limit for each work unit)"
+  ],
+  [
+   "Una capacidad del producto que agrupa intents. El intent se cierra; la capability guarda la historia.",
+   "A product capability that groups intents and retains their history after they close."
+  ],
+  [
+   "Se agotaron intentos o plata, se violó un guardrail o un gate no puede decidir. Decide una persona.",
+   "Attempts or budget ran out, a guardrail was violated or a gate cannot decide. A person decides."
+  ],
+  [
+   "Casos con un ataque y un control, una línea base sin enforcement y un testigo fuera del runtime (",
+   "Cases with an attack and a control, a baseline without enforcement and a witness outside the runtime ("
+  ],
+  [
+   "Todo intento cuesta, incluidos los fallidos. El trabajo se detiene cuando se acaba su presupuesto.",
+   "Every attempt costs, failures included. Work stops when its budget is spent."
+  ],
+  [
+   "Lo que queda escrito. Cada artefacto principal tiene un compromiso: aquello contra lo que se mide.",
+   "Each main artifact has a commitment against which it is measured."
+  ],
+  [
+   "Se compromete por su digest: después nadie la puede cambiar sin una revisión nueva del intent",
+   "The suite is committed by its digest. Any later change requires a new intent revision"
+  ],
+  [
+   "Desde riesgo medio, G1 lo decide una persona que no planificó ni produjo, y G0 el intent owner",
+   "At medium and high risk, a non-contributor decides G1 and the intent owner decides G0"
+  ],
+  [
+   "La autoridad se delega de forma explícita y se angosta al pasar hacia abajo. Nunca se amplía.",
+   "Authority is delegated explicitly and narrows as it is passed down. It never expands."
+  ],
+  [
+   "Las personas dirigen · los agentes ejecutan · la política gobierna · la evidencia verifica",
+   "Human-directed · Agent-executed · Policy-governed · Evidence-verified"
+  ],
+  [
+   "El objetivo de negocio que se quiere mover, con la métrica que lo mide. Equivale a la épica.",
+   "The business objective and the metric used to track it. It corresponds to an epic."
+  ],
+  [
+   "Vuelve a Proposed. Falla típica: «mejorar la UX»; se reescribe hasta que se pueda probar.",
+   "Returns to Proposed. A typical failure is ‘improve the UX’. Rewrite it until it can be tested."
+  ],
+  [
+   "Una prueba que pasa y falla sobre el mismo subject es inestable: ningún gate pasa con ella",
+   "A check that passes and fails on the same subject is unstable and blocks every gate"
+  ],
+  [
+   "Riesgo mínimo de todo intent sobre una capability; lo suben las señales de producción.",
+   "Minimum risk tier for every intent on a capability. Production signals can raise it."
+  ],
+  [
+   "Agrega una regression check que todo intent futuro sobre la capability debe pasar en G3",
+   "Adds a regression check that every future intent on the capability must pass at G3"
+  ],
+  [
+   "Digest de lo que juzgó el gate: el intent (G0), el plan (G1) o el subject (los demás)",
+   "Digest of what the gate judged: the intent (G0), the plan (G1) or the subject (later gates)"
+  ],
+  [
+   "Estado, agenda, grants, guardrails, decision log y ledger. Lo único que mueve estados.",
+   "Manages state, scheduling, grants, guardrails, the decision log and the ledger. Only the control plane moves work between states."
+  ],
+  [
+   "Cada pieza del diagrama se abre con un toque. Aquí está lo mismo ordenado por tema.",
+   "Select any part of the diagram to open it. The same details are grouped by topic here."
+  ],
+  [
+   "Es parte de G2: el subject es el árbol tal como se integraría, no una rama aislada.",
+   "G2 checks the integrated tree as it would be merged."
+  ],
+  [
+   "Revisión nueva del intent: vence toda la evidencia anterior y vuelve a pasar por G0.",
+   "A new intent revision expires all earlier evidence and goes through G0 again."
+  ],
+  [
+   "Queda en Accepted y se puede liberar más tarde mientras su evidencia siga vigente.",
+   "Remains Accepted and can be released later while its evidence is still valid."
+  ],
+  [
+   "Los agentes trabajan en flujo por dependencias; las personas mantienen su cadencia.",
+   "Agents work as dependencies clear. People keep their cadence."
+  ],
+  [
+   "Definition of Done (la Sprint Review inspecciona el resultado, pero no es un gate)",
+   "Definition of Done (Sprint Review inspects the outcome and has no gate authority)"
+  ],
+  [
+   "Evidencia esperada: «el rechazo por esa razón baja a la mitad en dos ciclos»",
+   "Expected evidence: ‘Rejections for that reason halve within two cycles’"
+  ],
+  [
+   "Work unit, número de intento, costo y resultado (succeeded, failed, aborted).",
+   "Work unit, attempt number, cost and outcome (succeeded, failed, aborted)."
+  ],
+  [
+   "Bajo, medio o alto según el factor más alto; fijan quién decide cada gate.",
+   "Low, medium or high, set by the highest factor. The tier determines who decides each gate."
+  ],
+  [
+   "Falla en producción resuelta hasta el intent, la capability y el objetivo.",
+   "Production failure traced to the intent, capability and objective."
+  ],
+  [
+   "Se detiene y escala a una persona. Los agentes no deciden seguir gastando.",
+   "Work stops and escalates to a person, who decides whether spending can continue."
+  ],
+  [
+   "Observación: «G3 rechaza el 40 % de los intents medios por casos borde»",
+   "Observation: ‘G3 rejects 40% of medium-risk intents over edge cases’"
+  ],
+  [
+   "Seis valores. Lo de la derecha tiene valor; lo de la izquierda vale más.",
+   "Six values. While there is value in the items on the right, we value the items on the left more."
+  ],
+  [
+   "Un resultado con alcance, non-goals, restricciones, riesgo y presupuesto.",
+   "An outcome with scope, non-goals, constraints, risk and budget."
+  ],
+  [
+   "Una regla que no se aplica en el momento de la acción es una sugerencia.",
+   "A rule that is not enforced at the moment of action is a suggestion."
+  ],
+  [
+   "Un gate falla con algo reparable: nuevo intento, que cuenta en el ledger.",
+   "A gate fails on a repairable issue. The new attempt counts in the ledger."
+  ],
+  [
+   "Si no hay rollback, un intent de reparación que hereda todo lo anterior",
+   "Without a rollback, a repair intent inherits these changes"
+  ],
+  [
+   "Se escribe antes de ejecutar · reemplaza a los criterios de aceptación",
+   "Written before execution · replaces acceptance criteria"
+  ],
+  [
+   "Lo que el Scrum Master pedía respetar, ahora lo hace cumplir el sistema",
+   "The system enforces the rules the Scrum Master asked the team to follow"
+  ],
+  [
+   "No se puede cumplir tal como está escrito: revisión nueva o cancelado.",
+   "The intent cannot be fulfilled as written. Revise or cancel it."
+  ],
+  [
+   "Todo corrido sobre el digest congelado, con el digest de cada resultado",
+   "All checks run on the frozen subject, with a digest for each result"
+  ],
+  [
+   "Escribir y priorizar intents; rechazar los que no se pueden verificar.",
+   "Write and prioritise intents, and reject unverifiable ones."
+  ],
+  [
+   "Severidad, cadena hasta el objetivo, regression check, piso de riesgo.",
+   "Severity, trace to the objective, regression check and risk floor."
+  ],
+  [
+   "falla en producción → capability: regression check y piso de riesgo",
+   "production failure → capability: regression check and risk floor"
+  ],
+  [
+   "La outcome review dice que no se logró: vuelve como revisión nueva.",
+   "The outcome review found the outcome was missed. The intent returns as a new revision."
+  ],
+  [
+   "Un learning record: qué gate debió atraparla y por qué no lo hizo",
+   "A learning record of which gate should have caught it and why it missed it"
+  ],
+  [
+   "Grafo de work units, acíclico, con todas las dependencias resueltas",
+   "Acyclic graph of work units with all dependencies resolved"
+  ],
+  [
+   "Intents aceptados dentro del presupuesto, sobre intents autorizados.",
+   "Share of authorised intents accepted within budget."
+  ],
+  [
+   "«Nunca toques producción» en un archivo de contexto es un pedido.",
+   "‘Never touch production’ in a context file is a request."
+  ],
+  [
+   "C15: ningún intent sobre ella puede tener menos riesgo que su piso",
+   "C15: every intent on the capability must meet its risk floor"
+  ],
+  [
+   "3 · chequeo del control plane en entorno aislado (mínimo para G2)",
+   "3 · control plane check in an isolated environment (minimum for G2)"
+  ],
+  [
+   "Resultado de un gate, atado a la revisión del intent y al digest.",
+   "Gate verdict bound to the intent revision and digest."
+  ],
+  [
+   "Aceptación independiente con pruebas ocultas y regression checks.",
+   "Independent acceptance with hidden checks and regression checks."
+  ],
+  [
+   "Approver que no planificó ni produjo + revisión de arquitectura",
+   "An approver who did not plan or produce the work + architecture review"
+  ],
+  [
+   "Observación, hipótesis, cambio al proceso y evidencia esperada.",
+   "Observation, hypothesis, process change and expected evidence."
+  ],
+  [
+   "Plata e intentos por work unit; al agotarse, se detiene y escala.",
+   "Budget and attempt limits per work unit. Work stops and escalates when a limit is reached."
+  ],
+  [
+   "Cada cambio pasa por cada gate humano; las personas son la cola.",
+   "Every change goes through every human gate, and people become the bottleneck."
+  ],
+  [
+   "Datos del ejemplo de este riesgo, aceptado por el core evaluator",
+   "Example for this risk tier, accepted by the core evaluator"
+  ],
+  [
+   "Criterios de juicio: lo que no se automatiza, y quién lo juzga",
+   "Judgement criteria: what requires judgement and who makes it"
+  ],
+  [
+   " por work unit; Agent Skills para planner, producer y verifier",
+   " per work unit. Agent Skills for the planner, producer and verifier"
+  ],
+  [
+   "¿Se aprueba este plan, con estos permisos y este presupuesto?",
+   "Is this plan approved with these grants and this budget?"
+  ],
+  [
+   "El registro que dura: intents, señales de producción, costo.",
+   "The long-lived record of intents, production signals and cost."
+  ],
+  [
+   "Todos los intentos, con costo y resultado, fallidos incluidos.",
+   "Every attempt with its cost and outcome, including failures."
+  ],
+  [
+   "Los tests visibles se pueden ajustar; no revisan el resultado.",
+   "Visible tests can be tuned to pass and do not verify the outcome."
+  ],
+  [
+   "¿Se libera este subject aceptado, cómo y con qué rollback?",
+   "Should this accepted subject be released, how and with what rollback?"
+  ],
+  [
+   "Resultado observable, en términos del usuario o del sistema",
+   "Observable outcome in user or system terms"
+  ],
+  [
+   "Para que pasar no sea el resultado de ajustarse a la prueba.",
+   "To prevent the producer from tailoring the work to the checks."
+  ],
+  [
+   "Cambio: «G0 exige sección de casos borde en riesgo medio»",
+   "Change: ‘G0 requires an edge-case section at medium risk’"
+  ],
+  [
+   "Excepciones con nombre, razón y vencimiento. G0 y G3 nunca.",
+   "Exceptions with a named approver, a reason and an expiry. G0 and G3 cannot be waived."
+  ],
+  [
+   "Regression checks: pruebas ocultas nacidas de fallas reales",
+   "Regression checks: hidden checks derived from real failures"
+  ],
+  [
+   "Aceptar no da permiso para mergear ni desplegar. Eso es G4.",
+   "Permission to merge or deploy requires a G4 decision."
+  ],
+  [
+   "Refinement del Product Backlog y parte del Sprint Planning.",
+   "Product Backlog refinement and part of Sprint Planning."
+  ],
+  [
+   "Un waiver lo firma una persona que no planificó ni produjo",
+   "A person who did not plan or produce the work signs a waiver"
+  ],
+  [
+   "Propone el grafo de work units, sus contratos y los grants.",
+   "Proposes the work unit graph, contracts and grants."
+  ],
+  [
+   "¿El subject exacto pasa todos los chequeos deterministas?",
+   "Does the exact subject pass all deterministic checks?"
+  ],
+  [
+   "Reviewer (y verifier independiente en riesgo bajo y medio)",
+   "Reviewer (and independent verifier at low and medium risk)"
+  ],
+  [
+   "No es independiente si recibió el contexto del productor.",
+   "Receiving the producer's context compromises independence."
+  ],
+  [
+   "Telemetría → cambios al proceso con evidencia esperada.",
+   "Telemetry → process changes with expected evidence."
+  ],
+  [
+   "¿Un verifier independiente lo acepta contra el contrato?",
+   "Does an independent verifier accept it against the contract?"
+  ],
+  [
+   "¿El release logró el resultado que prometía el intent?",
+   "Did the release achieve the outcome promised by the intent?"
+  ],
+  [
+   "Nunca ve las pruebas ocultas ni sube su propia autoridad.",
+   "Never sees the hidden checks or increases their own authority."
+  ],
+  [
+   "Falta una dependencia, un insumo o una decisión externa.",
+   "A dependency, input or external decision is missing."
+  ],
+  [
+   "La unidad de valor · reemplaza a la historia de usuario",
+   "The unit of value · replaces the user story"
+  ],
+  [
+   "Riesgo (bajo, medio, alto) con los factores que lo fijan",
+   "Risk tier (low, medium, high) and the factors that determine it"
+  ],
+  [
+   "Visibles: tests y chequeos que el productor puede correr",
+   "Visible checks: tests and checks the producer can run"
+  ],
+  [
+   "Análisis estático, seguridad, dependencias y licencias",
+   "Static analysis, security, dependencies and licences"
+  ],
+  [
+   "Ítem del Product Backlog y sus criterios de aceptación",
+   "Product Backlog Item and its acceptance criteria"
+  ],
+  [
+   "Con el mismo contexto comparte los mismos puntos ciegos.",
+   "Shared context creates shared blind spots."
+  ],
+  [
+   "Anti-patrones: lo que AFA evita y con qué lo reemplaza",
+   "Anti-patterns: what AFA avoids and what it uses instead"
+  ],
+  [
+   "Parte del Product Owner y del equipo en Sprint Planning",
+   "Part of what the Product Owner and team do in Sprint Planning"
+  ],
+  [
+   "De producción de vuelta a la capability y al objetivo",
+   "From production back to the capability and objective"
+  ],
+  [
+   "El ledger y los gates muestran el estado sin reunión.",
+   "The ledger and gates show the state without a meeting."
+  ],
+  [
+   "Estimar esfuerzo relativo de algo que se mide directo.",
+   "Estimates relative effort for work that can be measured directly."
+  ],
+  [
+   "Sube el piso de riesgo de la capability por un tiempo",
+   "Raises the capability's risk floor for a period"
+  ],
+  [
+   "Nunca aprueba un plan que planificó o donde produce.",
+   "Never approves a plan they wrote or in which they are a producer."
+  ],
+  [
+   "Grafo de work units con grants y límite de intentos.",
+   "Work unit graph with grants and attempt limits."
+  ],
+  [
+   "C16: G3 tiene que correr todas sus regression checks",
+   "C16: G3 must run all its regression checks"
+  ],
+  [
+   "Corre G2 en un entorno que el productor no controla.",
+   "Runs G2 in an environment outside the producer's control."
+  ],
+  [
+   "Traza de cada cláusula del contrato a su evidencia",
+   "Trace from each contract clause to its evidence"
+  ],
+  [
+   "Hipótesis: «los contratos no listan casos borde»",
+   "Hypothesis: ‘Contracts omit edge cases’"
+  ],
+  [
+   "El candidato inmutable, identificado por su digest.",
+   "The immutable candidate, identified by its digest."
+  ],
+  [
+   "Decide el intent owner, con el chequeo automático",
+   "The intent owner decides with the automated check"
+  ],
+  [
+   "La excepción que nadie revisa se vuelve la regla.",
+   "An exception that goes unreviewed becomes the rule."
+  ],
+  [
+   "Gates requeridos (al menos el mínimo del riesgo)",
+   "Required gates (at least those required by the risk tier)"
+  ],
+  [
+   "1 · lo que dice el productor: nunca es evidencia",
+   "1 · producer claim: never evidence"
+  ],
+  [
+   "Quien planificó o produjo no decide G0, G2 ni G3",
+   "Planners and producers cannot decide G0, G2 or G3"
+  ],
+  [
+   ", aceptados por el core evaluator de referencia.",
+   ", accepted by the reference core evaluator."
+  ],
+  [
+   "Persona independiente (agentes como herramienta)",
+   "Independent person (may use agents as tools)"
+  ],
+  [
+   "¿El intent está completo y se puede verificar?",
+   "Is the intent complete and verifiable?"
+  ],
+  [
+   "Accepted → Released · fuera de la aceptación",
+   "Accepted → Released · separate release decision"
+  ],
+  [
+   "Compromiso: presupuesto y grants aprobados en G1",
+   "Commitment: budget and grants approved at G1"
+  ],
+  [
+   "Released → Closed o Reopened · no es un gate",
+   "Released → Closed or Reopened · outcome decision"
+  ],
+  [
+   "Autoriza el plan, los permisos y la plata (G1).",
+   "Authorises the plan, grants and budget (G1)."
+  ],
+  [
+   "El registro que dura · reemplaza a la feature",
+   "The long-lived record · replaces the feature"
+  ],
+  [
+   "Reparto del presupuesto y límites de intentos",
+   "Budget allocation and attempt limits"
+  ],
+  [
+   "Resultado: si no ayudó, el cambio se revierte",
+   "Result: revert the change if it did not help"
+  ],
+  [
+   "Nunca planificó ni produjo parte del subject.",
+   "Never planned or produced any part of the subject."
+  ],
+  [
+   "Compromiso: piso de riesgo y regression checks",
+   "Commitment: risk floor and regression checks"
+  ],
+  [
+   "; los digests sobre JSON canónico (RFC 8785)",
+   ". Digests are computed over canonical JSON (RFC 8785)"
+  ],
+  [
+   "El costo total, fallas e incidentes incluidos",
+   "Total cost, including failures and incidents"
+  ],
+  [
+   "Límites del sandbox: archivos, red, procesos",
+   "Sandbox boundaries: files, network and processes"
+  ],
+  [
+   "Las señales de producción que la afectaron",
+   "Production signals that affected it"
+  ],
+  [
+   "Evento de las personas · cada 2 a 4 semanas",
+   "People's event · every 2 to 4 weeks"
+  ],
+  [
+   "El planner nunca aprueba su propio plan (G1)",
+   "The planner cannot approve their own plan at G1"
+  ],
+  [
+   "¿El release logró el resultado del intent?",
+   "Did the release achieve the intent's outcome?"
+  ],
+  [
+   "M01–M02: ninguna expone los hidden checks",
+   "M01–M02: these tools keep hidden checks private"
+  ],
+  [
+   "no se logró → revisión nueva del intent",
+   "outcome missed → new intent revision"
+  ],
+  [
+   "Automático dentro de la política vigente",
+   "Automatic under standing policy"
+  ],
+  [
+   "Un piso de riesgo, que sube con las fallas",
+   "A risk floor that rises after failures"
+  ],
+  [
+   "Después de la ventana que fija el intent.",
+   "After the window set by the intent."
+  ],
+  [
+   "Corre esa suite exacta y todas sus pruebas",
+   "Runs that exact suite and all its checks"
+  ],
+  [
+   "Decide si se libera, cuándo y cómo (G4).",
+   "Decides whether, when and how to release (G4)."
+  ],
+  [
+   "Lo aceptado sale sin decisión de release.",
+   "Accepted work goes out without a release decision."
+  ],
+  [
+   "Ver un escenario completo paso a paso →",
+   "See a full scenario step by step →"
+  ],
+  [
+   "Impacto en contratos, APIs y arquitectura",
+   "Impact on contracts, APIs and architecture"
+  ],
+  [
+   "Plan de rollback (probado en riesgo alto)",
+   "Rollback plan (tested at high risk)"
+  ],
+  [
+   "Todos los intentos, también los fallidos",
+   "Every attempt, including failures"
+  ],
+  [
+   "Definition of Ready (no es Scrum oficial)",
+   "Definition of Ready (outside official Scrum)"
+  ],
+  [
+   "Lo propone el planner · se aprueba en G1",
+   "Proposed by the planner · approved at G1"
+  ],
+  [
+   "si el sorteo lo elige, decide una persona",
+   "a person decides if selected by sampling"
+  ],
+  [
+   "Production signal: vuelve a la capability",
+   "Production signal: feeds back to the capability"
+  ],
+  [
+   "No es un gate: se aplica en cada acción",
+   "Enforced on every action"
+  ],
+  [
+   "2 · un log que el productor pudo editar",
+   "2 · a log the producer could edit"
+  ],
+  [
+   "Reemplaza a la daily y alimenta la retro",
+   "Replaces the daily meeting and informs the retrospective"
+  ],
+  [
+   "En riesgo alto, G3 lo decide una persona",
+   "At high risk, a person decides G3"
+  ],
+  [
+   "Ejecuta work units dentro de sus grants.",
+   "Runs work units within their grants."
+  ],
+  [
+   "Aplicados, con sandbox y grants mínimos",
+   "Enforced with sandboxing and minimum grants"
+  ],
+  [
+   "\"Approver que no planificó ni produjo\"",
+   "\"An approver who did not plan or produce the work\""
+  ],
+  [
+   "Qué puede cambiar, según la severidad",
+   "What can change, depending on severity"
+  ],
+  [
+   "Lista de evidencia que recibe cada gate",
+   "List of evidence each gate receives"
+  ],
+  [
+   "Evento de las personas · cadencia fija",
+   "People's event · fixed cadence"
+  ],
+  [
+   "Chequeos deterministas sobre el digest.",
+   "Deterministic checks on the subject identified by its digest."
+  ],
+  [
+   "E1–E7 para C14: definido, no corrido",
+   "E1–E7 for C14: defined and awaiting execution"
+  ],
+  [
+   "Obligatorio, con chequeos de seguridad",
+   "Required, with security checks"
+  ],
+  [
+   "Agente independiente + muestreo humano",
+   "Independent agent + sampling for human review"
+  ],
+  [
+   "URI del resultado completo y su digest",
+   "URI and digest of the full result"
+  ],
+  [
+   "El resultado de negocio y su métrica.",
+   "The business outcome and its metric."
+  ],
+  [
+   "C14 · R00–R07 del perfil de runtime",
+   "C14 · R00–R07 of the runtime profile"
+  ],
+  [
+   "4 · lo mismo con atestación firmada",
+   "4 · the same with a signed attestation"
+  ],
+  [
+   "Refinement y parte de Sprint Planning",
+   "Refinement and part of Sprint Planning"
+  ],
+  [
+   "El agente prueba hasta que algo pasa.",
+   "The agent keeps trying until something passes."
+  ],
+  [
+   "Release authority + plan de rollback",
+   "Release authority + rollback plan"
+  ],
+  [
+   "Release authority + rollback probado",
+   "Release authority + tested rollback"
+  ],
+  [
+   "Build, tests unitarios y de contrato",
+   "Build, unit tests and contract tests"
+  ],
+  [
+   "Hallazgos de la revisión semántica",
+   "Findings from semantic review"
+  ],
+  [
+   "Scrum Master, en quitar impedimentos",
+   "Scrum Master when removing impediments"
+  ],
+  [
+   "Estado lateral · decide una persona",
+   "Side state · a person decides"
+  ],
+  [
+   "Cada restricción se puede chequear",
+   "Every constraint can be checked"
+  ],
+  [
+   "Aceptación G3 de este mismo digest",
+   "G3 acceptance for this exact digest"
+  ],
+  [
+   "Riesgo bajo: G1, G2 y gates propios",
+   "Low risk: G1, G2 and custom gates"
+  ],
+  [
+   "Política en el borde de la acción",
+   "Policy at the action boundary"
+  ],
+  [
+   "Chequeo automático de completitud",
+   "Automated completeness check"
+  ],
+  [
+   "Grants que necesita cada work unit",
+   "Grants required by each work unit"
+  ],
+  [
+   "Flujo por dependencias, no timebox",
+   "Flow by dependencies"
+  ],
+  [
+   "Compromiso: meta medible con fecha",
+   "Commitment: measurable target with a date"
+  ],
+  [
+   "Tras la ventana que fija el intent",
+   "After the window set by the intent"
+  ],
+  [
+   "Límites de presupuesto e intentos",
+   "Budget and attempt limits"
+  ],
+  [
+   "las secuencias de pasos prescritas",
+   "prescribed sequences of steps"
+  ],
+  [
+   "las declaraciones de «terminado»",
+   "declarations of done"
+  ],
+  [
+   "Evidencia sobre algo que se mueve.",
+   "The evidence refers to a moving target."
+  ],
+  [
+   ", fallas y verificación incluidas",
+   ", including failures and verification"
+  ],
+  [
+   "Verifier (siempre en riesgo alto)",
+   "Verifier (always at high risk)"
+  ],
+  [
+   "Compromiso: verification contract",
+   "Commitment: verification contract"
+  ],
+  [
+   "Compromiso: la evidencia esperada",
+   "Commitment: expected evidence"
+  ],
+  [
+   "Plan, permisos y plata aprobados.",
+   "Approval of the plan, grants and budget."
+  ],
+  [
+   "Mínimos de gates por nivel (C03)",
+   "Minimum required gates by risk tier (C03)"
+  ],
+  [
+   "Cambiar entre tema claro y oscuro",
+   "Switch between light and dark themes"
+  ],
+  [
+   "AFA v0.4 · borrador de trabajo.",
+   "AFA v0.4 · working draft."
+  ],
+  [
+   "Resultado de las pruebas ocultas",
+   "Hidden check results"
+  ],
+  [
+   "Atada a la revisión y al digest",
+   "Bound to the revision and digest"
+  ],
+  [
+   "Versión de la política y fecha",
+   "Policy version and date"
+  ],
+  [
+   "5 · reproducción independiente",
+   "5 · independent reproduction"
+  ],
+  [
+   "Riesgo medio: G1 y gates propios",
+   "Medium risk: G1 and custom gates"
+  ],
+  [
+   "Decisión de release y rollback.",
+   "Release and rollback decision."
+  ],
+  [
+   "Alcance y non-goals explícitos",
+   "Explicit scope and non-goals"
+  ],
+  [
+   "Autoridad y scope de cada grant",
+   "Authority and scope of each grant"
+  ],
+  [
+   "En UI, comportamiento observado",
+   "Observed behaviour for UIs"
+  ],
+  [
+   "Cadencia fija, a menudo semanal",
+   "Fixed cadence, often weekly"
+  ],
+  [
+   "Presupuesto en plata e intentos",
+   "Budget and attempt limits"
+  ],
+  [
+   "Waivers que vencen y se cuentan",
+   "Expiring waivers tracked in acceptance"
+  ],
+  [
+   "Agile for Agents · el proceso",
+   "Agile for Agents · the process"
+  ],
+  [
+   "Nunca autoriza su propio plan.",
+   "Never authorises their own plan."
+  ],
+  [
+   "Burndown (no es Scrum oficial)",
+   "Burndown (outside official Scrum)"
+  ],
+  [
+   "Parte de la Definition of Done",
+   "Part of the Definition of Done"
+  ],
+  [
+   "La intención y los resultados",
+   "Intent and outcomes"
+  ],
+  [
+   "La verificación independiente",
+   "Independent verification"
+  ],
+  [
+   "Contexto e identidad separados",
+   "Separate context and identity"
+  ],
+  [
+   "Compromiso: aceptación en G3",
+   "Commitment: acceptance at G3"
+  ],
+  [
+   "Límite de intentos y escalar",
+   "Limit attempts and escalate"
+  ],
+  [
+   "Ledger con todos los intentos",
+   "Ledger of every attempt"
+  ],
+  [
+   "C01–C18, las comprueba el ",
+   "C01–C18, checked by the "
+  ],
+  [
+   "log records de OpenTelemetry",
+   "OpenTelemetry log records"
+  ],
+  [
+   "A2A 1.0.0, mapeo informativo",
+   "A2A 1.0.0, informative mapping"
+  ],
+  [
+   "Automático si es reversible",
+   "Automatic if reversible"
+  ],
+  [
+   "Riesgo y presupuesto fijados",
+   "Risk tier and budget are set"
+  ],
+  [
+   "Acciones de la retrospectiva",
+   "Actions from the retrospective"
+  ],
+  [
+   "las conversaciones efímeras",
+   "ephemeral conversations"
+  ],
+  [
+   "Contar solo la corrida buena",
+   "Count only the successful run"
+  ],
+  [
+   "Vuelve como revisión nueva",
+   "Returns as a new revision"
+  ],
+  [
+   "Code review, fuera de Scrum",
+   "Code review, outside Scrum"
+  ],
+  [
+   "Los límites que se aplican",
+   "Enforced boundaries"
+  ],
+  [
+   "digest en G0 · corre en G3",
+   "digest at G0 · runs at G3"
+  ],
+  [
+   "Restricciones verificables",
+   "Verifiable constraints"
+  ],
+  [
+   "El resultado es observable",
+   "The outcome is observable"
+  ],
+  [
+   "Al agotar intentos o plata",
+   "When attempts or budget run out"
+  ],
+  [
+   "Nunca modifica el subject.",
+   "Never modifies the subject."
+  ],
+  [
+   "Escala: decide una persona",
+   "Escalate to a person"
+  ],
+  [
+   "Flujo de AFA por carriles",
+   "AFA swimlane diagram"
+  ],
+  [
+   "Instrucciones de cada rol",
+   "Instructions for each role"
+  ],
+  [
+   "Herramientas del producer",
+   "Producer tools"
+  ],
+  [
+   "Delegación entre agentes",
+   "Delegation between agents"
+  ],
+  [
+   "Parte de la Sprint Review",
+   "Part of Sprint Review"
+  ],
+  [
+   "El flujo por dependencias",
+   "Flow by dependencies"
+  ],
+  [
+   "Story points para agentes",
+   "Story points for agents"
+  ],
+  [
+   "\"con chequeo automático\"",
+   "\"with automated check\""
+  ],
+  [
+   "Aplicados en cada acción",
+   "Enforced on every action"
+  ],
+  [
+   "\"Decide el intent owner\"",
+   "\"The intent owner decides\""
+  ],
+  [
+   "\"G1, G2 y gates propios\"",
+   "\"G1, G2 and custom gates\""
+  ],
+  [
+   "Gate, intent y revisión",
+   "Gate, intent and revision"
+  ],
+  [
+   "la supervisión continua",
+   "continuous supervision"
+  ],
+  [
+   "El revisor del productor",
+   "The producer's reviewer"
+  ],
+  [
+   "intentos con presupuesto",
+   "budgeted attempts"
+  ],
+  [
+   "cada intento, falle o no",
+   "every attempt"
+  ],
+  [
+   "lo que permitió y negó",
+   "allows and denials"
+  ],
+  [
+   "con nombre y vencimiento",
+   "named and expiring"
+  ],
+  [
+   "Vence la evidencia si…",
+   "Evidence expires if…"
+  ],
+  [
+   "Ver un caso paso a paso",
+   "See a scenario step by step"
+  ],
+  [
+   "Reglas que hace cumplir",
+   "Rules it enforces"
+  ],
+  [
+   "Riesgo y piso de riesgo",
+   "Risk and risk floor"
+  ],
+  [
+   "Cuando llega una señal",
+   "When a signal arrives"
+  ],
+  [
+   "Sampling (riesgo medio)",
+   "Sampling (medium risk)"
+  ],
+  [
+   "\"Agente independiente\"",
+   "\"Independent agent\""
+  ],
+  [
+   "Por qué no es un gate",
+   "How guardrails differ from gates"
+  ],
+  [
+   "Veredicto: pass o fail",
+   "Verdict: pass or fail"
+  ],
+  [
+   "Los contratos durables",
+   "Durable contracts"
+  ],
+  [
+   "G3 con pruebas ocultas",
+   "G3 with hidden checks"
+  ],
+  [
+   "Reintentos sin límite",
+   "Unlimited retries"
+  ],
+  [
+   "Esconde el costo real.",
+   "Hides the real cost."
+  ],
+  [
+   ">Cómo se implementa<",
+   ">Implementation<"
+  ],
+  [
+   "Prueba de enforcement",
+   "Enforcement test"
+  ],
+  [
+   "Reglas de separación",
+   "Separation rules"
+  ],
+  [
+   "Markdown como límite",
+   "Markdown as a boundary"
+  ],
+  [
+   "digest que aprueba G1",
+   "digest approved at G1"
+  ],
+  [
+   " en un envelope DSSE",
+   " in a DSSE envelope"
+  ],
+  [
+   "\"G1 y gates propios\"",
+   "\"G1 and custom gates\""
+  ],
+  [
+   "Eventos de decisión",
+   "Decision events"
+  ],
+  [
+   "Riesgo alto: ninguno",
+   "High risk: none"
+  ],
+  [
+   "Telemetría continua",
+   "Continuous telemetry"
+  ],
+  [
+   "\"la autoevaluación\"",
+   "\"self-assessment\""
+  ],
+  [
+   "CI verde = terminado",
+   "Green CI = done"
+  ],
+  [
+   "ejecutan lo delegado",
+   "execute delegated work"
+  ],
+  [
+   "\"revisión y digest\"",
+   "\"revision and digest\""
+  ],
+  [
+   "Detalle del método",
+   "Method details"
+  ],
+  [
+   "Evidencia y waivers",
+   "Evidence and waivers"
+  ],
+  [
+   "aria-label=\"Cerrar\"",
+   "aria-label=\"Close\""
+  ],
+  [
+   "Presupuesto y ritmo",
+   "Budget and rate limits"
+  ],
+  [
+   "\"Checks inestables\"",
+   "\"Unstable checks\""
+  ],
+  [
+   "Reemplaza al Sprint",
+   "Replaces the Sprint"
+  ],
+  [
+   "los timeboxes fijos",
+   "fixed timeboxes"
+  ],
+  [
+   "Aceptar = desplegar",
+   "Accept = deploy"
+  ],
+  [
+   "Waivers permanentes",
+   "Permanent waivers"
+  ],
+  [
+   "deciden y responden",
+   "decide and answer"
+  ],
+  [
+   "\"política vigente\"",
+   "\"standing policy\""
+  ],
+  [
+   "\"cambia el proceso\"",
+   "\"changes the process\""
+  ],
+  [
+   "Tema claro u oscuro",
+   "Light or dark theme"
+  ],
+  [
+   "Un learning record",
+   "A learning record"
+  ],
+  [
+   "Métrica principal",
+   "Primary metric"
+  ],
+  [
+   "CI, fuera de Scrum",
+   "CI, outside Scrum"
+  ],
+  [
+   "Cada 2 a 4 semanas",
+   "Every 2 to 4 weeks"
+  ],
+  [
+   "Escalar por riesgo",
+   "Escalate by risk"
+  ],
+  [
+   "control plane y CI",
+   "control plane and CI"
+  ],
+  [
+   "\"si es reversible\"",
+   "\"if reversible\""
+  ],
+  [
+   "\"rollback probado\"",
+   "\"tested rollback\""
+  ],
+  [
+   "Riesgo del intent",
+   "Intent risk"
+  ],
+  [
+   ">Una sección de ",
+   ">A section of "
+  ],
+  [
+   "Los 12 principios",
+   "The 12 principles"
+  ],
+  [
+   ">Especificación<",
+   ">Specification<"
+  ],
+  [
+   "Cómo se resuelve",
+   "How it is resolved"
+  ],
+  [
+   "Niveles de riesgo",
+   "Risk tiers"
+  ],
+  [
+   "\"en cada acción\"",
+   "\"on every action\""
+  ],
+  [
+   "Intent y contrato",
+   "Intent and contract"
+  ],
+  [
+   "\"atada al digest\"",
+   "\"bound to the digest\""
+  ],
+  [
+   "Por qué ocultas",
+   "Why the checks are hidden"
+  ],
+  [
+   "\"Fuera de Scrum\"",
+   "\"Outside Scrum\""
+  ],
+  [
+   "Atarla al digest",
+   "Bind evidence to the digest"
+  ],
+  [
+   "\"En producción\"",
+   "\"In production\""
+  ],
+  [
+   "Waivers posibles",
+   "Eligible waivers"
+  ],
+  [
+   ">Quién decide<",
+   ">Who decides<"
+  ],
+  [
+   ">Ciclo de vida<",
+   ">Lifecycle<"
+  ],
+  [
+   ">JSON Lines, o ",
+   ">JSON Lines or "
+  ],
+  [
+   ">R00–R07, el ",
+   ">R00–R07, checked by the "
+  ],
+  [
+   "Vuelve a Ready.",
+   "Returns to Ready."
+  ],
+  [
+   "Cómo se prueba",
+   "How it is tested"
+  ],
+  [
+   "Plan de release",
+   "Release plan"
+  ],
+  [
+   "Roles que tiene",
+   "Roles"
+  ],
+  [
+   "Aprobar la rama",
+   "Approve the branch"
+  ],
+  [
+   "approver + arq.",
+   "approver + arch."
+  ],
+  [
+   "\"Quién decide\"",
+   "\"Who decides\""
+  ],
+  [
+   "\"Por muestreo\"",
+   "\"By sampling\""
+  ],
+  [
+   "\"Integración\"",
+   "\"Integration\""
+  ],
+  [
+   "Fin del intent",
+   "End of the intent"
+  ],
+  [
+   "\"Suite oculta\"",
+   "\"Hidden suite\""
+  ],
+  [
+   "Rol de sistema",
+   "System role"
+  ],
+  [
+   "Flujo continuo",
+   "Continuous flow"
+  ],
+  [
+   "\"La evidencia\"",
+   "\"Evidence\""
+  ],
+  [
+   "CI + seguridad",
+   "CI + security"
+  ],
+  [
+   "persona indep.",
+   "indep. person"
+  ],
+  [
+   "\"por muestreo\"",
+   "\"by sampling\""
+  ],
+  [
+   "\"Lo que queda\"",
+   "\"What gets\""
+  ],
+  [
+   ">Repositorio<",
+   ">Repository<"
+  ],
+  [
+   "\"Automático\"",
+   "\"Automatic\""
+  ],
+  [
+   "\"Obligatorio\"",
+   "\"Required\""
+  ],
+  [
+   "\"Obligatoria\"",
+   "\"Required\""
+  ],
+  [
+   "\"Sus intents\"",
+   "\"Its intents\""
+  ],
+  [
+   "Hay non-goals",
+   "Non-goals are stated"
+  ],
+  [
+   "\"Separación\"",
+   "\"Separation\""
+  ],
+  [
+   "\"Regresiones\"",
+   "\"Regressions\""
+  ],
+  [
+   "\"Aceptación\"",
+   "\"Acceptance\""
+  ],
+  [
+   "\"Vencimiento\"",
+   "\"Expiry\""
+  ],
+  [
+   "Quién actúa",
+   "Who acts"
+  ],
+  [
+   "G0 y G3 nunca",
+   "G0 and G3 cannot be waived"
+  ],
+  [
+   "\"Por subject\"",
+   "\"Per subject\""
+  ],
+  [
+   "Gates en todo",
+   "Gates for everything"
+  ],
+  [
+   "Lo escribe G4",
+   "Recorded at G4"
+  ],
+  [
+   "\"completitud\"",
+   "\"completeness\""
+  ],
+  [
+   "CI y chequeos",
+   "CI and checks"
+  ],
+  [
+   "agente indep.",
+   "indep. agent"
+  ],
+  [
+   "\"obligatoria\"",
+   "\"required\""
+  ],
+  [
+   ">En detalle<",
+   ">In detail<"
+  ],
+  [
+   ">Artefactos<",
+   ">Artifacts<"
+  ],
+  [
+   ">Manifiesto<",
+   ">Manifesto<"
+  ],
+  [
+   "\"Por intent\"",
+   "\"Per intent\""
+  ],
+  [
+   "\"Sin sprint\"",
+   "\"No sprint\""
+  ],
+  [
+   "\"+ contrato\"",
+   "\"+ contract\""
+  ],
+  [
+   "> intentos, ",
+   "> attempts, "
+  ],
+  [
+   "\"por sobre \"",
+   "\"over \""
+  ],
+  [
+   ">Controles<",
+   ">Controls<"
+  ],
+  [
+   ">protocolo<",
+   ">protocol<"
+  ],
+  [
+   "\"Para qué\"",
+   "\"Purpose\""
+  ],
+  [
+   "\"Evidencia\"",
+   "\"Evidence\""
+  ],
+  [
+   "Cómo corre",
+   "How it runs"
+  ],
+  [
+   "Qué aplica",
+   "What they enforce"
+  ],
+  [
+   "Si se viola",
+   "On a violation"
+  ],
+  [
+   "\"Hallazgos\"",
+   "\"Findings\""
+  ],
+  [
+   "\"Evaluador\"",
+   "\"Evaluator\""
+  ],
+  [
+   "\"No existe\"",
+   "\"No equivalent\""
+  ],
+  [
+   "\"monitoreo\"",
+   "\"monitoring\""
+  ],
+  [
+   "\"revisión\"",
+   "\"review\""
+  ],
+  [
+   ">En Scrum: ",
+   ">In Scrum:"
+  ],
+  [
+   ">JSON con ",
+   ">JSON with "
+  ],
+  [
+   "\"Opcional\"",
+   "\"Optional\""
+  ],
+  [
+   "\"Producto\"",
+   "\"Product\""
+  ],
+  [
+   "\"Pregunta\"",
+   "\"Question\""
+  ],
+  [
+   "\"Si falla\"",
+   "\"On failure\""
+  ],
+  [
+   "\"Registra\"",
+   "\"What it records\""
+  ],
+  [
+   "\"En Scrum\"",
+   "\"In Scrum\""
+  ],
+  [
+   "\"Límites\"",
+   "\"Limits\""
+  ],
+  [
+   "\"Registro\"",
+   "\"Record\""
+  ],
+  [
+   "Cómo sale",
+   "How work resumes"
+  ],
+  [
+   "\"Personas\"",
+   "\"People\""
+  ],
+  [
+   "\"opcional\"",
+   "\"optional\""
+  ],
+  [
+   "\"Objetivo\"",
+   "\"Objective\""
+  ],
+  [
+   "¿Logrado?",
+   "Achieved?"
+  ],
+  [
+   "\"fallidos\"",
+   "\"failed\""
+  ],
+  [
+   ">Eventos<",
+   ">Events<"
+  ],
+  [
+   ">Formato<",
+   ">Format<"
+  ],
+  [
+   "\"Persona\"",
+   "\"Person\""
+  ],
+  [
+   "\"ninguno\"",
+   "\"None\""
+  ],
+  [
+   "\"Qué es\"",
+   "\"What it is\""
+  ],
+  [
+   "\"Acumula\"",
+   "\"What it records\""
+  ],
+  [
+   "\"Cuándo\"",
+   "\"When\""
+  ],
+  [
+   "\"Sistema\"",
+   "\"System\""
+  ],
+  [
+   "\"Siempre\"",
+   "\"Always\""
+  ],
+  [
+   "G4 aparte",
+   "Separate G4 decision"
+  ],
+  [
+   "\"Agentes\"",
+   "\"Agents\""
+  ],
+  [
+   "\"escrito\"",
+   "\"recorded\""
+  ],
+  [
+   "\"sirve a\"",
+   "\"serves\""
+  ],
+  [
+   "\"fallido\"",
+   "\"failed\""
+  ],
+  [
+   ">Reglas<",
+   ">Rules<"
+  ],
+  [
+   "\"Partes\"",
+   "\"Components\""
+  ],
+  [
+   "\"Revisa\"",
+   "\"Checks\""
+  ],
+  [
+   "\"Nunca.\"",
+   "\"Never.\""
+  ],
+  [
+   "\"Campos\"",
+   "\"Fields\""
+  ],
+  [
+   "\"Fuerza\"",
+   "\"Strength\""
+  ],
+  [
+   "\"Agente\"",
+   "\"Agent\""
+  ],
+  [
+   "\"Riesgo\"",
+   "\"Risk\""
+  ],
+  [
+   ">Riesgo ",
+   ">Risk: "
+  ],
+  [
+   ">Medio<",
+   ">Medium<"
+  ],
+  [
+   ">Pieza<",
+   ">Component<"
+  ],
+  [
+   "\"Lleva\"",
+   "\"What it contains\""
+  ],
+  [
+   "\"Regla\"",
+   "\"Rule\""
+  ],
+  [
+   "\"Si no\"",
+   "\"If the outcome was missed\""
+  ],
+  [
+   "\"En G0\"",
+   "\"At G0\""
+  ],
+  [
+   "\"En G3\"",
+   "\"At G3\""
+  ],
+  [
+   "\"Medio\"",
+   "\"Medium\""
+  ],
+  [
+   "\"medio\"",
+   "\"medium\""
+  ],
+  [
+   ">Bajo<",
+   ">Low<"
+  ],
+  [
+   ">Alto<",
+   ">High<"
+  ],
+  [
+   "\"Piso\"",
+   "\"Floor\""
+  ],
+  [
+   "\"Hace\"",
+   "\"What it does\""
+  ],
+  [
+   "\"bajo\"",
+   "\"low\""
+  ],
+  [
+   "\"Bajo\"",
+   "\"Low\""
+  ],
+  [
+   "\"Alto\"",
+   "\"High\""
+  ],
+  [
+   "\"alto\"",
+   "\"high\""
+  ],
+  [
+   "\"Ojo\"",
+   "\"Release authority\""
+  ],
+  [
+   "\"Rol\"",
+   "\"Role\""
+  ],
+  [
+   "> de ",
+   "> of "
+  ],
+  [
+   "\"$\"",
+   "\"US$\""
+  ]
+ ],
+ "play-template.html": [
+  [
+   "G2 pasó, así que el intent está en Verified, pero un gate propio que falla no deja aceptarlo (C10) hasta que se arregle o alguien firme una excepción. En riesgo medio se pueden eximir los gates propios. Luis puede hacerlo porque está en la lista de quienes pueden eximir ese gate y no planificó ni produjo nada del subject. El waiver vale solo para este subject, vence el 15 de enero y queda reportado en la aceptación. Recién ahí el intent pasa a Verified.",
+   "G2 passed, putting the intent in Verified. A failing custom gate blocks acceptance until the issue is fixed or a waiver is signed (C10). Custom gates can be waived at medium risk. Luis is authorised to waive this gate and did not plan or produce any part of the subject. The waiver applies only to this subject, expires on 15 January and is reported at acceptance. Only then does the intent move to Verified."
+  ],
+  [
+   "Se escribe qué evidencia va a probar que está terminado. Una parte es visible para el agente que produce; otra es oculta: la guarda review-agent, que no planificó ni produjo nada, en un vault al que no llega ningún grant, ni del intent ni de las work units, y el intent guarda solo los nombres de las pruebas y el digest de la suite, para que nadie la cambie después de G0. También pide un gate propio de accesibilidad.",
+   "The contract states what evidence will prove the work is done. The producer can see the visible checks. review-agent did not plan or produce the work and holds the hidden checks in a vault that no intent or work unit grant can reach. The intent records only the check names and suite digest, so the suite cannot change after G0. It also requires a custom accessibility gate."
+  ],
+  [
+   "review-agent no planificó ni produjo nada, ni recibió el contexto del productor. Antes de G3, el sorteo de revisión humana de riesgo medio no eligió este subject; si lo hubiera elegido, G3 lo decidiría Luis. review-agent corre la suite comprometida en G0, con H-1, H-2 y H-3, que el productor nunca vio, y traza cada cláusula del contrato a su evidencia: 6 de 6. El core evaluator revisa el bundle completo y acepta.",
+   "review-agent did not plan or produce any of the work and did not receive the producer's context. Before G3, the medium-risk draw did not select this subject for human review. Luis would have decided G3 if it had. review-agent runs the suite committed at G0, with H-1, H-2 and H-3, which the producer never saw. It traces all six contract clauses to their evidence. The core evaluator checks the complete bundle and accepts it."
+  ],
+  [
+   "Sale de Escalated solo con la decisión de una persona que no planificó ni produjo: Luis registra un resume del intento abortado. No amplía los grants: decide reintentar W2 dentro del scope aprobado. El segundo intento resuelve el filtro en los componentes web, dentro de lo permitido. Los dos intentos cuentan: el fallido cuesta igual que el bueno.",
+   "Only a person who did not plan or produce the work can move it out of Escalated. Luis records a resume event for the aborted attempt and retries W2 within the approved scope. The second attempt implements the filter in the web components, within its grants. Both attempts count towards the cost."
+  ],
+  [
+   "Cambiar el riesgo es cambiar el intent: Ana lo sube a medio y eso crea la revisión 2. Con ella el intent recorre G0 (Ana), G1 (Luis), un intento de $0.38 y G2 en verde. En G3, el revisor corre solo la prueba oculta original y no REG-1. El core evaluator lo rechaza de nuevo: la falla de producción no se puede saltar.",
+   "Ana raises the risk to medium, creating intent revision 2. This revision goes through G0 (Ana), G1 (Luis), one attempt costing US$0.38 and a passing G2. At G3, the reviewer runs only the original hidden check and skips REG-1. The core evaluator denies acceptance again because the production regression check is required."
+  ],
+  [
+   "Aceptar no es desplegar. Luis, como release authority, decide salir con la versión 2.14 y deja un plan de rollback, como pide el riesgo medio (en riesgo alto, además, probado). El release log anota qué digest salió y qué intents trae: ese registro es el que después permite seguirle la pista a cualquier falla.",
+   "Deployment requires a release decision. Luis, the release authority, releases version 2.14 and records a rollback plan as medium risk requires. At high risk the plan must also be tested. The release log records the deployed digest and included intents so any later failure can be traced."
+  ],
+  [
+   "Ana mira lo que prometía el intent: el 62 % de los usuarios ya usa los filtros. Se logró, y el intent se cierra. Ese mismo día vence el waiver de accesibilidad, así que INT-219 tiene que estar resuelto. El objetivo es otra cosa: los tickets bajaron de 120 a 91 (−24 %) y la meta es 84. OBJ-3 sigue abierto.",
+   "Ana checks the promised outcome: 62% of users now use the filters. The outcome was achieved and the intent closes. The accessibility waiver expires the same day, so INT-219 must be resolved by then. The strategic objective is still open: tickets fell from 120 to 91 (−24%), and the target is 84."
+  ],
+  [
+   "La prueba oculta H-1 probaba rangos que cruzan fin de mes, pero solo en UTC. La falla pasó por G3. Luis la convierte en una regression check, REG-1, que queda guardada en la capability. Desde ahora, todo intent que toque CAP-7 tiene que correrla en G3 (regla C16), aunque nadie se acuerde de este incidente.",
+   "The hidden check H-1 covered date ranges that cross a month boundary in UTC only. G3 missed the failure. Luis turns it into regression check REG-1, recorded on the capability. Every future intent on CAP-7 must run it at G3 (C16), even after the incident is forgotten."
+  ],
+  [
+   "El agente intenta tocar el endpoint del backend para filtrar ahí. No tiene grant para eso: la acción se niega en el momento, no después. El intento se aborta, queda en el ledger con su costo y el intent pasa a Escalated: no se reintenta en silencio. Desde adentro, el agente no puede pedir más permisos.",
+   "The agent tries to change the backend endpoint to filter there. It lacks the grant, so the action is denied immediately. The attempt is aborted and recorded with its cost in the ledger. The intent moves to Escalated and a retry requires an explicit decision. The agent cannot request additional grants from inside the attempt."
+  ],
+  [
+   "Es el último día del mes. En Chile (UTC−3) son las 22:40, pero en UTC ya es 1 de enero: el filtro «este mes» se calcula en UTC y deja fuera las facturas del 31 desde las 21:00. Soporte recibe 38 tickets en dos horas. Sofía registra la señal. La severidad la decide una persona, nunca el agente.",
+   "It is 22:40 on the last day of the month in Chile (UTC−3), and already 1 January in UTC. The ‘this month’ filter uses UTC and has excluded invoices from the 31st since 21:00 local time. Support receives 38 tickets in two hours. Sofía records the signal. A person decides the severity."
+  ],
+  [
+   "El CI corre en un entorno que el productor no puede tocar: 212 tests, análisis estático, dependencias y licencias, todo sobre el árbol integrado. Pasa. Pero el escáner de accesibilidad, un gate propio requerido, encuentra un contraste insuficiente en el selector de fechas, que es de un tercero.",
+   "CI runs in an environment the producer cannot modify. It passes 212 tests, static analysis, dependency checks and licence checks on the integrated tree. The accessibility scanner, a required custom gate, finds insufficient contrast in a third-party date picker."
+  ],
+  [
+   "Con historias de usuario, este incidente habría sido un ticket de bug suelto. Aquí quedó ligado a CAP-7, y G3 exigirá REG-1 en todo cambio posterior de esa capability. OBJ-3 registra lo que costaron los dos intents, fallas incluidas. Y el proceso cambió con una hipótesis que se puede medir.",
+   "In a user-story workflow this incident could have ended up as a standalone bug ticket. Here it is linked to CAP-7, and G3 will require REG-1 for every later change to that capability. OBJ-3 records the cost of both intents, including failures. The process change has a measurable hypothesis."
+  ],
+  [
+   "En riesgo medio, el chequeo automático corre y además la dueña confirma. Antes, review-agent corrió H-1, H-2 y H-3 sobre la base, sin el cambio: las tres fallan, así que pueden distinguir el trabajo hecho de no hacer nada. Esa corrida queda en la evidencia de G0, atada a la revisión 2.",
+   "At medium risk the automated check runs and the intent owner confirms. Before G0, review-agent ran H-1, H-2 and H-3 on the base without the change. All three fail, so they can distinguish the finished work from the base. G0 evidence records the base run and is bound to revision 2."
+  ],
+  [
+   "El revisor corre REG-1 y pasa. El core evaluator comprueba que la evidencia de G3 la nombre entre sus checks (C16); que de verdad corrió lo atestigua el reporte de G3, atado al digest, no el core evaluator. Luis libera la versión 2.15. La capability suma su segundo intent.",
+   "The reviewer runs REG-1 and it passes. The core evaluator checks that G3 evidence lists it among the checks (C16). The G3 report, bound to the digest, attests that it ran. Luis releases version 2.15. The capability records its second intent."
+  ],
+  [
+   "La señal fue de severidad media, así que el piso de CAP-7 sube a medio hasta el 1 de marzo. Durante ese tiempo, ningún cambio a la consulta de facturas puede entrar como riesgo bajo (regla C15): más ojos humanos justo donde producción mostró que hacía falta.",
+   "The signal was medium severity, so CAP-7's risk floor rises to medium until 1 March. Until then every change to invoice lookup is at least medium risk (C15), requiring more human oversight where production showed it was needed."
+  ],
+  [
+   "Con W1 y W2 listos corre W3. Al terminar, el control plane congela el resultado como un subject inmutable: el árbol integrado más su manifiesto, identificado por un digest. Desde aquí, toda evidencia habla de ese digest, no de «la rama».",
+   "W3 runs once W1 and W2 are ready. On completion, the control plane freezes the result as an immutable subject: the integrated tree and its manifest, identified by a digest. From this point, all evidence on the subject is bound to that digest."
+  ],
+  [
+   "Una work unit puede arrancar apenas sus dependencias terminaron bien: W1 y W2 no dependen de nada y podrían correr en paralelo; en este decision log corre primero W1. Cada escritura pasa por los guardrails; esta está dentro del grant.",
+   "A work unit can start as soon as all its dependencies succeed. W1 and W2 have no dependencies and could run in parallel. W1 runs first in this decision log. Guardrails check every write. This one is within the grant."
+  ],
+  [
+   "Todo parte de un resultado de negocio medible, no de una lista de tareas. Soporte recibe 120 tickets por semana de clientes que no encuentran sus facturas. Ana fija la meta: bajar a 84 (−30 %) antes de fin de marzo.",
+   "Work starts with a measurable business outcome. Support gets 120 tickets a week from customers who cannot find their invoices. Ana sets a target of 84 tickets a week (−30%) by the end of March."
+  ],
+  [
+   "Desde riesgo medio, quien aprueba es una persona que no planificó ni produjo. Luis revisa el impacto en la API, que los grants no se amplíen y que el presupuesto alcance con margen para reintentos.",
+   "At medium and high risk, a person who did not plan or produce the work approves it. Luis checks the API impact, confirms that the grants do not expand and makes sure the budget leaves room for retries."
+  ],
+  [
+   "El chequeo de completitud no encuentra un resultado observable ni non-goals. No hay forma de escribir una prueba que diga si «mejorar la búsqueda» se cumplió. El intent se queda en Proposed.",
+   "The completeness check finds no observable outcome or non-goals. There is no test that can determine whether ‘improve search’ was achieved. The intent remains Proposed."
+  ],
+  [
+   "Un grafo de work units, no un sprint backlog. Cada work unit recibe solo los permisos que necesita, siempre dentro de los del intent: escribir en la parte web del repo, nunca en el backend.",
+   "The plan is a graph of work units. Each unit receives only the grants it needs, within the intent's grants. Writes are limited to the web portion of the repository."
+  ],
+  [
+   "En vez de una historia de usuario, un intent: un resultado con dueña, riesgo y presupuesto. Ana lo clasifica como riesgo medio porque toca datos de clientes (el factor más alto manda).",
+   "An intent defines an outcome with an owner, a risk tier and a budget. Ana classifies it as medium risk because it touches customer data. The highest risk factor determines the tier."
+  ],
+  [
+   "Ahora el resultado se puede probar, dice qué queda fuera y fija restricciones que se pueden chequear. Al subir la revisión, la evidencia de la revisión 1 vence: ya no juzga lo mismo.",
+   "The new revision defines a testable outcome, explicit non-goals and verifiable constraints. Evidence for revision 1 expires because it judged a different revision."
+  ],
+  [
+   "No hay que adivinar qué cambio la causó. El digest que corría lleva al release v2.14, que trae INT-214, que cambió CAP-7, que sirve a OBJ-3. Es una consulta, no arqueología.",
+   "The deployed digest leads to release v2.14, which includes INT-214. That intent changed CAP-7, which serves OBJ-3. The records make this chain a direct lookup."
+  ],
+  [
+   "La capability es el registro que dura: va a juntar todos los intents que la cambien, lo que falle en producción y lo que cueste. Arranca sin historia, con piso de riesgo bajo.",
+   "The capability is the long-lived record of all intents that change it, production failures and costs. It starts with no history and a low risk floor."
+  ],
+  [
+   "visible: tests de filtros y del contrato de API · oculto: H-1, H-2, H-3 (suite comprometida por digest, en vault:verifier/INT-214) · juicio: Luis, si sale en el muestreo",
+   "visible: filter and API contract tests · hidden: H-1, H-2, H-3 (suite committed by digest, in vault:verifier/INT-214) · judgement: Luis, if selected by sampling"
+  ],
+  [
+   "Escenario ficticio: personas, montos y fechas son de ejemplo. Las decisiones del core evaluator que aparecen en los pasos son reales: se calcularon corriendo ",
+   "This scenario uses fictional people, amounts and dates. The core evaluator decisions shown in the steps were computed by running "
+  ],
+  [
+   "Ana abre INT-220 para corregir el filtro. Parece un cambio chico y lo marca como riesgo bajo. El core evaluator lo rechaza: la capability tiene piso medio.",
+   "Ana opens INT-220 to fix the filter. It looks like a small change, so she marks it as low risk. The core evaluator denies it because the capability has a medium risk floor."
+  ],
+  [
+   "No basta con arreglar el código; hay que arreglar el método donde falló. Si el cambio no ayuda en dos ciclos, se revierte.",
+   "The team fixes the part of the method that failed as well as the code. If the process change does not help within two cycles, it is reverted."
+  ],
+  [
+   " de $4.50: el límite de $5.00 menos los $0.50 que el control plane reservó al abrir para la verificación",
+   " of US$4.50: the US$5.00 limit minus US$0.50 reserved for verification when the control plane opened the run"
+  ],
+  [
+   " entre los dos intents (agentes con fallas incluidas, más la verificación) + 38 tickets del incidente",
+   " across both intents (agent costs including failures, plus verification) + 38 incident tickets"
+  ],
+  [
+   "2 intents · 1 incidente medio · escapó de G3 · REG-1 obligatoria · piso medio hasta 1 mar",
+   "2 intents · 1 medium-severity incident · missed by G3 · REG-1 required · medium risk floor until 1 Mar"
+  ],
+  [
+   "X-accessibility · Luis · «date picker de terceros, va en INT-219» · vence 15 ene 2027",
+   "X-accessibility · Luis · ‘third-party date picker, tracked in INT-219’ · expires 15 Jan 2027"
+  ],
+  [
+   "Aquí van a aparecer el plan, el ledger, la evidencia, los guardrails y el release log.",
+   "The plan, ledger, evidence, guardrails and release log will appear here."
+  ],
+  [
+   "«Este mes» excluye facturas del último día después de las 21:00 en UTC−3",
+   "‘This month’ excludes invoices from the last day after 21:00 in UTC−3"
+  ],
+  [
+   "«Este mes» incluye el último día del mes en la zona horaria de cada cliente",
+   "‘This month’ includes the last day of the month in each customer's time zone"
+  ],
+  [
+   " de $4.50 disponibles ($0.50 reservados para verificación; costó $0.42)",
+   " of US$4.50 available (US$0.50 reserved for verification, which cost US$0.42)"
+  ],
+  [
+   "El listado de facturas se puede filtrar por estado y por rango de fechas",
+   "The invoices list can be filtered by status and date range"
+  ],
+  [
+   "LR-5 · Observación: los contratos con fechas no piden zonas horarias",
+   "LR-5 · Observation: date-related contracts omit time zones"
+  ],
+  [
+   "G0 · INT-214 r1 · fail: resultado no observable, faltan non-goals",
+   "G0 · INT-214 r1 · fail: outcome not observable, non-goals missing"
+  ],
+  [
+   "10.000 facturas en < 2 s · fechas en la zona horaria del cliente",
+   "10,000 invoices in < 2 s · dates in the customer's time zone"
+  ],
+  [
+   "Cambio: G0 exige casos de zona horaria en todo intent con fechas",
+   "Change: G0 requires time zone cases for every intent involving dates"
+  ],
+  [
+   "Evidencia esperada: cero señales por zona horaria en 2 ciclos",
+   "Expected evidence: zero time zone signals in 2 cycles"
+  ],
+  [
+   "Verifier · agente independiente (guarda las pruebas ocultas)",
+   "Verifier · independent agent (holds the hidden checks)"
+  ],
+  [
+   " sobre los bundles del escenario al construir esta página (",
+   " on the scenario bundles when building this page ("
+  ],
+  [
+   "(vista simplificada; el formato real está en el bundle)",
+   "(simplified view, see the bundle for the full format)"
+  ],
+  [
+   "«Este mes» incluye el último día en UTC−3 y UTC+9",
+   "‘This month’ includes the last day in UTC−3 and UTC+9"
+  ],
+  [
+   "# reference/validate.py sobre el bundle del escenario ",
+   "# reference/validate.py on scenario bundle "
+  ],
+  [
+   "W2, intento 2: Luis decide reintentar dentro del scope",
+   "W2, attempt 2: Luis decides to retry within scope"
+  ],
+  [
+   " (agentes con fallas incluidas, más la verificación)",
+   " (agent costs including failures, plus verification)"
+  ],
+  [
+   "Un rango que cruza fin de mes trae todas las facturas",
+   "A date range crossing a month boundary returns all invoices"
+  ],
+  [
+   "G3: aceptación independiente con las pruebas ocultas",
+   "G3: independent acceptance with hidden checks"
+  ],
+  [
+   "X-accessibility · fail · contraste del date picker",
+   "X-accessibility · fail · date picker contrast"
+  ],
+  [
+   "Approver, verifier y release authority · tech lead",
+   "Approver, verifier and release authority · tech lead"
+  ],
+  [
+   "REG-1 agregada · piso medium hasta 1 mar · LR-5",
+   "REG-1 added · medium risk floor until 1 Mar · LR-5"
+  ],
+  [
+   "G0 lo rechaza: «mejorar» no se puede verificar",
+   "G0 rejects the intent: ‘improve’ is unverifiable"
+  ],
+  [
+   "G3 · pass · corrió H-1, H-2, H-3 · traza 6/6",
+   "G3 · pass · ran H-1, H-2, H-3 · traced 6/6"
+  ],
+  [
+   "Lo que se sabe más allá del paso a producción",
+   "What we know after release"
+  ],
+  [
+   "Checker · sistema que el productor no controla",
+   "Checker · system outside the producer's control"
+  ],
+  [
+   "La evidencia G0 de la revisión 1 queda vencida",
+   "G0 evidence for revision 1 expires"
+  ],
+  [
+   "En producción: faltan las facturas del día 31",
+   "In production: invoices from the 31st are missing"
+  ],
+  [
+   "El core evaluator de referencia sobre el bundle",
+   "Reference core evaluator run on the bundle"
+  ],
+  [
+   "LR-5: casos de zona horaria obligatorios en G0",
+   "LR-5: time zone cases required at G0"
+  ],
+  [
+   "Sistema · estado, grants, guardrails, ledger",
+   "System · state, grants, guardrails, ledger"
+  ],
+  [
+   "Chequeo automático de completitud · sistema",
+   "Automated completeness check · system"
+  ],
+  [
+   "Reducir los tickets de soporte sobre facturas",
+   "Reduce invoice support tickets"
+  ],
+  [
+   "Intent de reparación… como «riesgo bajo»",
+   "A repair intent filed as ‘low risk’"
+  ],
+  [
+   "INT-220 W1 · intento 1 · $0.38 · succeeded",
+   "INT-220 W1 · attempt 1 · US$0.38 · succeeded"
+  ],
+  [
+   "tickets de soporte sobre facturas por semana",
+   "invoice support tickets per week"
+  ],
+  [
+   "El verification contract, antes de ejecutar",
+   "The verification contract comes before execution"
+  ],
+  [
+   "G2: chequeos deterministas sobre el digest",
+   "G2: deterministic checks on the subject"
+  ],
+  [
+   "Un waiver con nombre, razón y vencimiento",
+   "A waiver with a named approver, reason and expiry"
+  ],
+  [
+   "Mostrar u ocultar el panel de operación",
+   "Show or hide the operations panel"
+  ],
+  [
+   "Registra la capability que lo va a mover",
+   "Ana records the capability that serves the objective"
+  ],
+  [
+   "120 → 91 / semana (−24 % de −30 %)",
+   "120 → 91 per week (−24% vs −30% target)"
+  ],
+  [
+   "$5.00 · máx. 3 intentos por work unit",
+   "US$5.00 · max. 3 attempts per work unit"
+  ],
+  [
+   "G1: Luis aprueba plan, permisos y plata",
+   "G1: Luis approves the plan, grants and budget"
+  ],
+  [
+   "Sube el piso de riesgo de la capability",
+   "The capability's risk floor rises"
+  ],
+  [
+   "DENY · W2 fuera de su scope (backend)",
+   "DENY · W2 outside its scope (backend)"
+  ],
+  [
+   "Riesgo medio… pero G3 se salta REG-1",
+   "Medium risk, but G3 skips REG-1"
+  ],
+  [
+   "W1 · intento 1 · $0.42 · succeeded",
+   "W1 · attempt 1 · US$0.42 · succeeded"
+  ],
+  [
+   "W2 · intento 2 · $0.55 · succeeded",
+   "W2 · attempt 2 · US$0.55 · succeeded"
+  ],
+  [
+   "W3 · intento 1 · $0.73 · succeeded",
+   "W3 · attempt 1 · US$0.73 · succeeded"
+  ],
+  [
+   "Logrado: 62 % de usuarios usa filtros",
+   "Achieved: 62% of users use the filters"
+  ],
+  [
+   "Ana escribe el objetivo estratégico",
+   "Ana writes the strategic objective"
+  ],
+  [
+   "84 / semana (−30 %) al 31 mar 2027",
+   "84 per week (−30%) by 31 Mar 2027"
+  ],
+  [
+   "W2, intento 1: un guardrail lo frena",
+   "W2, attempt 1: a guardrail stops it"
+  ],
+  [
+   "Checker de accesibilidad · sistema",
+   "Accessibility checker · system"
+  ],
+  [
+   "Exportar, búsqueda por texto libre",
+   "Export, free-text search"
+  ],
+  [
+   "W2 · intento 1 · $0.61 · aborted",
+   "W2 · attempt 1 · US$0.61 · aborted"
+  ],
+  [
+   "La falla se sigue hasta el objetivo",
+   "The failure is traced back to the objective"
+  ],
+  [
+   "G3 corre REG-1: aceptado y liberado",
+   "G3 runs REG-1: accepted and released"
+  ],
+  [
+   "Trazabilidad: lo que queda escrito",
+   "Traceability: what gets recorded"
+  ],
+  [
+   "W3 termina y el subject se congela",
+   "W3 finishes and the subject is frozen"
+  ],
+  [
+   "Un learning record para el proceso",
+   "A learning record for the process"
+  ],
+  [
+   "espera la decisión de una persona",
+   "awaiting a human decision"
+  ],
+  [
+   "allow · W1 escribe en api-client",
+   "allow · W1 writes to api-client"
+  ],
+  [
+   "allow · W2 escribe en components",
+   "allow · W2 writes to components"
+  ],
+  [
+   "> Reducir tickets sobre facturas<",
+   "> Reduce invoice support tickets<"
+  ],
+  [
+   "Cambiar entre tema claro y oscuro",
+   "Switch between light and dark themes"
+  ],
+  [
+   "Operator · soporte y operación",
+   "Operator · support and operations"
+  ],
+  [
+   "Mejorar la búsqueda de facturas",
+   "Improve invoice search"
+  ],
+  [
+   "¿Qué gate debió atraparla? G3",
+   "Which gate should have caught it? G3"
+  ],
+  [
+   "G0 de r1: vencida al pasar a r2.",
+   "G0 evidence for r1 expired when r2 was created."
+  ],
+  [
+   "lo que decidieron los guardrails",
+   "what the guardrails decided"
+  ],
+  [
+   "Agile for Agents · paso a paso",
+   "Agile for Agents · step by step"
+  ],
+  [
+   "10.000 facturas en menos de 2 s",
+   "10,000 invoices in under 2 s"
+  ],
+  [
+   "en la base fallan H-1, H-2, H-3",
+   "H-1, H-2 and H-3 fail on the base"
+  ],
+  [
+   "cambia el proceso con evidencia",
+   "changes the process using evidence"
+  ],
+  [
+   "G0 pasa: el intent está listo",
+   "G0 passes: the intent is ready"
+  ],
+  [
+   "G2 · pass · 212 tests sobre ",
+   "G2 · pass · 212 tests on "
+  ],
+  [
+   "Reproducir o pausar (espacio)",
+   "Play or pause (Space)"
+  ],
+  [
+   "Ana lo reescribe: revisión 2",
+   "Ana rewrites the intent: revision 2"
+  ],
+  [
+   "grants emitidos por work unit",
+   "grants issued per work unit"
+  ],
+  [
+   "Todavía no hay nada escrito.",
+   "Nothing has been recorded yet."
+  ],
+  [
+   "Qué se escribe en este paso ",
+   "What gets recorded in this step "
+  ],
+  [
+   "grants emitidos a W1, W2, W3",
+   "grants issued to W1, W2, W3"
+  ],
+  [
+   "aria-label=\"Paso siguiente\"",
+   "aria-label=\"Next step\""
+  ],
+  [
+   "W2 · componentes de filtro",
+   "W2 · filter components"
+  ],
+  [
+   "INC-31 · 38 tickets en 2 h",
+   "INC-31 · 38 tickets in 2 h"
+  ],
+  [
+   "> Consulta de facturas → ",
+   "> Invoice lookup → "
+  ],
+  [
+   "las guarda quien no produjo",
+   "held by a non-contributor"
+  ],
+  [
+   "aria-label=\"Paso anterior\"",
+   "aria-label=\"Previous step\""
+  ],
+  [
+   ", incluido en esta página",
+   ", embedded in this page"
+  ],
+  [
+   "Primer borrador del intent",
+   "First draft of the intent"
+  ],
+  [
+   "medium (datos de clientes)",
+   "medium (customer data)"
+  ],
+  [
+   "Estado + fechas combinados",
+   "Combined status and date filters"
+  ],
+  [
+   "El planner propone el plan",
+   "The planner proposes the plan"
+  ],
+  [
+   "G4: Luis decide el release",
+   "G4: Luis decides on the release"
+  ],
+  [
+   "medium · hasta 1 mar 2027",
+   "medium · until 1 Mar 2027"
+  ],
+  [
+   "abierto: falta llegar a 84",
+   "open: target of 84 still to reach"
+  ],
+  [
+   "atada a revisión y digest",
+   "bound to the revision and digest"
+  ],
+  [
+   "aria-label=\"Trazabilidad\"",
+   "aria-label=\"Traceability\""
+  ],
+  [
+   "G3 (H-1 solo probaba UTC)",
+   "G3 (H-1 only checked UTC)"
+  ],
+  [
+   "Outcome review de INT-214",
+   "Outcome review for INT-214"
+  ],
+  [
+   "Intent owner · producto",
+   "Intent owner · product"
+  ],
+  [
+   "W1, intento 1: sale bien",
+   "W1, attempt 1: succeeds"
+  ],
+  [
+   "aria-label=\"Operación\"",
+   "aria-label=\"Operations\""
+  ],
+  [
+   "Feedback de producción",
+   "Production feedback"
+  ],
+  [
+   "\"Intent de reparación\"",
+   "\"Repair intent\""
+  ],
+  [
+   "aria-label=\"Velocidad\"",
+   "aria-label=\"Playback speed\""
+  ],
+  [
+   "medium (piso de CAP-7)",
+   "medium (CAP-7 risk floor)"
+  ],
+  [
+   "← mapa del proceso",
+   "← process map"
+  ],
+  [
+   "Paso siguiente (→)",
+   "Next step (→)"
+  ],
+  [
+   "Consulta de facturas",
+   "Invoice lookup"
+  ],
+  [
+   "W1 · cliente de API",
+   "W1 · API client"
+  ],
+  [
+   "Paso anterior (←)",
+   "Previous step (←)"
+  ],
+  [
+   "Lo que queda sabido",
+   "What we learned"
+  ],
+  [
+   "corrió H-1 y REG-1",
+   "ran H-1 and REG-1"
+  ],
+  [
+   "Tema claro u oscuro",
+   "Light or dark theme"
+  ],
+  [
+   "AFA · paso a paso",
+   "AFA · step by step"
+  ],
+  [
+   "Producer · agente",
+   "Producer · agent"
+  ],
+  [
+   "INT-214, trabajo: ",
+   "INT-214, work: "
+  ],
+  [
+   "Planner · agente",
+   "Planner · agent"
+  ],
+  [
+   "aria-label=\"Paso ",
+   "aria-label=\"Step "
+  ],
+  [
+   "grafo, no sprint",
+   "work unit graph"
+  ],
+  [
+   "Pasos, por fase",
+   "Steps by phase"
+  ],
+  [
+   "\"Restricciones\"",
+   "\"Constraints\""
+  ],
+  [
+   "Subject en prod",
+   "Subject in production"
+  ],
+  [
+   "\"Se escapó de\"",
+   "\"Missed by\""
+  ],
+  [
+   "Plan de INT-214",
+   "Plan for INT-214"
+  ],
+  [
+   "Ver operación",
+   "Show operations"
+  ],
+  [
+   "[\"Producción\"",
+   "[\"Production\""
+  ],
+  [
+   "4–6 ene 2027",
+   "4–6 Jan 2027"
+  ],
+  [
+   "\"Vista simple\"",
+   "\"Simple view\""
+  ],
+  [
+   "[\"Ejecución\"",
+   "[\"Execution\""
+  ],
+  [
+   "\"Línea base\"",
+   "\"Baseline\""
+  ],
+  [
+   "\"Presupuesto\"",
+   "\"Budget\""
+  ],
+  [
+   "W3 · página",
+   "W3 · page"
+  ],
+  [
+   "\"Aprendizaje\"",
+   "\"Learning\""
+  ],
+  [
+   ">Operación<",
+   ">Operations<"
+  ],
+  [
+   "120 / semana",
+   "120 per week"
+  ],
+  [
+   "\"Oculta H-1\"",
+   "\"Hidden check H-1\""
+  ],
+  [
+   "\"Oculta H-2\"",
+   "\"Hidden check H-2\""
+  ],
+  [
+   "\"Oculta H-3\"",
+   "\"Hidden check H-3\""
+  ],
+  [
+   "\"Qué pasó\"",
+   "\"What happened\""
+  ],
+  [
+   "\"Resuelta a\"",
+   "\"Resolved to\""
+  ],
+  [
+   "\"Incidentes\"",
+   "\"Incidents\""
+  ],
+  [
+   "\"Al inicio\"",
+   "\"First step\""
+  ],
+  [
+   "30 nov 2026",
+   "30 Nov 2026"
+  ],
+  [
+   "12 dic 2026",
+   "12 Dec 2026"
+  ],
+  [
+   "31 dic 2026",
+   "31 Dec 2026"
+  ],
+  [
+   "15 ene 2027",
+   "15 Jan 2027"
+  ],
+  [
+   "\"Revisión\"",
+   "\"Revision\""
+  ],
+  [
+   "\"Resultado\"",
+   "\"Outcome\""
+  ],
+  [
+   "\"Severidad\"",
+   "\"Severity\""
+  ],
+  [
+   "\"Observado\"",
+   "\"Observed\""
+  ],
+  [
+   ">La cadena<",
+   ">The trace<"
+  ],
+  [
+   ">Resultado<",
+   ">Outcome<"
+  ],
+  [
+   "\"Al final\"",
+   "\"Last step\""
+  ],
+  [
+   "\"Producto\"",
+   "\"Product\""
+  ],
+  [
+   "1 dic 2026",
+   "1 Dec 2026"
+  ],
+  [
+   "2 dic 2026",
+   "2 Dec 2026"
+  ],
+  [
+   "3 dic 2026",
+   "3 Dec 2026"
+  ],
+  [
+   "4 dic 2026",
+   "4 Dec 2026"
+  ],
+  [
+   "5 dic 2026",
+   "5 Dec 2026"
+  ],
+  [
+   "8 dic 2026",
+   "8 Dec 2026"
+  ],
+  [
+   "1 ene 2027",
+   "1 Jan 2027"
+  ],
+  [
+   "2 ene 2027",
+   "2 Jan 2027"
+  ],
+  [
+   "3 ene 2027",
+   "3 Jan 2027"
+  ],
+  [
+   "6 ene 2027",
+   "6 Jan 2027"
+  ],
+  [
+   "\"Objetivo\"",
+   "\"Objective\""
+  ],
+  [
+   "\"Métrica\"",
+   "\"Metric\""
+  ],
+  [
+   "\"Contrato\"",
+   "\"Contract\""
+  ],
+  [
+   "\"Acciones\"",
+   "\"Actions\""
+  ],
+  [
+   ">Objetivo<",
+   ">Objective<"
+  ],
+  [
+   " en fallas",
+   " on failed attempts"
+  ],
+  [
+   " · vence ",
+   " · expires "
+  ],
+  [
+   ">Rápido<",
+   ">Fast<"
+  ],
+  [
+   "\"Nace de\"",
+   "\"Origin\""
+  ],
+  [
+   "\"Memoria\"",
+   "\"History\""
+  ],
+  [
+   "\"Dueña\"",
+   "\"Owner\""
+  ],
+  [
+   "\"Riesgo\"",
+   "\"Risk\""
+  ],
+  [
+   "\"Estado\"",
+   "\"Status\""
+  ],
+  [
+   "\"Avance\"",
+   "\"Progress\""
+  ],
+  [
+   ">Lento<",
+   ">Slow<"
+  ],
+  [
+   "\"Costo\"",
+   "\"Cost\""
+  ],
+  [
+   ">Costo<",
+   ">Cost<"
+  ],
+  [
+   "\"Pausa\"",
+   "\"Pause\""
+  ],
+  [
+   "\"Meta\"",
+   "\"Target\""
+  ],
+  [
+   "\"Tipo\"",
+   "\"Type\""
+  ],
+  [
+   "`Paso ",
+   "`Step "
+  ],
+  [
+   " de ",
+   " of "
+  ],
+  [
+   "\"$\"",
+   "\"US$\""
+  ],
+  [
+   "\"Ejecución\"",
+   "\"Execution\""
+  ],
+  [
+   "\"Producción\"",
+   "\"Production\""
+  ],
+  [
+   "\"Reparación\"",
+   "\"Repair\""
+  ]
+ ]
+}

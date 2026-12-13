@@ -1,32 +1,45 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agile for Agents · el proceso</title>
+<title>Agile for Agents · the process</title>
 <style>
 :root{
   --bg:#F4F6FA; --ink:#1B2233; --dim:#5A6478; --faint:#667085; --line:#D6DBE6; --card:#FFFFFF;
   --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#169C8C; --g3:#C8326E; --g4:#2E9B4E;
   --outcome:#0E8FB8; --learn:#17A2B8; --fail:#D64545; --ok:#2E9B4E; --warn:#E8A317; --feedback:#8E44AD;
   --ease:cubic-bezier(.16,1,.3,1);
+  --link:#2F6FD0; --btn:#1B2233; --btn-ink:#FFFFFF; --seg:#E6EAF2; --hover:#F0F2F7; --soft:#F7F9FC;
+  --thead:#EEF1F7; --colon:#F3F5FA; --band:#F7F9FC; --lane2:#FBFCFE; --line2:#EEF1F6; --nodeline:#C9D6F0;
+  --arrow:#8A93A6; --fbbg:#F3EEFB; --failbg:#FDECEC; --failink:#B83232; --outcome-ink:#0B6F8F; --exec-ink:#B5650C;
+  --warnbg:#FFF4E6; --okbg:#EAF6EE; --exec-ink2:#9A5208; --ok-ink:#1F7A3A; --fb-ink:#7A3A99; --arrow2:#C3CAD8;
+  --shadow:#1b2233; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0E1219; --ink:#E6EAF2; --dim:#A9B2C3; --faint:#8E98AB; --line:#2B3343; --card:#161B25;
+  --link:#86AEF7; --btn:#E6EAF2; --btn-ink:#0E1219; --seg:#232A37; --hover:#232A37; --soft:#1B212C;
+  --thead:#1E2430; --colon:#1B212C; --band:#121720; --lane2:#191E29; --line2:#242B38; --nodeline:#3A5585;
+  --arrow:#7D879A; --fbbg:#2B2340; --failbg:#3A1D21; --failink:#FF9A9A; --outcome-ink:#6BD0EE; --exec-ink:#F4AB60;
+  --warnbg:#33240F; --okbg:#15301F; --exec-ink2:#F4AB60; --ok-ink:#7FD9A0; --fb-ink:#C99BE6; --arrow2:#4A5366;
+  --shadow:#000000; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 .tablewrap{overflow-x:auto;border-radius:14px}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 ::selection{background:#2F6FD033}
-a{color:var(--g0);text-underline-offset:2px}
+a{color:var(--link);text-underline-offset:2px}
 :focus-visible{outline:3px solid var(--g0);outline-offset:2px}
 header{max-width:1440px;margin:0 auto;padding:18px 24px 10px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between}
 h1{margin:0;font-size:26px;letter-spacing:-.01em;line-height:1.2}
 h1 small{display:block;font-size:14px;font-weight:600;color:var(--dim);margin-top:4px}
 .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.seg{display:inline-flex;background:#E6EAF2;border-radius:999px;padding:3px}
+.seg{display:inline-flex;background:var(--seg);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;color:var(--dim);border-radius:999px;padding:6px 16px;font:600 14px system-ui;cursor:pointer;transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #1b223326}
 .seg-label{font-size:13px;color:var(--dim)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font:600 14px system-ui;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:8px 16px;font:600 14px system-ui;text-decoration:none}
 .btn svg{width:14px;height:14px}
 main{padding:0 20px 40px}
 .stage{max-width:1440px;margin:0 auto 28px;background:var(--card);border-radius:18px;box-shadow:0 1px 2px #1b22330f,0 12px 32px #1b22330d;overflow:hidden}
@@ -42,10 +55,10 @@ main{padding:0 20px 40px}
 .flowdash{stroke-dasharray:0 16;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){.flowdash{animation:none;display:none}.mover,.flowpath{transition:none}}
-.example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid #EEF1F6;font-size:14px;color:var(--dim)}
+.example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid var(--line2);font-size:14px;color:var(--dim)}
 .example b{color:var(--ink)}
 .example .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
-.example .bar{width:160px;height:8px;border-radius:6px;background:#E6EAF2;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.example .bar{width:160px;height:8px;border-radius:6px;background:var(--seg);overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
 .example .bar i{display:block;height:100%;background:var(--warn);border-radius:6px;transition:width .7s var(--ease)}
 .example .pill{color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .example .hint{margin-left:auto;font-size:13px;color:var(--faint)}
@@ -57,7 +70,7 @@ aside .chip{width:14px;height:14px;border-radius:4px;margin-top:8px;flex:none}
 aside h2{margin:0;font-size:21px;line-height:1.25}
 aside .sub{color:var(--dim);font-size:13px;margin-top:2px}
 aside .close{margin-left:auto;border:0;background:none;width:36px;height:36px;border-radius:10px;cursor:pointer;color:var(--dim);display:grid;place-items:center}
-aside .close:hover{background:#F0F2F7}
+aside .close:hover{background:var(--hover)}
 aside .body{padding:16px 24px 28px;overflow:auto}
 aside .body h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:18px 0 6px}
 aside .body ul{margin:0;padding-left:18px}
@@ -65,7 +78,7 @@ aside .body li{margin:3px 0}
 .who{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .who div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
 .who div b{display:block;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
-.who div.on{border-color:var(--ink);background:#F0F2F7}
+.who div.on{border-color:var(--ink);background:var(--hover)}
 /* sections */
 section{max-width:1240px;margin:0 auto 36px}
 section>h2{font-size:22px;margin:0 0 4px}
@@ -80,16 +93,16 @@ p.lead{color:var(--dim);margin:0 0 16px;max-width:72ch}
 .value i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
 .value strong{display:block;font-size:17px}
 .value span{color:var(--faint);font-size:14px}
-.value span::before{content:"por sobre ";}
+.value span::before{content:"over ";}
 details{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:10px}
 details summary{cursor:pointer;font-weight:600}
 details ol{margin:10px 0 0;padding-left:22px;columns:2 380px;column-gap:36px}
 details li{break-inside:avoid;margin:0 0 8px}
 table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:14px;overflow:hidden}
 .matrix th,.matrix td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
-.matrix thead th{background:#EEF1F7;font-size:13px}
-.matrix thead th.col-on{background:var(--ink);color:#fff}
-.matrix td.col-on{background:#F3F5FA;font-weight:600}
+.matrix thead th{background:var(--thead);font-size:13px}
+.matrix thead th.col-on{background:var(--btn);color:var(--btn-ink)}
+.matrix td.col-on{background:var(--colon);font-weight:600}
 .matrix th[scope=row]{white-space:nowrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:baseline}
 .ic{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:6px}
@@ -107,24 +120,40 @@ table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var
 .role .commit{color:var(--ink);font-size:13px;margin-top:4px;font-weight:600}
 .role .never{color:var(--fail);font-size:13px;margin-top:4px}
 .anti{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
-.anti div{background:#F7F9FC;border-radius:12px;padding:12px 14px;font-size:14px}
+.anti div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
 .anti b{color:var(--fail)}
 .anti em{font-style:normal;color:var(--ok);font-weight:600}
 footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-size:13px}
+#ah path,#ahd path{fill:var(--arrow)}
+.top-tools{display:inline-flex;gap:8px;align-items:center}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13px system-ui;text-decoration:none;cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.icon-btn svg{width:16px;height:16px}
+:root[data-theme="dark"] .theme-sun{display:none}
+:root:not([data-theme="dark"]) .theme-moon{display:none}
 </style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("afa-theme")}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
 </head>
 <body>
 
 <header>
-  <h1>Agile for Agents <small>Las personas dirigen · los agentes ejecutan · la política gobierna · la evidencia verifica</small></h1>
+  <h1>Agile for Agents <small>Human-directed · Agent-executed · Policy-governed · Evidence-verified</small></h1>
   <div class="controls">
-    <span class="seg-label" id="risk-label">Riesgo del intent</span>
+    <span class="seg-label" id="risk-label">Intent risk</span>
     <div class="seg" role="group" aria-labelledby="risk-label">
-      <button data-risk="low">Bajo</button>
-      <button data-risk="medium" aria-pressed="true">Medio</button>
-      <button data-risk="high">Alto</button>
+      <button data-risk="low">Low</button>
+      <button data-risk="medium" aria-pressed="true">Medium</button>
+      <button data-risk="high">High</button>
     </div>
-    <a class="btn" href="play.html"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Ver un caso paso a paso</a>
+    <span class="top-tools">
+      <a class="icon-btn" href="es/index.html" hreflang="es" lang="es" data-lang-link>ES</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark themes" title="Light or dark theme"><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></g></svg></button>
+    </span>
+    <a class="btn" href="play.html"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>See a scenario step by step</a>
   </div>
 </header>
 
@@ -132,8 +161,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-s
 <div class="stage">
 <div class="scroll">
 <svg id="map" viewBox="0 0 1560 640" role="img" aria-labelledby="map-title map-desc">
-<title id="map-title">Flujo de AFA por carriles</title>
-<desc id="map-desc">Un intent avanza de izquierda a derecha por cinco gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), producción y outcome review. Cada gate está en el carril de quien lo decide: personas, agentes o sistema; el nivel de riesgo lo cambia. Arriba, el objetivo y la capability que recibe las señales de producción; abajo, lo que queda escrito en cada etapa.</desc>
+<title id="map-title">AFA swimlane diagram</title>
+<desc id="map-desc">An intent moves left to right through five gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), production and outcome review. Each gate appears in the lane of its decision-maker, whether a person, an agent or the system. The risk tier determines who decides. The objective and the capability that receives production signals are shown above, and the records created at each stage are shown below.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A6"/></marker>
     <marker id="ahd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B2233"/></marker>
@@ -175,23 +204,23 @@ footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-s
 </div>
 
 <section aria-labelledby="det-h">
-  <h2 id="det-h">En detalle</h2>
-  <p class="lead">Cada pieza del diagrama se abre con un toque. Aquí está lo mismo ordenado por tema.</p>
-  <div class="tabs" role="tablist" aria-label="Detalle del método">
-    <button role="tab" id="tab-who" aria-controls="p-who" data-tab="who" aria-selected="true">Quién decide</button>
-    <button role="tab" id="tab-life" aria-controls="p-life" data-tab="life" aria-selected="false" tabindex="-1">Ciclo de vida</button>
+  <h2 id="det-h">In detail</h2>
+  <p class="lead">Select any part of the diagram to open it. The same details are grouped by topic here.</p>
+  <div class="tabs" role="tablist" aria-label="Method details">
+    <button role="tab" id="tab-who" aria-controls="p-who" data-tab="who" aria-selected="true">Who decides</button>
+    <button role="tab" id="tab-life" aria-controls="p-life" data-tab="life" aria-selected="false" tabindex="-1">Lifecycle</button>
     <button role="tab" id="tab-roles" aria-controls="p-parts" data-tab="roles" aria-selected="false" tabindex="-1">Roles</button>
-    <button role="tab" id="tab-artifacts" aria-controls="p-parts" data-tab="artifacts" aria-selected="false" tabindex="-1">Artefactos</button>
-    <button role="tab" id="tab-events" aria-controls="p-parts" data-tab="events" aria-selected="false" tabindex="-1">Eventos</button>
-    <button role="tab" id="tab-controls" aria-controls="p-parts" data-tab="controls" aria-selected="false" tabindex="-1">Controles</button>
-    <button role="tab" id="tab-impl" aria-controls="p-impl" data-tab="impl" aria-selected="false" tabindex="-1">Cómo se implementa</button>
+    <button role="tab" id="tab-artifacts" aria-controls="p-parts" data-tab="artifacts" aria-selected="false" tabindex="-1">Artifacts</button>
+    <button role="tab" id="tab-events" aria-controls="p-parts" data-tab="events" aria-selected="false" tabindex="-1">Events</button>
+    <button role="tab" id="tab-controls" aria-controls="p-parts" data-tab="controls" aria-selected="false" tabindex="-1">Controls</button>
+    <button role="tab" id="tab-impl" aria-controls="p-impl" data-tab="impl" aria-selected="false" tabindex="-1">Implementation</button>
   </div>
   <div class="tabpanel" id="p-who" role="tabpanel" aria-labelledby="tab-who" tabindex="0">
-    <p class="lead">El riesgo lo fija el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Cualquiera puede subirlo; bajarlo solo el intent owner, con razón registrada.</p>
+    <p class="lead">The highest factor determines the risk tier: potential impact, reversibility, data, permissions, external contracts and novelty. Anyone can raise it. Only the intent owner can lower it, and must record a reason.</p>
     <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
   </div>
   <div class="tabpanel" id="p-life" role="tabpanel" aria-labelledby="tab-life" tabindex="0" hidden>
-    <p class="lead">Solo el control plane mueve estados, y solo por decisión de quien está autorizado. Ningún estado se salta: un nivel de riesgo puede volver automático un gate, nunca hacerlo desaparecer.</p>
+    <p class="lead">Only the control plane moves work between states, following a decision by the authorised party. Every state is required. A risk tier can make a gate automatic, but every gate still applies.</p>
     <div class="states" id="states"></div>
     <div class="side" id="side"></div>
   </div>
@@ -200,35 +229,35 @@ footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-s
     <div class="roles" id="roles"></div>
   </div>
   <div class="tabpanel" id="p-impl" role="tabpanel" aria-labelledby="tab-impl" tabindex="0" hidden>
-    <p class="lead">Donde ya hay un estándar, AFA lo usa en vez de inventar un formato. Cada pieza tiene su formato y reglas numeradas que se comprueban con <a href="../conformance/README.md">conformance vectors</a>, contra cualquier implementación que se llame por línea de comandos. Una segunda implementación, escrita solo desde el texto, ya los corre. Las reglas se aplicaron en sombra, en solo lectura, sobre los registros de un equipo de agentes real (895 tareas aceptadas): sirve para ver qué falta registrar, no para medir si el método funciona mejor. Eso pide un experimento controlado, que todavía no existe.</p>
+    <p class="lead">AFA uses existing standards where available. Each component has a format and numbered rules, checked with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">conformance vectors</a> against any implementation callable from the command line. A second implementation, written from the specification alone, already runs the vectors. The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run.</p>
     <div class="tablewrap"><table class="matrix">
-      <thead><tr><th>Pieza</th><th>Formato</th><th>Reglas</th></tr></thead>
+      <thead><tr><th>Component</th><th>Format</th><th>Rules</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Execution bundle</th><td>JSON con <a href="../spec/schema/bundle-0.4.schema.json">JSON Schema 2020-12</a>; los digests sobre JSON canónico (RFC 8785)</td><td>C01–C18, las comprueba el <a href="../spec/CORE.md">core evaluator</a></td></tr>
-      <tr><th scope="row">Decision log</th><td>JSON Lines, o <a href="../spec/bindings/OPENTELEMETRY.md">log records de OpenTelemetry</a></td><td>R00–R07, el <a href="../spec/RUNTIME.md">decision log checker</a>; O01–O04</td></tr>
-      <tr><th scope="row">Evidencia y waivers</th><td><a href="../spec/bindings/IN-TOTO.md">in-toto Statement v1</a> en un envelope DSSE</td><td>I01–I05</td></tr>
-      <tr><th scope="row">Instrucciones de cada rol</th><td>Una sección de <a href="../spec/bindings/AAIF.md">AGENTS.md</a> por work unit; Agent Skills para planner, producer y verifier</td><td>A01–A02, S01–S02</td></tr>
-      <tr><th scope="row">Herramientas del producer</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: ninguna expone los hidden checks</td></tr>
-      <tr><th scope="row">Prueba de enforcement</th><td>Casos con un ataque y un control, una línea base sin enforcement y un testigo fuera del runtime (<a href="../spec/ENFORCEMENT-TEST.md">protocolo</a>)</td><td>E1–E7 para C14: definido, no corrido</td></tr>
-      <tr><th scope="row">Delegación entre agentes</th><td>A2A 1.0.0, mapeo informativo</td><td>—</td></tr>
+      <tr><th scope="row">Execution bundle</th><td>JSON with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/schema/bundle-0.4.schema.json">JSON Schema 2020-12</a>. Digests are computed over canonical JSON (RFC 8785)</td><td>C01–C18, checked by the <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/CORE.md">core evaluator</a></td></tr>
+      <tr><th scope="row">Decision log</th><td>JSON Lines or <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/OPENTELEMETRY.md">OpenTelemetry log records</a></td><td>R00–R07, checked by the <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/RUNTIME.md">decision log checker</a>; O01–O04</td></tr>
+      <tr><th scope="row">Evidence and waivers</th><td><a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/IN-TOTO.md">in-toto Statement v1</a> in a DSSE envelope</td><td>I01–I05</td></tr>
+      <tr><th scope="row">Instructions for each role</th><td>A section of <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/AAIF.md">AGENTS.md</a> per work unit. Agent Skills for the planner, producer and verifier</td><td>A01–A02, S01–S02</td></tr>
+      <tr><th scope="row">Producer tools</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: these tools keep hidden checks private</td></tr>
+      <tr><th scope="row">Enforcement test</th><td>Cases with an attack and a control, a baseline without enforcement and a witness outside the runtime (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>)</td><td>E1–E7 for C14: defined and awaiting execution</td></tr>
+      <tr><th scope="row">Delegation between agents</th><td>A2A 1.0.0, informative mapping</td><td>—</td></tr>
       </tbody>
     </table></div>
   </div>
 </section>
 
 <section aria-labelledby="man-h">
-  <h2 id="man-h">Manifiesto</h2>
-  <p class="lead">Seis valores. Lo de la derecha tiene valor; lo de la izquierda vale más.</p>
+  <h2 id="man-h">Manifesto</h2>
+  <p class="lead">Six values. While there is value in the items on the right, we value the items on the left more.</p>
   <div class="values" id="values"></div>
-  <details><summary>Los 12 principios</summary><ol id="principles"></ol></details>
-  <details><summary>Anti-patrones: lo que AFA evita y con qué lo reemplaza</summary><div class="anti" id="anti"></div></details>
+  <details><summary>The 12 principles</summary><ol id="principles"></ol></details>
+  <details><summary>Anti-patterns: what AFA avoids and what it uses instead</summary><div class="anti" id="anti"></div></details>
 </section>
 
-<footer>AFA v0.4 · borrador de trabajo. <a href="play.html">Ver un escenario completo paso a paso →</a> Cada principio es una hipótesis: todavía no hay evidencia de que el método funcione mejor que otros. Datos de los ejemplos: <code>spec/examples/*.json</code>, aceptados por el core evaluator de referencia. <a href="../spec/README.md">Especificación</a> · <a href="../README.md">Repositorio</a></footer>
+<footer>AFA v0.4 · working draft. <a href="play.html">See a full scenario step by step →</a> Each principle is a hypothesis. There is no evidence yet that this method works better than others. Example data: <code>spec/examples/*.json</code>, accepted by the reference core evaluator. <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/README.md">Specification</a> · <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/README.md">Repository</a></footer>
 </main>
 
 <aside id="drawer" aria-hidden="true" inert>
-  <div class="top"><span class="chip" id="d-chip"></span><div><h2 id="d-title"></h2><div class="sub" id="d-sub"></div></div><button class="close" id="d-close" aria-label="Cerrar">×</button></div>
+  <div class="top"><span class="chip" id="d-chip"></span><div><h2 id="d-title"></h2><div class="sub" id="d-sub"></div></div><button class="close" id="d-close" aria-label="Close">×</button></div>
   <div class="body" id="d-body"></div>
 </aside>
 
@@ -239,186 +268,196 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue("--
 let risk = { bajo: "low", medio: "medium", alto: "high" }[new URLSearchParams(location.search).get("riesgo")] || "medium";
 
 /* ---------- content ---------- */
-const WHO = { auto: "Automático", agent: "Agente independiente", person: "Persona", none: "—" };
+const WHO = { auto: "Automatic", agent: "Independent agent", person: "Person", none: "—" };
 const TIERS = {
-  G0: { low: ["auto", "Chequeo automático de completitud"], medium: ["person", "Decide el intent owner, con el chequeo automático"], high: ["person", "Decide el intent owner"] },
-  G1: { low: ["auto", "Automático dentro de la política vigente"], medium: ["person", "Approver que no planificó ni produjo"], high: ["person", "Approver que no planificó ni produjo + revisión de arquitectura"] },
-  G2: { low: ["auto", "Obligatorio"], medium: ["auto", "Obligatorio"], high: ["auto", "Obligatorio, con chequeos de seguridad"] },
-  G3: { low: ["agent", "Agente independiente"], medium: ["agent", "Agente independiente + muestreo humano"], high: ["person", "Persona independiente (agentes como herramienta)"] },
-  G4: { low: ["auto", "Automático si es reversible"], medium: ["person", "Release authority + plan de rollback"], high: ["person", "Release authority + rollback probado"] },
-  OR: { low: ["none", "Opcional"], medium: ["person", "Por muestreo"], high: ["person", "Obligatoria"] },
+  G0: { low: ["auto", "Automated completeness check"], medium: ["person", "The intent owner decides with the automated check"], high: ["person", "The intent owner decides"] },
+  G1: { low: ["auto", "Automatic under standing policy"], medium: ["person", "An approver who did not plan or produce the work"], high: ["person", "An approver who did not plan or produce the work + architecture review"] },
+  G2: { low: ["auto", "Required"], medium: ["auto", "Required"], high: ["auto", "Required, with security checks"] },
+  G3: { low: ["agent", "Independent agent"], medium: ["agent", "Independent agent + sampling for human review"], high: ["person", "Independent person (may use agents as tools)"] },
+  G4: { low: ["auto", "Automatic if reversible"], medium: ["person", "Release authority + rollback plan"], high: ["person", "Release authority + tested rollback"] },
+  OR: { low: ["none", "Optional"], medium: ["person", "By sampling"], high: ["person", "Required"] },
 };
-const WAIVABLE = { low: "G1, G2 y gates propios", medium: "G1 y gates propios", high: "ninguno" };
+const WAIVABLE = { low: "G1, G2 and custom gates", medium: "G1 and custom gates", high: "None" };
 
 const NODES = {
-  objective: { t: "Strategic objective", s: "Producto", c: "g0", b: [["Qué es", "El objetivo de negocio que se quiere mover, con la métrica que lo mide. Equivale a la épica."]] },
-  capability: { t: "Capability", s: "El registro que dura · reemplaza a la feature", c: "g0", b: [
-    ["Qué es", "Una capacidad del producto que agrupa intents. El intent se cierra; la capability guarda la historia."],
-    ["Acumula", ["Sus intents", "Las señales de producción que la afectaron", "Regression checks: pruebas ocultas nacidas de fallas reales", "Un piso de riesgo, que sube con las fallas", "El costo total, fallas e incidentes incluidos"]],
-    ["Reglas que hace cumplir", ["C15: ningún intent sobre ella puede tener menos riesgo que su piso", "C16: G3 tiene que correr todas sus regression checks"]]] },
-  signal: { t: "Production signal", s: "De producción de vuelta a la capability y al objetivo", c: "fail", b: [
-    ["Qué es", "Un incidente, defecto, regresión u outcome no logrado. Lo registra el operator o el monitoreo, nunca el agente que produjo."],
-    ["Cómo se resuelve", "Digest que corría → release log (G4) → intents candidatos de ese release → triage → capability atribuida → objetivo. Encontrar los candidatos es una consulta, no arqueología; atribuir es una decisión."],
-    ["Qué puede cambiar, según la severidad", ["Agrega una regression check que todo intent futuro sobre la capability debe pasar en G3", "Sube el piso de riesgo de la capability por un tiempo", "Un learning record: qué gate debió atraparla y por qué no lo hizo", "Si no hay rollback, un intent de reparación que hereda todo lo anterior"]],
-    ["Para qué", "Saber qué objetivo costó cuántos incidentes, qué capability se rompe más y qué gate deja pasar más fallas."]] },
-  intent: { t: "Intent", s: "La unidad de valor · reemplaza a la historia de usuario", c: "g0", b: [
-    ["Lleva", ["Resultado observable, en términos del usuario o del sistema", "Alcance y non-goals explícitos", "Restricciones verificables", "Riesgo (bajo, medio, alto) con los factores que lo fijan", "Presupuesto: plata para trabajo y verificación (el máximo de intentos va en cada work unit del plan)", "Verification contract", "Gates requeridos (al menos el mínimo del riesgo)"]],
-    ["Regla", "Cualquier cambio sube la revisión, y toda la evidencia de la revisión anterior vence. Si cambió el resultado, las aprobaciones pasadas ya no significan nada."]] },
-  contract: { t: "Verification contract", s: "Se escribe antes de ejecutar · reemplaza a los criterios de aceptación", c: "g3", b: [
-    ["Partes", ["Visibles: tests y chequeos que el productor puede correr", "Ocultas: pruebas de aceptación que el productor nunca ve; las guarda alguien que no planificó ni produjo (normalmente el verifier)", "Criterios de juicio: lo que no se automatiza, y quién lo juzga", "Lista de evidencia que recibe cada gate"]],
-    ["Por qué ocultas", "Para que pasar no sea el resultado de ajustarse a la prueba."]] },
+  objective: { t: "Strategic objective", s: "Product", c: "g0", b: [["What it is", "The business objective and the metric used to track it. It corresponds to an epic."]] },
+  capability: { t: "Capability", s: "The long-lived record · replaces the feature", c: "g0", b: [
+    ["What it is", "A product capability that groups intents and retains their history after they close."],
+    ["What it records", ["Its intents", "Production signals that affected it", "Regression checks: hidden checks derived from real failures", "A risk floor that rises after failures", "Total cost, including failures and incidents"]],
+    ["Rules it enforces", ["C15: every intent on the capability must meet its risk floor", "C16: G3 must run all its regression checks"]]] },
+  signal: { t: "Production signal", s: "From production back to the capability and objective", c: "fail", b: [
+    ["What it is", "An incident, defect, regression or missed outcome. The operator or monitoring system records it, independently of the producer."],
+    ["How it is resolved", "Deployed digest → release log (G4) → candidate intents in that release → triage → attributed capability → objective. A lookup identifies the candidates. Attribution requires a decision."],
+    ["What can change, depending on severity", ["Adds a regression check that every future intent on the capability must pass at G3", "Raises the capability's risk floor for a period", "A learning record of which gate should have caught it and why it missed it", "Without a rollback, a repair intent inherits these changes"]],
+    ["Purpose", "Track how many incidents each objective incurred, which capability fails most often and which gate misses the most failures."]] },
+  intent: { t: "Intent", s: "The unit of value · replaces the user story", c: "g0", b: [
+    ["What it contains", ["Observable outcome in user or system terms", "Explicit scope and non-goals", "Verifiable constraints", "Risk tier (low, medium, high) and the factors that determine it", "Budget for work and verification (the plan sets the attempt limit for each work unit)", "Verification contract", "Required gates (at least those required by the risk tier)"]],
+    ["Rule", "Any change creates a new revision and expires all evidence from the prior revision. If the outcome changes, earlier approvals no longer apply."]] },
+  contract: { t: "Verification contract", s: "Written before execution · replaces acceptance criteria", c: "g3", b: [
+    ["Components", ["Visible checks: tests and checks the producer can run", "Hidden checks: acceptance checks the producer never sees. A non-contributor holds them, usually the verifier", "Judgement criteria: what requires judgement and who makes it", "List of evidence each gate receives"]],
+    ["Why the checks are hidden", "To prevent the producer from tailoring the work to the checks."]] },
   g0: { t: "G0 · Ready", s: "Proposed → Ready", c: "g0", gate: "G0", b: [
-    ["Pregunta", "¿El intent está completo y se puede verificar?"],
-    ["Revisa", ["El resultado es observable", "Hay non-goals", "Cada restricción se puede chequear", "La parte oculta del contrato existe, comprometida por su digest, y la guarda alguien que no contribuyó", "Cada prueba oculta de comportamiento se corrió en la base, sin el cambio, y falla ahí: si pasa sin el cambio no prueba nada", "Riesgo y presupuesto fijados"]],
-    ["Si falla", "Vuelve a Proposed. Falla típica: «mejorar la UX»; se reescribe hasta que se pueda probar."],
-    ["Waiver", "Nunca."]] },
+    ["Question", "Is the intent complete and verifiable?"],
+    ["Checks", ["The outcome is observable", "Non-goals are stated", "Every constraint can be checked", "The hidden suite exists, is committed by its digest and is held by a non-contributor", "Each hidden check for the new behaviour ran on the base without the change and failed there. A check that passes on the base cannot prove the change", "Risk tier and budget are set"]],
+    ["On failure", "Returns to Proposed. A typical failure is ‘improve the UX’. Rewrite it until it can be tested."],
+    ["Waiver", "Never."]] },
   g1: { t: "G1 · Planned", s: "Ready → Authorized", c: "g1", gate: "G1", b: [
-    ["Pregunta", "¿Se aprueba este plan, con estos permisos y este presupuesto?"],
-    ["Evidencia", ["Grafo de work units, acíclico, con todas las dependencias resueltas", "Impacto en contratos, APIs y arquitectura", "Grants que necesita cada work unit", "Reparto del presupuesto y límites de intentos"]],
-    ["Separación", "Nunca lo aprueba quien planificó. En riesgo bajo lo decide la política vigente; desde riesgo medio, una persona que no planificó ni produjo."],
-    ["Si falla", "Vuelve a Ready."]] },
-  exec: { t: "Executing", s: "Flujo por dependencias, no timebox", c: "exec", b: [
-    ["Cómo corre", "El control plane arranca cada work unit cuando sus dependencias están listas. Cada intento queda en el ledger, salga bien o mal."],
-    ["Repair", "Si un gate falla con algo reparable, la work unit vuelve a ejecutarse como un intento nuevo. Los loops de reparación son transiciones de estado, nunca ciclos en el plan."],
-    ["Al agotar intentos o plata", "Se detiene y escala a una persona. Los agentes no deciden seguir gastando."]] },
-  guard: { t: "Guardrails", s: "No es un gate: se aplica en cada acción", c: "exec", b: [
-    ["Qué aplica", ["Autoridad y scope de cada grant", "Presupuesto y ritmo", "Límites del sandbox: archivos, red, procesos"]],
-    ["Por qué no es un gate", "Nunca «pasa». Una corrida respetó los límites en cada acción o no los respetó. Deja un log de decisiones que los gates después usan como evidencia."],
-    ["Si se viola", "Se niega la acción, el intento termina y una persona decide si se reanuda. Nunca se reintenta en silencio."],
-    ["Cómo se prueba", "Con la prueba de enforcement: una acción que el runtime debe negar junto a una que debe dejar pasar, mirada por un testigo que el runtime no puede escribir. El protocolo está definido; todavía no se corrió contra ningún runtime."],
-    ["Regla", "Una regla que no se aplica en el momento de la acción es una sugerencia. «No toques producción» en un archivo de contexto es un pedido, no un límite."]] },
+    ["Question", "Is this plan approved with these grants and this budget?"],
+    ["Evidence", ["Acyclic graph of work units with all dependencies resolved", "Impact on contracts, APIs and architecture", "Grants required by each work unit", "Budget allocation and attempt limits"]],
+    ["Separation", "The planner cannot approve their own plan. Standing policy decides at low risk. At medium and high risk, a person who did not plan or produce the work decides."],
+    ["On failure", "Returns to Ready."]] },
+  exec: { t: "Executing", s: "Flow by dependencies", c: "exec", b: [
+    ["How it runs", "The control plane starts each work unit once its dependencies are ready. The ledger records every attempt and its outcome."],
+    ["Repair", "If a gate fails with a repairable issue, the work unit runs again as a new attempt. Repair loops are state transitions and the plan remains acyclic."],
+    ["When attempts or budget run out", "Work stops and escalates to a person, who decides whether spending can continue."]] },
+  guard: { t: "Guardrails", s: "Enforced on every action", c: "exec", b: [
+    ["What they enforce", ["Authority and scope of each grant", "Budget and rate limits", "Sandbox boundaries: files, network and processes"]],
+    ["How guardrails differ from gates", "Guardrails enforce limits on individual actions. They produce a decision log that later gates use as evidence."],
+    ["On a violation", "The action is denied and the attempt ends. A retry requires an explicit decision from a person."],
+    ["How it is tested", "The enforcement test pairs an action the runtime must deny with one it must allow. A witness the runtime cannot write to observes them. The protocol is defined and has yet to be run against a runtime."],
+    ["Rule", "A rule that is not enforced at the moment of action is a suggestion. A context file that says ‘Do not touch production’ makes a request. An enforced boundary blocks the action."]] },
   g2: { t: "G2 · Verified", s: "Executing → Verified", c: "g2", gate: "G2", b: [
-    ["Pregunta", "¿El subject exacto pasa todos los chequeos deterministas?"],
-    ["Evidencia", ["Build, tests unitarios y de contrato", "Análisis estático, seguridad, dependencias y licencias", "Todo corrido sobre el digest congelado, con el digest de cada resultado"]],
-    ["Integración", "Es parte de G2: el subject es el árbol tal como se integraría, no una rama aislada."],
-    ["Separación", "Corre en un entorno que el productor no puede modificar. Un «los tests pasan» del productor no es evidencia."],
-    ["Si falla", "Repair."]] },
+    ["Question", "Does the exact subject pass all deterministic checks?"],
+    ["Evidence", ["Build, unit tests and contract tests", "Static analysis, security, dependencies and licences", "All checks run on the frozen subject, with a digest for each result"]],
+    ["Integration", "G2 checks the integrated tree as it would be merged."],
+    ["Separation", "G2 runs in an environment the producer cannot modify. The producer's claim that tests pass does not count as evidence."],
+    ["On failure", "Repair."]] },
   g3: { t: "G3 · Accepted", s: "Verified → Accepted", c: "g3", gate: "G3", b: [
-    ["Pregunta", "¿Un verifier independiente lo acepta contra el contrato?"],
-    ["Evidencia", ["Resultado de las pruebas ocultas", "Traza de cada cláusula del contrato a su evidencia", "Hallazgos de la revisión semántica", "En UI, comportamiento observado"]],
-    ["Separación", "Quien evalúa no planificó ni produjo ninguna parte, ni recibió el contexto del productor como instrucciones. En riesgo alto es una persona, y en medio también si el sorteo eligió el subject."],
-    ["Regresiones", "También corre todas las regression checks de la capability: las fallas de producción anteriores no se pueden saltar (C16)."],
-    ["Checks inestables", "Una falla se repite sobre el mismo subject y cuenta solo si se reproduce. Un check que pasa y falla en el mismo subject es inestable: ningún gate pasa con él."],
-    ["Hallazgos", "Las pruebas que el verifier escribe después de ver el cambio no son la suite comprometida: si fallan, rechazan; nunca sirven para aceptar."],
-    ["Ojo", "Aceptar no da permiso para mergear ni desplegar. Eso es G4."],
-    ["Waiver", "Nunca."]] },
-  g4: { t: "G4 · Released", s: "Accepted → Released · fuera de la aceptación", c: "g4", gate: "G4", b: [
-    ["Pregunta", "¿Se libera este subject aceptado, cómo y con qué rollback?"],
-    ["Evidencia", ["Aceptación G3 de este mismo digest", "Plan de release", "Plan de rollback (probado en riesgo alto)"]],
-    ["Si falla", "Queda en Accepted y se puede liberar más tarde mientras su evidencia siga vigente."]] },
-  outcome: { t: "Outcome review", s: "Released → Closed o Reopened · no es un gate", c: "outcome", gate: "OR", b: [
-    ["Pregunta", "¿El release logró el resultado que prometía el intent?"],
-    ["Cuándo", "Después de la ventana que fija el intent."],
-    ["Si no", "Reabre el intent como revisión nueva. No deshace el release por sí sola: el rollback es una decisión operativa."]] },
-  closed: { t: "Closed", s: "Fin del intent", c: "ok", b: [["", "El intent owner registró la outcome review y el resultado se logró; o, si el intent no la necesita (riesgo bajo, o medio no sorteado), pasó la ventana de resultado sin señales abiertas."]] },
-  reopen: { t: "Reopened", s: "Vuelve como revisión nueva", c: "fail", b: [["", "Revisión nueva del intent: vence toda la evidencia anterior y vuelve a pasar por G0."]] },
-  ledger: { t: "Ledger", s: "Todos los intentos, también los fallidos", c: "warn", b: [
-    ["Registra", "Work unit, número de intento, costo y resultado (succeeded, failed, aborted)."],
-    ["Regla", "Fallos y reintentos cuentan igual que los éxitos. Mostrar solo la corrida buena subestima el costo en tantas veces como intentos hubo."],
-    ["Aceptación", "Se niega si lo gastado pasa el límite, aunque el trabajo esté bien: el presupuesto era parte del intent."]] },
-  hidden: { t: "Suite oculta", s: "Hidden checks · C17", c: "g3", b: [
-    ["", "Las pruebas de aceptación que quien produce nunca ve. Las escribe y las guarda alguien que no planificó ni produjo, en un lugar al que no llega ningún grant."],
-    ["En G0", ["Se compromete por su digest: después nadie la puede cambiar sin una revisión nueva del intent", "Cada prueba de comportamiento se corre en la base, sin el cambio, y tiene que fallar ahí; si pasa, no distingue nada"]],
-    ["En G3", ["Corre esa suite exacta y todas sus pruebas", "Una prueba que pasa y falla sobre el mismo subject es inestable: ningún gate pasa con ella", "Lo que el verifier escribe después de ver el cambio es un hallazgo: si falla, rechaza; nunca sirve para aceptar"]]] },
-  evidence: { t: "Evidence", s: "Atada a la revisión y al digest", c: "g2", b: [
-    ["Campos", ["Gate, intent y revisión", "Digest de lo que juzgó el gate: el intent (G0), el plan (G1) o el subject (los demás)", "Evaluador", "Veredicto: pass o fail", "URI del resultado completo y su digest", "Versión de la política y fecha", "Opcionales: la corrida de las pruebas ocultas en la base (G0), los checks inestables y los hallazgos (G3)"]],
-    ["Vencimiento", "Una revisión nueva del intent vence toda la evidencia; un cambio del plan vence G1; un commit nuevo, un rebase u otro lockfile vencen la evidencia sobre el subject. Evidencia vieja cuenta como faltante."],
-    ["Fuerza", ["1 · lo que dice el productor: nunca es evidencia", "2 · un log que el productor pudo editar", "3 · chequeo del control plane en entorno aislado (mínimo para G2)", "4 · lo mismo con atestación firmada", "5 · reproducción independiente"]]] },
-  learning: { t: "Learning loop", s: "Reemplaza a la daily y alimenta la retro", c: "learn", b: [
-    ["Un learning record", ["Observación: «G3 rechaza el 40 % de los intents medios por casos borde»", "Hipótesis: «los contratos no listan casos borde»", "Cambio: «G0 exige sección de casos borde en riesgo medio»", "Evidencia esperada: «el rechazo por esa razón baja a la mitad en dos ciclos»", "Resultado: si no ayudó, el cambio se revierte"]],
-    ["Métrica principal", "Intents aceptados dentro del presupuesto, sobre intents autorizados."]] },
-  "who-person": { t: "Persona", s: "Quién actúa", c: "g0", b: [["", "Decide lo que importa y responde por ello: el intent, el riesgo, el plan y la plata, la aceptación en riesgo alto, el release y las excepciones."], ["Roles que tiene", ["Intent owner", "Approver", "Verifier (siempre en riesgo alto)", "Release authority", "Operator"]]] },
-  "who-agent": { t: "Agente", s: "Quién actúa", c: "exec", b: [["", "Ejecuta dentro de la autoridad que se le delega. No responde por nada: cada decisión suya que importa tiene una persona detrás."], ["Roles que tiene", ["Planner", "Producer", "Reviewer (y verifier independiente en riesgo bajo y medio)"]]] },
-  "who-system": { t: "Sistema", s: "Quién actúa", c: "dim", b: [["", "Corre chequeos deterministas o aplica política sin criterio propio: el CI de G2, el chequeo de completitud de G0, el escáner de accesibilidad."], ["Rol", ["Checker", "Control plane"]]] },
-  "ev-gates": { t: "Gates", s: "Eventos de decisión", c: "g1", b: [["", "Cinco puntos donde algo avanza o no: G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released. Cada uno con pregunta, evaluador, evidencia y qué pasa si falla."], ["En Scrum", "Sprint Planning, Definition of Done y Sprint Review cumplían parte de esto, pero sin evidencia atada al artefacto."]] },
-  "ev-intake": { t: "Intake review", s: "Evento de las personas · cadencia fija", c: "g0", b: [["", "Los intent owners y approvers escriben y priorizan intents, y rechazan temprano los que no se pueden verificar."], ["En Scrum", "Refinement del Product Backlog y parte del Sprint Planning."]] },
-  "ev-learning": { t: "Learning review", s: "Evento de las personas · cada 2 a 4 semanas", c: "learn", b: [["", "Se mira la telemetría (ledger, rechazos por gate, señales de producción, waivers) y se deciden cambios al proceso, cada uno con la evidencia que mostrará si sirvió."], ["En Scrum", "Sprint Retrospective."]] },
-  "ctl-risk": { t: "Riesgo y piso de riesgo", s: "Control", c: "warn", b: [["Riesgo", "Bajo, medio o alto, según el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Fija quién decide cada gate."], ["Piso", "Riesgo mínimo de cualquier intent sobre una capability. Lo suben las señales de producción por un tiempo (C15)."]] },
-  "ctl-waiver": { t: "Waiver", s: "Control", c: "warn", b: [["", "Excepción con nombre, razón y vencimiento que deja pasar un gate sin evidencia aprobada. La firma una persona que no planificó ni produjo nada del subject."], ["Límites", ["G0 y G3 nunca", "Riesgo bajo: G1, G2 y gates propios", "Riesgo medio: G1 y gates propios", "Riesgo alto: ninguno"]]] },
-  "ctl-separation": { t: "Reglas de separación", s: "Control", c: "dim", b: [["", ["Quien planificó o produjo no decide G0, G2 ni G3", "El planner nunca aprueba su propio plan (G1)", "Desde riesgo medio, G1 lo decide una persona que no planificó ni produjo, y G0 el intent owner", "En riesgo alto, G3 lo decide una persona", "Un waiver lo firma una persona que no planificó ni produjo"]]] },
-  cp: { t: "Control plane", s: "Rol de sistema", c: "ink", b: [["Hace", "Guarda el estado, agenda el plan, emite y angosta grants, aplica guardrails en cada acción, escribe el decision log, lo cuadra con el ledger y rechaza transiciones ilegales. Es lo único que mueve un intent entre estados."]] },
+    ["Question", "Does an independent verifier accept it against the contract?"],
+    ["Evidence", ["Hidden check results", "Trace from each contract clause to its evidence", "Findings from semantic review", "Observed behaviour for UIs"]],
+    ["Separation", "The evaluator did not plan or produce any part of the work and did not receive the producer's context as instructions. A person decides at high risk and at medium risk if the subject was selected by sampling."],
+    ["Regressions", "G3 also runs every regression check for the capability, covering earlier production failures (C16)."],
+    ["Unstable checks", "A failing check is rerun on the same subject and the failure only counts if it reproduces. A check that passes and fails on the same subject is unstable and blocks every gate."],
+    ["Findings", "Checks the verifier writes after seeing the change are outside the committed suite. They can deny acceptance if they fail."],
+    ["Release authority", "Permission to merge or deploy requires a G4 decision."],
+    ["Waiver", "Never."]] },
+  g4: { t: "G4 · Released", s: "Accepted → Released · separate release decision", c: "g4", gate: "G4", b: [
+    ["Question", "Should this accepted subject be released, how and with what rollback?"],
+    ["Evidence", ["G3 acceptance for this exact digest", "Release plan", "Rollback plan (tested at high risk)"]],
+    ["On failure", "Remains Accepted and can be released later while its evidence is still valid."]] },
+  outcome: { t: "Outcome review", s: "Released → Closed or Reopened · outcome decision", c: "outcome", gate: "OR", b: [
+    ["Question", "Did the release achieve the outcome promised by the intent?"],
+    ["When", "After the window set by the intent."],
+    ["If the outcome was missed", "Reopens the intent as a new revision. Rollback requires a separate operational decision."]] },
+  closed: { t: "Closed", s: "End of the intent", c: "ok", b: [["", "The intent owner recorded the outcome review and the outcome was achieved. If no review was required (low risk or unsampled medium risk), the outcome window passed without open signals."]] },
+  reopen: { t: "Reopened", s: "Returns as a new revision", c: "fail", b: [["", "A new intent revision expires all earlier evidence and goes through G0 again."]] },
+  ledger: { t: "Ledger", s: "Every attempt, including failures", c: "warn", b: [
+    ["What it records", "Work unit, attempt number, cost and outcome (succeeded, failed, aborted)."],
+    ["Rule", "Failures and retries count just like successful attempts. Showing only the successful run understates the total cost."],
+    ["Acceptance", "Acceptance is denied if spending exceeds the limit, even if the work meets the other requirements. The budget is part of the intent."]] },
+  hidden: { t: "Hidden suite", s: "Hidden checks · C17", c: "g3", b: [
+    ["", "Acceptance checks that producers never see. A non-contributor writes and holds them where no grant can reach."],
+    ["At G0", ["The suite is committed by its digest. Any later change requires a new intent revision", "Each check for the new behaviour runs on the base without the change and must fail there to distinguish the change"]],
+    ["At G3", ["Runs that exact suite and all its checks", "A check that passes and fails on the same subject is unstable and blocks every gate", "A check the verifier writes after seeing the change is an exploratory finding. If it fails, it can deny acceptance"]]] },
+  evidence: { t: "Evidence", s: "Bound to the revision and digest", c: "g2", b: [
+    ["Fields", ["Gate, intent and revision", "Digest of what the gate judged: the intent (G0), the plan (G1) or the subject (later gates)", "Evaluator", "Verdict: pass or fail", "URI and digest of the full result", "Policy version and date", "Optional: the hidden checks' base run (G0), unstable checks and exploratory findings (G3)"]],
+    ["Expiry", "A new intent revision expires all evidence. A plan change expires G1 evidence. A new commit, a rebase or a different lockfile expires evidence on the subject. Stale evidence counts as missing."],
+    ["Strength", ["1 · producer claim: never evidence", "2 · a log the producer could edit", "3 · control plane check in an isolated environment (minimum for G2)", "4 · the same with a signed attestation", "5 · independent reproduction"]]] },
+  learning: { t: "Learning loop", s: "Replaces the daily meeting and informs the retrospective", c: "learn", b: [
+    ["A learning record", ["Observation: ‘G3 rejects 40% of medium-risk intents over edge cases’", "Hypothesis: ‘Contracts omit edge cases’", "Change: ‘G0 requires an edge-case section at medium risk’", "Expected evidence: ‘Rejections for that reason halve within two cycles’", "Result: revert the change if it did not help"]],
+    ["Primary metric", "Share of authorised intents accepted within budget."]] },
+  "who-person": { t: "Person", s: "Who acts", c: "g0", b: [["", "Makes and is accountable for decisions about intent, risk, plan and budget, high-risk acceptance, release and exceptions."], ["Roles", ["Intent owner", "Approver", "Verifier (always at high risk)", "Release authority", "Operator"]]] },
+  "who-agent": { t: "Agent", s: "Who acts", c: "exec", b: [["", "Executes within delegated authority. A person is accountable for each consequential decision the agent makes."], ["Roles", ["Planner", "Producer", "Reviewer (and independent verifier at low and medium risk)"]]] },
+  "who-system": { t: "System", s: "Who acts", c: "dim", b: [["", "Runs deterministic checks or enforces policy without exercising judgement. Examples include G2 CI, the G0 completeness check and the accessibility scanner."], ["Role", ["Checker", "Control plane"]]] },
+  "ev-gates": { t: "Gates", s: "Decision events", c: "g1", b: [["", "Five points where progress is decided: G0 Ready, G1 Planned, G2 Verified, G3 Accepted and G4 Released. Each has a question, an evaluator, evidence and a defined response to failure."], ["In Scrum", "Sprint Planning, Definition of Done and Sprint Review covered some of this, without evidence bound to the artifact."]] },
+  "ev-intake": { t: "Intake review", s: "People's event · fixed cadence", c: "g0", b: [["", "Intent owners and approvers write and prioritise intents and reject unverifiable ones early."], ["In Scrum", "Product Backlog refinement and part of Sprint Planning."]] },
+  "ev-learning": { t: "Learning review", s: "People's event · every 2 to 4 weeks", c: "learn", b: [["", "People review telemetry (ledger, rejections by gate, production signals and waivers) and decide on process changes, specifying evidence to show whether each helped."], ["In Scrum", "Sprint Retrospective."]] },
+  "ctl-risk": { t: "Risk and risk floor", s: "Control", c: "warn", b: [["Risk", "Low, medium or high, based on the highest factor: potential impact, reversibility, data, permissions, external contracts and novelty. The tier determines who decides each gate."], ["Floor", "Minimum risk tier for any intent on the capability. Production signals raise it temporarily (C15)."]] },
+  "ctl-waiver": { t: "Waiver", s: "Control", c: "warn", b: [["", "An exception with a named approver, a reason and an expiry that lets a gate count as satisfied without passing evidence. A person who neither planned nor produced any part of the subject signs it."], ["Limits", ["G0 and G3 cannot be waived", "Low risk: G1, G2 and custom gates", "Medium risk: G1 and custom gates", "High risk: none"]]] },
+  "ctl-separation": { t: "Separation rules", s: "Control", c: "dim", b: [["", ["Planners and producers cannot decide G0, G2 or G3", "The planner cannot approve their own plan at G1", "At medium and high risk, a non-contributor decides G1 and the intent owner decides G0", "At high risk, a person decides G3", "A person who did not plan or produce the work signs a waiver"]]] },
+  cp: { t: "Control plane", s: "System role", c: "ink", b: [["What it does", "Keeps state, schedules the plan, issues and narrows grants, enforces guardrails on every action, writes the decision log, reconciles it with the ledger and denies invalid transitions. Only the control plane can move an intent between states."]] },
 };
 
 const ROLES = [
-  { k: "person", c: "g0", t: "Intent owner", d: "Dueño del resultado. Fija riesgo y presupuesto; decide G0 desde riesgo medio y la outcome review; fija cuánto dura el piso de riesgo.", n: "", sc: "Product Owner" },
-  { k: "person", c: "g1", t: "Approver", d: "Autoriza el plan, los permisos y la plata (G1).", n: "Nunca aprueba un plan que planificó o donde produce.", sc: "Parte del Product Owner y del equipo en Sprint Planning" },
-  { k: "person", c: "g3", t: "Verifier", d: "Acepta contra el contrato con pruebas ocultas y regression checks (G3). Una persona, o un agente independiente en riesgo bajo y medio.", n: "Nunca planificó ni produjo parte del subject.", sc: "No existe: el trabajo pasa a ser Increment cuando cumple la Definition of Done, que aplican los mismos Developers" },
-  { k: "person", c: "g4", t: "Release authority", d: "Decide si se libera, cuándo y cómo (G4).", n: "", sc: "Fuera de Scrum" },
-  { k: "person", c: "dim", t: "Operator", d: "Opera el sistema: escalamientos, waivers dentro de la política, incidentes; registra las señales de producción.", n: "", sc: "Scrum Master, en quitar impedimentos" },
-  { k: "agent", c: "g1", t: "Planner", d: "Propone el grafo de work units, sus contratos y los grants.", n: "Nunca autoriza su propio plan.", sc: "Developers" },
-  { k: "agent", c: "exec", t: "Producer", d: "Ejecuta work units dentro de sus grants.", n: "Nunca ve las pruebas ocultas ni sube su propia autoridad.", sc: "Developers" },
-  { k: "system", c: "g2", t: "Checker", d: "Corre G2 en un entorno que el productor no controla.", n: "Nunca modifica el subject.", sc: "CI, fuera de Scrum" },
-  { k: "agent", c: "g3", t: "Reviewer", d: "Revisión semántica. En riesgo bajo y medio puede ser el verifier; en riesgo alto es insumo de una persona.", n: "No es independiente si recibió el contexto del productor.", sc: "Code review, fuera de Scrum" },
-  { k: "cp", c: "ink", t: "Control plane", d: "Estado, agenda, grants, guardrails, decision log y ledger. Lo único que mueve estados.", n: "", sc: "Lo que el Scrum Master pedía respetar, ahora lo hace cumplir el sistema" },
+  { k: "person", c: "g0", t: "Intent owner", d: "Accountable for the outcome. Sets risk and budget, decides G0 at medium and high risk, decides the outcome review and sets how long the risk floor lasts.", n: "", sc: "Product Owner" },
+  { k: "person", c: "g1", t: "Approver", d: "Authorises the plan, grants and budget (G1).", n: "Never approves a plan they wrote or in which they are a producer.", sc: "Part of what the Product Owner and team do in Sprint Planning" },
+  { k: "person", c: "g3", t: "Verifier", d: "Accepts against the contract using hidden checks and regression checks (G3). A person, or an independent agent at low and medium risk.", n: "Never planned or produced any part of the subject.", sc: "Scrum has no equivalent role. Work becomes an Increment when it meets the Definition of Done, which the Developers themselves apply" },
+  { k: "person", c: "g4", t: "Release authority", d: "Decides whether, when and how to release (G4).", n: "", sc: "Outside Scrum" },
+  { k: "person", c: "dim", t: "Operator", d: "Operates the system, handles escalations, waivers within policy and incidents, and records production signals.", n: "", sc: "Scrum Master when removing impediments" },
+  { k: "agent", c: "g1", t: "Planner", d: "Proposes the work unit graph, contracts and grants.", n: "Never authorises their own plan.", sc: "Developers" },
+  { k: "agent", c: "exec", t: "Producer", d: "Runs work units within their grants.", n: "Never sees the hidden checks or increases their own authority.", sc: "Developers" },
+  { k: "system", c: "g2", t: "Checker", d: "Runs G2 in an environment outside the producer's control.", n: "Never modifies the subject.", sc: "CI, outside Scrum" },
+  { k: "agent", c: "g3", t: "Reviewer", d: "Performs semantic review. At low and medium risk the reviewer can be the verifier. At high risk a person uses the review as input.", n: "Receiving the producer's context compromises independence.", sc: "Code review, outside Scrum" },
+  { k: "cp", c: "ink", t: "Control plane", d: "Manages state, scheduling, grants, guardrails, the decision log and the ledger. Only the control plane moves work between states.", n: "", sc: "The system enforces the rules the Scrum Master asked the team to follow" },
 ];
 const ARTIFACTS = [
-  { i: "bulb", c: "g0", t: "Strategic objective", d: "El resultado de negocio y su métrica.", m: "Compromiso: meta medible con fecha", sc: "Product Backlog → Product Goal" },
-  { i: "stack", c: "g0", t: "Capability", d: "El registro que dura: intents, señales de producción, costo.", m: "Compromiso: piso de riesgo y regression checks", sc: "No existe" },
-  { i: "doc", c: "g0", t: "Intent", d: "Un resultado con alcance, non-goals, restricciones, riesgo y presupuesto.", m: "Compromiso: verification contract", sc: "Ítem del Product Backlog y sus criterios de aceptación" },
-  { i: "graph", c: "g1", t: "Plan", d: "Grafo de work units con grants y límite de intentos.", m: "Compromiso: presupuesto y grants aprobados en G1", sc: "Sprint Backlog → Sprint Goal" },
-  { i: "box", c: "g2", t: "Subject", d: "El candidato inmutable, identificado por su digest.", m: "Compromiso: aceptación en G3", sc: "Increment → Definition of Done" },
-  { i: "chain", c: "g2", t: "Evidence", d: "Resultado de un gate, atado a la revisión del intent y al digest.", m: "Registro", sc: "No existe" },
-  { i: "coin", c: "warn", t: "Ledger", d: "Todos los intentos, con costo y resultado, fallidos incluidos.", m: "Registro", sc: "Burndown (no es Scrum oficial)" },
-  { i: "signal", c: "fail", t: "Production signal", d: "Falla en producción resuelta hasta el intent, la capability y el objetivo.", m: "Registro", sc: "Un bug que entra al Product Backlog, sin vínculo obligatorio con el Product Goal ni con lo que lo causó" },
-  { i: "loupe", c: "learn", t: "Learning record", d: "Observación, hipótesis, cambio al proceso y evidencia esperada.", m: "Compromiso: la evidencia esperada", sc: "Acciones de la retrospectiva" },
+  { i: "bulb", c: "g0", t: "Strategic objective", d: "The business outcome and its metric.", m: "Commitment: measurable target with a date", sc: "Product Backlog → Product Goal" },
+  { i: "stack", c: "g0", t: "Capability", d: "The long-lived record of intents, production signals and cost.", m: "Commitment: risk floor and regression checks", sc: "No equivalent" },
+  { i: "doc", c: "g0", t: "Intent", d: "An outcome with scope, non-goals, constraints, risk and budget.", m: "Commitment: verification contract", sc: "Product Backlog Item and its acceptance criteria" },
+  { i: "graph", c: "g1", t: "Plan", d: "Work unit graph with grants and attempt limits.", m: "Commitment: budget and grants approved at G1", sc: "Sprint Backlog → Sprint Goal" },
+  { i: "box", c: "g2", t: "Subject", d: "The immutable candidate, identified by its digest.", m: "Commitment: acceptance at G3", sc: "Increment → Definition of Done" },
+  { i: "chain", c: "g2", t: "Evidence", d: "Gate verdict bound to the intent revision and digest.", m: "Record", sc: "No equivalent" },
+  { i: "coin", c: "warn", t: "Ledger", d: "Every attempt with its cost and outcome, including failures.", m: "Record", sc: "Burndown (outside official Scrum)" },
+  { i: "signal", c: "fail", t: "Production signal", d: "Production failure traced to the intent, capability and objective.", m: "Record", sc: "A bug added to the Product Backlog, with no required link to the Product Goal or its cause" },
+  { i: "loupe", c: "learn", t: "Learning record", d: "Observation, hypothesis, process change and expected evidence.", m: "Commitment: expected evidence", sc: "Actions from the retrospective" },
 ];
 const EVENTS = [
-  { i: "inbox", c: "g0", t: "Intake review", d: "Escribir y priorizar intents; rechazar los que no se pueden verificar.", m: "Cadencia fija, a menudo semanal", sc: "Refinement y parte de Sprint Planning" },
-  { i: "gate", c: "g0", t: "G0 Ready", d: "¿El intent está completo y se puede verificar?", m: "Por intent", sc: "Definition of Ready (no es Scrum oficial)" },
-  { i: "gate", c: "g1", t: "G1 Planned", d: "Plan, permisos y plata aprobados.", m: "Por intent", sc: "Sprint Planning" },
-  { i: "gate", c: "g2", t: "G2 Verified", d: "Chequeos deterministas sobre el digest.", m: "Por subject", sc: "Parte de la Definition of Done" },
-  { i: "gate", c: "g3", t: "G3 Accepted", d: "Aceptación independiente con pruebas ocultas y regression checks.", m: "Por subject", sc: "Definition of Done (la Sprint Review inspecciona el resultado, pero no es un gate)" },
-  { i: "gate", c: "g4", t: "G4 Released", d: "Decisión de release y rollback.", m: "Por subject", sc: "Fuera de Scrum" },
-  { i: "diamond", c: "outcome", t: "Outcome review", d: "¿El release logró el resultado del intent?", m: "Tras la ventana que fija el intent", sc: "Parte de la Sprint Review" },
-  { i: "signal", c: "fail", t: "Signal triage", d: "Severidad, cadena hasta el objetivo, regression check, piso de riesgo.", m: "Cuando llega una señal", sc: "No existe" },
-  { i: "cycle", c: "learn", t: "Learning review", d: "Telemetría → cambios al proceso con evidencia esperada.", m: "Cada 2 a 4 semanas", sc: "Sprint Retrospective" },
-  { i: "graph", c: "dim", t: "Telemetría continua", d: "El ledger y los gates muestran el estado sin reunión.", m: "Siempre", sc: "Cubre la parte de la Daily Scrum que muestra el estado; adaptar el plan queda en el control plane y las personas" },
-  { i: "cycle", c: "dim", t: "Sin sprint", d: "Los agentes trabajan en flujo por dependencias; las personas mantienen su cadencia.", m: "Flujo continuo", sc: "Reemplaza al Sprint" },
+  { i: "inbox", c: "g0", t: "Intake review", d: "Write and prioritise intents, and reject unverifiable ones.", m: "Fixed cadence, often weekly", sc: "Refinement and part of Sprint Planning" },
+  { i: "gate", c: "g0", t: "G0 Ready", d: "Is the intent complete and verifiable?", m: "Per intent", sc: "Definition of Ready (outside official Scrum)" },
+  { i: "gate", c: "g1", t: "G1 Planned", d: "Approval of the plan, grants and budget.", m: "Per intent", sc: "Sprint Planning" },
+  { i: "gate", c: "g2", t: "G2 Verified", d: "Deterministic checks on the subject identified by its digest.", m: "Per subject", sc: "Part of the Definition of Done" },
+  { i: "gate", c: "g3", t: "G3 Accepted", d: "Independent acceptance with hidden checks and regression checks.", m: "Per subject", sc: "Definition of Done (Sprint Review inspects the outcome and has no gate authority)" },
+  { i: "gate", c: "g4", t: "G4 Released", d: "Release and rollback decision.", m: "Per subject", sc: "Outside Scrum" },
+  { i: "diamond", c: "outcome", t: "Outcome review", d: "Did the release achieve the intent's outcome?", m: "After the window set by the intent", sc: "Part of Sprint Review" },
+  { i: "signal", c: "fail", t: "Signal triage", d: "Severity, trace to the objective, regression check and risk floor.", m: "When a signal arrives", sc: "No equivalent" },
+  { i: "cycle", c: "learn", t: "Learning review", d: "Telemetry → process changes with expected evidence.", m: "Every 2 to 4 weeks", sc: "Sprint Retrospective" },
+  { i: "graph", c: "dim", t: "Continuous telemetry", d: "The ledger and gates show the state without a meeting.", m: "Always", sc: "Covers the status part of Daily Scrum. The control plane and people handle adapting the plan" },
+  { i: "cycle", c: "dim", t: "No sprint", d: "Agents work as dependencies clear. People keep their cadence.", m: "Continuous flow", sc: "Replaces the Sprint" },
 ];
 const CONTROLS = [
-  { i: "shield", c: "exec", t: "Guardrails", d: "Autoridad, scope, presupuesto y sandbox, aplicados en cada acción del agente. El control plane deja un decision log: el plan aprobado que corre, la reserva antes de cada intento, cada acción permitida o negada (tras una negación el intento se detiene), el orden de dependencias y el costo liquidado desde el registro del proveedor, sin pasar de lo reservado.", m: "C14 · R00–R07 del perfil de runtime" },
-  { i: "risk", c: "warn", t: "Niveles de riesgo", d: "Bajo, medio o alto según el factor más alto; fijan quién decide cada gate.", m: "Mínimos de gates por nivel (C03)" },
-  { i: "floor", c: "g0", t: "Risk floor", d: "Riesgo mínimo de todo intent sobre una capability; lo suben las señales de producción.", m: "C15" },
-  { i: "waiver", c: "warn", t: "Waivers", d: "Excepciones con nombre, razón y vencimiento. G0 y G3 nunca.", m: "C12" },
-  { i: "coin", c: "warn", t: "Límites de presupuesto e intentos", d: "Plata e intentos por work unit; al agotarse, se detiene y escala.", m: "C07" },
-  { i: "split", c: "dim", t: "Reglas de separación", d: "Nadie acepta lo suyo: ni quien produjo ni quien planificó decide G0, G2, G3 ni un waiver; quien planifica nunca aprueba su plan, y desde riesgo medio tampoco quien produce; en alto, G3 es una persona.", m: "C11" },
-  { i: "contract", c: "g3", t: "Hidden checks", d: "Se comprometen en G0 con su digest; las guarda alguien que no produce, en un lugar al que ningún grant (del intent ni de un work unit) llega; G3 corre esa suite y todas sus pruebas. Cada una tiene que fallar en la base; las que se escriben después de ver el cambio son hallazgos: pueden rechazar, nunca aceptar.", m: "C17" },
-  { i: "cycle", c: "warn", t: "Checks inestables", d: "Una falla se repite antes del veredicto. Un check que pasa y falla sobre el mismo subject no decide nada: ningún gate pasa con él hasta que se arregle o se reemplace.", m: "C10" },
-  { i: "person", c: "g0", t: "Sampling (riesgo medio)", d: "El sorteo de revisión humana queda con su hora, entre G0 y G3; lo hace una persona o un sistema que no planificó, no produjo y no decide G3. Si sale elegido, G3 lo decide una persona.", m: "C18" },
+  { i: "shield", c: "exec", t: "Guardrails", d: "Authority, scope, budget and sandbox limits are enforced on every agent action. The control plane records the approved plan it runs, the reservation before each attempt, each allowed or denied action (a denial ends the attempt), the dependency order and the settled cost from the provider's records. The settled cost cannot exceed the reservation.", m: "C14 · R00–R07 of the runtime profile" },
+  { i: "risk", c: "warn", t: "Risk tiers", d: "Low, medium or high, set by the highest factor. The tier determines who decides each gate.", m: "Minimum required gates by risk tier (C03)" },
+  { i: "floor", c: "g0", t: "Risk floor", d: "Minimum risk tier for every intent on a capability. Production signals can raise it.", m: "C15" },
+  { i: "waiver", c: "warn", t: "Waivers", d: "Exceptions with a named approver, a reason and an expiry. G0 and G3 cannot be waived.", m: "C12" },
+  { i: "coin", c: "warn", t: "Budget and attempt limits", d: "Budget and attempt limits per work unit. Work stops and escalates when a limit is reached.", m: "C07" },
+  { i: "split", c: "dim", t: "Separation rules", d: "Contributors cannot decide G0, G2, G3 or a waiver. The planner cannot approve their own plan. At medium and high risk, producers cannot approve the plan either. At high risk, a person decides G3.", m: "C11" },
+  { i: "contract", c: "g3", t: "Hidden checks", d: "The hidden checks are committed at G0 by their digest and held by someone outside production, where no intent or work unit grant can reach them. G3 runs that suite and all its checks. Each must fail on the base. Checks written after seeing the change are exploratory findings and can only deny acceptance.", m: "C17" },
+  { i: "cycle", c: "warn", t: "Unstable checks", d: "A failed check is rerun before the verdict. A check that passes and fails on the same subject blocks every gate until fixed or replaced.", m: "C10" },
+  { i: "person", c: "g0", t: "Sampling (medium risk)", d: "The draw for human review is recorded with its time, between G0 and G3. The person or system making the draw cannot be a contributor or the G3 evaluator. If selected, a person decides G3.", m: "C18" },
 ];
 
-const VALUES = [["La intención y los resultados", "las secuencias de pasos prescritas", "g0"], ["La evidencia", "las declaraciones de «terminado»", "g2"], ["Los contratos durables", "las conversaciones efímeras", "g1"], ["Los límites que se aplican", "la supervisión continua", "exec"], ["La verificación independiente", "la autoevaluación", "g3"], ["El flujo por dependencias", "los timeboxes fijos", "g4"]];
+const VALUES = [["Intent and outcomes", "prescribed sequences of steps", "g0"], ["Evidence", "declarations of done", "g2"], ["Durable contracts", "ephemeral conversations", "g1"], ["Enforced boundaries", "continuous supervision", "exec"], ["Independent verification", "self-assessment", "g3"], ["Flow by dependencies", "fixed timeboxes", "g4"]];
 const PRINCIPLES = [
-  "Nuestra mayor prioridad es el resultado que las personas pidieron, demostrado con evidencia y entregado dentro del presupuesto que fijaron.",
-  "Las personas son dueñas de la intención, del riesgo y del release. Los agentes son dueños de la ejecución, dentro de la autoridad que se les delega.",
-  "El trabajo parte de una intención escrita y del verification contract que decidirá si está terminado. Ambos existen antes de ejecutar.",
-  "Nadie acepta su propio trabajo. Quien produce no escribe ni ve las pruebas ocultas, y el rigor de la revisión crece con el riesgo.",
-  "La autoridad se delega de forma explícita y se angosta al pasar hacia abajo. Nunca se amplía.",
-  "Una regla que no se aplica en el momento de la acción es una sugerencia.",
-  "La evidencia queda atada a la revisión exacta del intent y a lo que juzgó su gate: el intent, el plan o el artefacto. Si eso cambia, vence.",
-  "Evidencia faltante, desconocida, vencida o ambigua significa no. Las excepciones tienen responsable y vencen.",
-  "Todo intento cuesta, incluidos los fallidos. El trabajo se detiene cuando se acaba su presupuesto.",
-  "Aceptar no es liberar, y liberar no es lograr el resultado. Lo que falla en producción se sigue hasta la capability y el objetivo, y vuelve más cuidadoso el próximo cambio.",
-  "Los métodos sobreviven a las herramientas. Cada runtime declara qué garantías aplica, cuáles emula y cuáles no tiene.",
-  "El proceso aprende de lo que efectivamente pasó, y sus cambios se exigen con la misma evidencia que los del producto.",
+  "Our highest priority is the outcome people asked for, shown by evidence and delivered within the budget they set.",
+  "People own intent, risk and release. Agents own execution, within the authority people delegate to them.",
+  "Work starts from a written intent and the verification contract that will decide whether it is done. Both exist before execution begins.",
+  "No one accepts their own work. Producers do not write or see the hidden checks, and the rigour of independent review grows with risk.",
+  "Authority is delegated explicitly and narrows as it is passed down. It never expands.",
+  "A rule that is not enforced at the moment of action is a suggestion.",
+  "Evidence is bound to the exact intent revision and to what its gate judged: the intent, the plan or the artifact. When either changes, the evidence expires.",
+  "Missing, unknown, stale or ambiguous evidence means no. Exceptions are attributable and expire.",
+  "Every attempt costs, failures included. Work stops when its budget is spent.",
+  "Acceptance, release and achieving the outcome are separate. Production failures are traced back to the capability and objective so the next change can be made more carefully.",
+  "Methods outlive tools. Each runtime declares which guarantees it enforces, which it emulates and which it lacks.",
+  "The process learns from what actually happened, and changes to it are held to the same evidence standard as changes to the product.",
 ];
 const ANTI = [
-  ["Markdown como límite", "«Nunca toques producción» en un archivo de contexto es un pedido.", "Política en el borde de la acción"],
-  ["CI verde = terminado", "Los tests visibles se pueden ajustar; no revisan el resultado.", "G3 con pruebas ocultas"],
-  ["El revisor del productor", "Con el mismo contexto comparte los mismos puntos ciegos.", "Contexto e identidad separados"],
-  ["Gates en todo", "Cada cambio pasa por cada gate humano; las personas son la cola.", "Escalar por riesgo"],
-  ["Reintentos sin límite", "El agente prueba hasta que algo pasa.", "Límite de intentos y escalar"],
-  ["Contar solo la corrida buena", "Esconde el costo real.", "Ledger con todos los intentos"],
-  ["Aceptar = desplegar", "Lo aceptado sale sin decisión de release.", "G4 aparte"],
-  ["Story points para agentes", "Estimar esfuerzo relativo de algo que se mide directo.", "Presupuesto en plata e intentos"],
-  ["Aprobar la rama", "Evidencia sobre algo que se mueve.", "Atarla al digest"],
-  ["Waivers permanentes", "La excepción que nadie revisa se vuelve la regla.", "Waivers que vencen y se cuentan"],
+  ["Markdown as a boundary", "‘Never touch production’ in a context file is a request.", "Policy at the action boundary"],
+  ["Green CI = done", "Visible tests can be tuned to pass and do not verify the outcome.", "G3 with hidden checks"],
+  ["The producer's reviewer", "Shared context creates shared blind spots.", "Separate context and identity"],
+  ["Gates for everything", "Every change goes through every human gate, and people become the bottleneck.", "Escalate by risk"],
+  ["Unlimited retries", "The agent keeps trying until something passes.", "Limit attempts and escalate"],
+  ["Count only the successful run", "Hides the real cost.", "Ledger of every attempt"],
+  ["Accept = deploy", "Accepted work goes out without a release decision.", "Separate G4 decision"],
+  ["Story points for agents", "Estimates relative effort for work that can be measured directly.", "Budget and attempt limits"],
+  ["Approve the branch", "The evidence refers to a moving target.", "Bind evidence to the digest"],
+  ["Permanent waivers", "An exception that goes unreviewed becomes the rule.", "Expiring waivers tracked in acceptance"],
 ];
 
 /* ---------- svg helpers ---------- */
+// Neutral colours follow the theme: drawn through CSS variables, except white text on a coloured shape.
+const THEMED = { "#FFF": "--card", "#FFFFFF": "--card", "#F7F9FC": "--band", "#FBFCFE": "--lane2", "#EEF1F6": "--line2",
+  "#C9D6F0": "--nodeline", "#8A93A6": "--arrow", "#F3EEFB": "--fbbg", "#E3E7EF": "--line", "#D6DBE6": "--line",
+  "#FDECEC": "--failbg", "#B83232": "--failink", "#1B2233": "--ink", "#5A6478": "--dim", "#667085": "--faint",
+  "#0B6F8F": "--outcome-ink", "#B5650C": "--exec-ink",
+  "#FFF4E6": "--warnbg", "#EAF6EE": "--okbg", "#9A5208": "--exec-ink2", "#1F7A3A": "--ok-ink", "#7A3A99": "--fb-ink", "#C3CAD8": "--arrow2" };
 function el(tag, attrs = {}, parent) {
   const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const [k, v] of Object.entries(attrs)) {
+    const themed = (k === "fill" || k === "stroke") && THEMED[String(v).toUpperCase()];
+    if (themed && !(tag === "text" && /^#fff(fff)?$/i.test(v))) e.style.setProperty(k, `var(${themed})`);
+    else e.setAttribute(k, v);
+  }
   if (parent) parent.appendChild(e);
   return e;
 }
@@ -439,20 +478,20 @@ function node(parent, key, label) {
 
 /* ---------- extra pieces the lanes open ---------- */
 Object.assign(NODES, {
-  plan: { t: "Plan", s: "Lo propone el planner · se aprueba en G1", c: "g1", b: [
-    ["Qué es", "Un grafo de work units con sus dependencias, entradas y salidas, quién produce y quién evalúa cada una, su límite de intentos y los grants mínimos que necesita, siempre dentro de los del intent."],
-    ["Regla", "Cualquier cambio después de G1 (una work unit, una dependencia, un grant, el planner) cambia el digest del plan y vuelve a G1."]] },
-  release: { t: "Release log", s: "Lo escribe G4", c: "g4", b: [["Registra", "Qué digest salió, en qué versión y qué intents trae. Es lo que permite seguir una falla de producción hasta los intents que la causaron."]] },
-  escalated: { t: "Escalated", s: "Estado lateral · decide una persona", c: "fail", b: [
-    ["Cuándo", "Se agotan los intentos o la plata, un guardrail niega una acción, el intent es ambiguo o un gate no puede decidir."],
-    ["Cómo sale", "Solo por decisión de una persona que no planificó ni produjo el trabajo. Tras un intento abortado, esa decisión queda como un resume en el decision log antes del intento siguiente (R06). Los agentes no deciden seguir."]] },
+  plan: { t: "Plan", s: "Proposed by the planner · approved at G1", c: "g1", b: [
+    ["What it is", "A graph of work units with dependencies, inputs and outputs, a producer and evaluator for each unit, its attempt limit and the minimum grants it needs within the intent's grants."],
+    ["Rule", "Any change after G1 (to a work unit, dependency, grant or planner) changes the plan digest and sends the plan back to G1."]] },
+  release: { t: "Release log", s: "Recorded at G4", c: "g4", b: [["What it records", "Records the released digest, version and included intents. This lets people trace a production failure to the intents that caused it."]] },
+  escalated: { t: "Escalated", s: "Side state · a person decides", c: "fail", b: [
+    ["When", "Attempts or budget run out, a guardrail denies an action, the intent is ambiguous or a gate cannot decide."],
+    ["How work resumes", "A person who did not plan or produce the work must decide. After an aborted attempt, the decision is recorded as a resume event in the decision log before the next attempt (R06)."]] },
 });
 
 /* ---------- lanes ---------- */
 const LANES = {
-  person: { y: 195, label: "Personas", sub: "deciden y responden", icon: "i-person", col: "#2F6FD0", key: "who-person" },
-  agent: { y: 305, label: "Agentes", sub: "ejecutan lo delegado", icon: "i-agent", col: "#E8871E", key: "who-agent" },
-  system: { y: 415, label: "Sistema", sub: "control plane y CI", icon: "i-cp", col: "#1B2233", key: "who-system" },
+  person: { y: 195, label: "People", sub: "decide and answer", icon: "i-person", col: "#2F6FD0", key: "who-person" },
+  agent: { y: 305, label: "Agents", sub: "execute delegated work", icon: "i-agent", col: "#E8871E", key: "who-agent" },
+  system: { y: 415, label: "System", sub: "control plane and CI", icon: "i-cp", col: "#1B2233", key: "who-system" },
 };
 const LANE_H = 110, LANE_TOP = 140, LANE_BOTTOM = 470;
 // Stages, left to right: [key, width]. Gates are 96 wide.
@@ -463,16 +502,16 @@ const X = {}, HW = {};
 const GATE_KEY = { g0: "G0", g1: "G1", g2: "G2", g3: "G3", g4: "G4", outcome: "OR" };
 const KIND_LANE = { auto: "system", agent: "agent", person: "person", none: "person" };
 const SUB = {
-  G0: { low: "completitud", medium: "intent owner", high: "intent owner" },
-  G1: { low: "política vigente", medium: "approver", high: "approver + arq." },
-  G2: { low: "CI y chequeos", medium: "CI y chequeos", high: "CI + seguridad" },
-  G3: { low: "agente indep.", medium: "agente indep.", high: "persona indep." },
-  G4: { low: "si es reversible", medium: "release authority", high: "rollback probado" },
-  OR: { low: "opcional", medium: "por muestreo", high: "obligatoria" },
+  G0: { low: "completeness", medium: "intent owner", high: "intent owner" },
+  G1: { low: "standing policy", medium: "approver", high: "approver + arch." },
+  G2: { low: "CI and checks", medium: "CI and checks", high: "CI + security" },
+  G3: { low: "indep. agent", medium: "indep. agent", high: "indep. person" },
+  G4: { low: "if reversible", medium: "release authority", high: "tested rollback" },
+  OR: { low: "optional", medium: "by sampling", high: "required" },
 };
 const BADGE = { // a second actor that joins the decision
-  G0: { medium: ["i-gear", "#5A6478", "con chequeo automático"] },
-  G3: { medium: ["i-person", "#2F6FD0", "si el sorteo lo elige, decide una persona"] },
+  G0: { medium: ["i-gear", "#5A6478", "with automated check"] },
+  G3: { medium: ["i-person", "#2F6FD0", "a person decides if selected by sampling"] },
 };
 function laneOf(k) {
   if (k === "intent" || k === "closed") return "person";
@@ -512,9 +551,9 @@ function drawBackdrop() {
   el("line", { x1: 128.5, y1: LANE_TOP, x2: 128.5, y2: LANE_BOTTOM, stroke: "#E3E7EF" }, bg);
   // artifact band
   el("rect", { x: 0, y: 482, width: 1560, height: 158, fill: "#F7F9FC" }, bg);
-  txt(bg, 20, 512, "Lo que queda", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
-  txt(bg, 20, 529, "escrito", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
-  txt(bg, 20, 40, "Producto", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  txt(bg, 20, 512, "What gets", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  txt(bg, 20, 529, "recorded", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  txt(bg, 20, 40, "Product", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
   // gate checkpoints: a dashed line through every lane
   ["g0", "g1", "g2", "g3", "g4"].forEach(k => {
     el("line", { x1: X[k], y1: LANE_TOP + 4, x2: X[k], y2: LANE_BOTTOM - 4, stroke: css(k), "stroke-width": 1.5, "stroke-dasharray": "2 6", opacity: .22 }, bg);
@@ -532,32 +571,32 @@ function drawProduct() {
   const obj = node(g, "objective");
   el("rect", { class: "hit", x: X.intent - 62, y: 26, width: 124, height: 46, rx: 12, fill: "#fff", stroke: "#C9D6F0", "stroke-width": 1.5 }, obj);
   icon(obj, "i-bulb", X.intent - 40, 49, 26, "");
-  txt(obj, X.intent + 12, 54, "Objetivo", { "font-size": 13.5, "font-weight": 800 });
+  txt(obj, X.intent + 12, 54, "Objective", { "font-size": 13.5, "font-weight": 800 });
   const cap = node(g, "capability");
   el("rect", { class: "hit", x: X.plan - 64, y: 26, width: 128, height: 46, rx: 12, fill: "#fff", stroke: "#C9D6F0", "stroke-width": 1.5 }, cap);
   icon(cap, "i-stack", X.plan - 42, 49, 26, "");
   txt(cap, X.plan + 12, 54, "Capability", { "font-size": 13.5, "font-weight": 800 });
   el("line", { x1: X.plan - 66, y1: 49, x2: X.intent + 66, y2: 49, stroke: "#8A93A6", "stroke-width": 2, "marker-end": "url(#ah)" }, g);
-  txt(g, (X.intent + X.plan) / 2 + 2, 42, "sirve a", { "font-size": 11, fill: "#667085" });
+  txt(g, (X.intent + X.plan) / 2 + 2, 42, "serves", { "font-size": 11, fill: "#667085" });
   // intent changes one capability
   el("path", { d: `M${X.plan - 30} 74 C ${X.plan - 30} 120 ${X.intent + 30} 120 ${X.intent + 30} 164`, fill: "none", stroke: "#8A93A6", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, g);
 }
 
 function drawFeedback() {
-  const fb = node(sw, "signal", "Production signal: vuelve a la capability");
+  const fb = node(sw, "signal", "Production signal: feeds back to the capability");
   const top = 72, fx = X.prod + HW.prod - 20, d = `M${fx} ${LANES.system.y - 30} L${fx} ${top + 14} Q${fx} ${top} ${fx - 14} ${top} L${X.plan + 80} ${top} Q${X.plan + 66} ${top} ${X.plan + 66} ${top - 14} L${X.plan + 66} 64`;
   el("path", { d, fill: "none", stroke: "#8E44AD", "stroke-width": 2.5, "stroke-dasharray": "2 6", "stroke-linecap": "round", "marker-end": "url(#ahp)" }, fb);
   el("path", { class: "hit", d, fill: "none", stroke: "transparent", "stroke-width": 18 }, fb);
   const lx = (X.prod + X.plan) / 2 + 40;
   el("rect", { x: lx - 230, y: top - 15, width: 460, height: 28, rx: 14, fill: "#F3EEFB" }, fb);
-  txt(fb, lx, top + 4, "falla en producción → capability: regression check y piso de riesgo", { "font-size": 12, "font-weight": 800, fill: "#7A3A99" });
+  txt(fb, lx, top + 4, "production failure → capability: regression check and risk floor", { "font-size": 12, "font-weight": 800, fill: "#7A3A99" });
   // reopened: the outcome was not achieved
   const ro = node(sw, "reopen");
   const ry = LANE_TOP + 12, d2 = `M${X.outcome} ${LANES.person.y - 38} L${X.outcome} ${ry + 10} Q${X.outcome} ${ry} ${X.outcome - 10} ${ry} L${X.intent + 40} ${ry} Q${X.intent + 30} ${ry} ${X.intent + 30} ${ry + 10} L${X.intent + 30} ${LANES.person.y - 30}`;
   el("path", { d: d2, fill: "none", stroke: "#D64545", "stroke-width": 2, "stroke-dasharray": "7 6", "marker-end": "url(#ahr)" }, ro);
   el("path", { class: "hit", d: d2, fill: "none", stroke: "transparent", "stroke-width": 16 }, ro);
   el("rect", { x: X.g4 - 120, y: ry - 11, width: 240, height: 22, rx: 11, fill: "#FDECEC" }, ro);
-  txt(ro, X.g4, ry + 4, "no se logró → revisión nueva del intent", { "font-size": 11.5, "font-weight": 800, fill: "#B83232" });
+  txt(ro, X.g4, ry + 4, "outcome missed → new intent revision", { "font-size": 11.5, "font-weight": 800, fill: "#B83232" });
 }
 
 function drawNodes() {
@@ -570,13 +609,13 @@ function drawNodes() {
     txt(g, -w / 2 + 42, 13, sub, { "text-anchor": "start", "font-size": 11, fill: "#667085" });
     return g;
   };
-  work("intent", "Intent", "+ contrato", "i-doc", "#2F6FD0", HW.intent * 2);
+  work("intent", "Intent", "+ contract", "i-doc", "#2F6FD0", HW.intent * 2);
   work("plan", "Plan", "work units, grants", "i-graph", "#6B4FD8", HW.plan * 2);
-  const ex = work("exec", "Work units", "intentos con presupuesto", "i-agent", "#E8871E", HW.exec * 2);
+  const ex = work("exec", "Work units", "budgeted attempts", "i-agent", "#E8871E", HW.exec * 2);
   // repair loop on the execution node
   el("path", { d: `M${HW.exec - 26} -28 C ${HW.exec - 26} -58 ${HW.exec + 14} -58 ${HW.exec + 14} -28`, fill: "none", stroke: "#E8871E", "stroke-width": 2, "marker-end": "url(#aho)" }, ex);
   txt(ex, HW.exec - 6, -50, "repair", { "font-size": 11, "font-weight": 800, fill: "#B5650C" });
-  work("prod", "En producción", "monitoreo", "i-box", "#5A6478", HW.prod * 2);
+  work("prod", "In production", "monitoring", "i-box", "#5A6478", HW.prod * 2);
   // gates
   ["g0", "g1", "g2", "g3", "g4"].forEach(k => {
     const g = mover(k, NODES[k].t);
@@ -588,9 +627,9 @@ function drawNodes() {
   // outcome review: a decision, not a gate
   const oc = mover("outcome", "Outcome review");
   el("path", { class: "hit ring", "data-shape": 1, d: "M0 -40 L42 0 L0 40 L-42 0Z", fill: "#0E8FB8", "stroke-width": 2 }, oc);
-  txt(oc, 0, 4, "¿Logrado?", { "font-size": 10, "font-weight": 800, fill: "#fff" });
+  txt(oc, 0, 4, "Achieved?", { "font-size": 10, "font-weight": 800, fill: "#fff" });
   const os = el("text", { x: 0, y: 56, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: "#0B6F8F" }, oc);
-  el("tspan", { x: 0, dy: 0 }, os).textContent = "revisión";
+  el("tspan", { x: 0, dy: 0 }, os).textContent = "review";
   el("tspan", { "data-sub": 1, x: 0, dy: 13 }, os);
   const cl = mover("closed", "Closed");
   el("rect", { class: "hit ring", x: -35, y: -20, width: 70, height: 40, rx: 20, fill: "#EAF6EE", stroke: "#2E9B4E", "stroke-width": 1.5 }, cl);
@@ -601,27 +640,27 @@ function drawNodes() {
   el("rect", { class: "hit ring", x: X.exec - 76, y: gy - 30, width: 152, height: 60, rx: 14, fill: "#FFF4E6", stroke: "#E8871E", "stroke-width": 1.5 }, gd);
   [-48, -24, 0].forEach(dx => icon(gd, "i-shield", X.exec - 44 + dx + 24, gy - 8, 20, "#E8871E"));
   txt(gd, X.exec + 34, gy - 4, "Guardrails", { "font-size": 13, "font-weight": 800, fill: "#9A5208" });
-  txt(gd, X.exec, gy + 18, "en cada acción", { "font-size": 11, fill: "#9A5208" });
+  txt(gd, X.exec, gy + 18, "on every action", { "font-size": 11, fill: "#9A5208" });
   el("line", { x1: X.exec, y1: LANES.agent.y + 30, x2: X.exec, y2: gy - 32, stroke: "#E8871E", "stroke-width": 2, "stroke-dasharray": "4 4", "marker-start": "url(#aho)", "marker-end": "url(#aho)" }, gd);
   // escalation: up to a person
   const es = node(sw, "escalated");
   el("path", { d: `M${X.exec - 40} ${LANES.agent.y - 30} L${X.exec - 40} ${LANES.person.y + 22}`, fill: "none", stroke: "#D64545", "stroke-width": 2, "stroke-dasharray": "5 5", "marker-end": "url(#ahr)" }, es);
   el("rect", { class: "hit ring", x: X.exec - 86, y: LANES.person.y - 18, width: 172, height: 38, rx: 19, fill: "#FDECEC" }, es);
-  txt(es, X.exec, LANES.person.y + 6, "Escala: decide una persona", { "font-size": 12, "font-weight": 800, fill: "#B83232" });
+  txt(es, X.exec, LANES.person.y + 6, "Escalate to a person", { "font-size": 12, "font-weight": 800, fill: "#B83232" });
 }
 
 function drawArtifacts() {
   const items = [
-    ["intent", X.intent, 0, "Intent y contrato", "revisión y digest", "i-doc", "#2F6FD0"],
-    ["hidden", X.intent, 1, "Suite oculta", "digest en G0 · corre en G3", "i-contract", "#C8326E"],
-    ["plan", X.plan, 0, "Plan", "digest que aprueba G1", "i-graph", "#6B4FD8"],
-    ["ledger", X.exec, 0, "Ledger", "cada intento, falle o no", "i-coin", "#B07A00"],
-    ["guard", X.exec, 1, "Decision log", "lo que permitió y negó", "i-shield", "#E8871E"],
-    ["evidence", (X.g2 + X.g3) / 2, 0, "Evidence", "atada al digest", "i-chain", "#169C8C"],
-    ["ctl-waiver", (X.g2 + X.g3) / 2, 1, "Waiver", "con nombre y vencimiento", "i-waiver", "#B07A00"],
+    ["intent", X.intent, 0, "Intent and contract", "revision and digest", "i-doc", "#2F6FD0"],
+    ["hidden", X.intent, 1, "Hidden suite", "digest at G0 · runs at G3", "i-contract", "#C8326E"],
+    ["plan", X.plan, 0, "Plan", "digest approved at G1", "i-graph", "#6B4FD8"],
+    ["ledger", X.exec, 0, "Ledger", "every attempt", "i-coin", "#B07A00"],
+    ["guard", X.exec, 1, "Decision log", "allows and denials", "i-shield", "#E8871E"],
+    ["evidence", (X.g2 + X.g3) / 2, 0, "Evidence", "bound to the digest", "i-chain", "#169C8C"],
+    ["ctl-waiver", (X.g2 + X.g3) / 2, 1, "Waiver", "named and expiring", "i-waiver", "#B07A00"],
     ["release", X.g4, 0, "Release log", "digest → intents", "i-flag", "#2E9B4E"],
     ["signal", X.prod, 0, "Production signal", "→ capability", "i-signal", "#D64545"],
-    ["learning", (X.outcome + X.closed) / 2, 0, "Learning record", "cambia el proceso", "i-loupe", "#17A2B8"],
+    ["learning", (X.outcome + X.closed) / 2, 0, "Learning record", "changes the process", "i-loupe", "#17A2B8"],
   ];
   const g = el("g", {}, sw);
   const firsts = items.filter(it => !it[2]), step = (1548 - 140) / firsts.length;
@@ -684,10 +723,10 @@ function updateNodes() {
     }
   });
   const shape = movers.outcome.querySelector("[data-shape]");
-  shape.setAttribute("fill", risk === "low" ? "#fff" : "#0E8FB8");
+  shape.style.fill = risk === "low" ? "var(--card)" : "#0E8FB8";
   shape.setAttribute("stroke", risk === "low" ? "#0E8FB8" : "none");
   shape.setAttribute("stroke-dasharray", risk === "low" ? "5 4" : "");
-  movers.outcome.querySelectorAll("text")[0].setAttribute("fill", risk === "low" ? "#0B6F8F" : "#fff");
+  movers.outcome.querySelectorAll("text")[0].style.fill = risk === "low" ? "var(--outcome-ink)" : "#fff";
 }
 
 drawBackdrop();
@@ -699,8 +738,8 @@ drawArtifacts();
 
 /* ---------- dynamic: risk ---------- */
 const WHO_ICON = { auto: ["i-gear", "#5A6478"], agent: ["i-agent", "#E8871E"], person: ["i-person", "#2F6FD0"], none: [null, ""] };
-function money(m) { return "$" + (m / 1e6).toFixed(2); }
-const RISK_NAME = { low: "bajo", medium: "medio", high: "alto" };
+function money(m) { return "US$" + (m / 1e6).toFixed(2); }
+const RISK_NAME = { low: "low", medium: "medium", high: "high" };
 const RISK_COL = { low: "#2E9B4E", medium: "#B7790F", high: "#D64545" };
 
 function render() {
@@ -712,12 +751,12 @@ function render() {
   const fails = ex.ledger.filter(e => e.outcome !== "succeeded").length;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   document.getElementById("example").innerHTML =
-    `<span class="pill" style="background:${RISK_COL[risk]}">Riesgo ${RISK_NAME[risk]}</span>` +
+    `<span class="pill" style="background:${RISK_COL[risk]}">Risk: ${RISK_NAME[risk]}</span>` +
     `<span><b>${esc(i.id)} · rev ${i.revision}</b> ${esc(i.outcome)}</span>` +
-    `<span><span class="bar"><i style="width:${Math.min(100, spent / limit * 100).toFixed(1)}%"></i></span><span class="num">${money(spent)}</span> de ${money(limit)}, fallas y verificación incluidas</span>` +
-    `<span><span class="num">${ex.ledger.length}</span> intentos, <span class="num">${fails}</span> ${fails === 1 ? "fallido" : "fallidos"}</span>` +
+    `<span><span class="bar"><i style="width:${Math.min(100, spent / limit * 100).toFixed(1)}%"></i></span><span class="num">${money(spent)}</span> of ${money(limit)}, including failures and verification</span>` +
+    `<span><span class="num">${ex.ledger.length}</span> attempts, <span class="num">${fails}</span> ${fails === 1 ? "failed" : "failed"}</span>` +
     `<span><span class="num">${ex.waivers.length}</span> ${ex.waivers.length === 1 ? "waiver" : "waivers"}</span>` +
-    `<span class="hint">Datos del ejemplo de este riesgo, aceptado por el core evaluator</span>`;
+    `<span class="hint">Example for this risk tier, accepted by the core evaluator</span>`;
   renderMatrix();
   if (current) open(current);
 }
@@ -734,12 +773,12 @@ function open(key) {
   document.getElementById("d-sub").textContent = n.s;
   const body = document.getElementById("d-body"); body.innerHTML = "";
   if (n.gate) {
-    const h = document.createElement("h3"); h.textContent = "Quién decide"; body.appendChild(h);
+    const h = document.createElement("h3"); h.textContent = "Who decides"; body.appendChild(h);
     const who = document.createElement("div"); who.className = "who";
     ["low", "medium", "high"].forEach(r => {
       const d = document.createElement("div"); if (r === risk) d.className = "on";
       const [w, desc] = TIERS[n.gate][r];
-      d.innerHTML = `<b>${{ low: "Bajo", medium: "Medio", high: "Alto" }[r]}</b>${desc}`;
+      d.innerHTML = `<b>${{ low: "Low", medium: "Medium", high: "High" }[r]}</b>${desc}`;
       who.appendChild(d);
     });
     body.appendChild(who);
@@ -766,7 +805,7 @@ document.getElementById("principles").innerHTML = PRINCIPLES.map(p => `<li>${p}<
 
 const svgIcon = (id, col) => `<svg class="ic" viewBox="0 0 40 40" style="color:${col}"><use href="#${id}"/></svg>`;
 function renderMatrix() {
-  const cols = ["low", "medium", "high"], names = { low: "Bajo", medium: "Medio", high: "Alto" };
+  const cols = ["low", "medium", "high"], names = { low: "Low", medium: "Medium", high: "High" };
   const rows = [["G0", "G0 · Ready", "g0"], ["G1", "G1 · Planned", "g1"], ["G2", "G2 · Verified", "g2"], ["G3", "G3 · Accepted", "g3"], ["G4", "G4 · Released", "g4"], ["OR", "Outcome review", "outcome"]];
   let h = `<thead><tr><th></th>${cols.map(c => `<th class="${c === risk ? "col-on" : ""}">${names[c]}</th>`).join("")}</tr></thead><tbody>`;
   rows.forEach(([g, label, c]) => {
@@ -775,31 +814,31 @@ function renderMatrix() {
       return `<td class="${r === risk ? "col-on" : ""}">${ic[0] ? svgIcon(ic[0], ic[1]) : ""}${d}</td>`;
     }).join("") + "</tr>";
   });
-  h += `<tr><th scope="row"><span class="dot" style="background:var(--exec)"></span>Guardrails</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${svgIcon("i-shield", "#E8871E")}${r === "high" ? "Aplicados, con sandbox y grants mínimos" : "Aplicados en cada acción"}</td>`).join("")}</tr>`;
-  h += `<tr><th scope="row">Waivers posibles</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${WAIVABLE[r]}</td>`).join("")}</tr></tbody>`;
+  h += `<tr><th scope="row"><span class="dot" style="background:var(--exec)"></span>Guardrails</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${svgIcon("i-shield", "#E8871E")}${r === "high" ? "Enforced with sandboxing and minimum grants" : "Enforced on every action"}</td>`).join("")}</tr>`;
+  h += `<tr><th scope="row">Eligible waivers</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${WAIVABLE[r]}</td>`).join("")}</tr></tbody>`;
   document.getElementById("matrix").innerHTML = h;
 }
 
 document.getElementById("states").innerHTML = [["Proposed", "g0"], ["Ready", "g0"], ["Authorized", "g1"], ["Executing", "exec"], ["Verified", "g2"], ["Accepted", "g3"], ["Released", "g4"], ["Closed", "ok"]]
   .map(([s, c], i, a) => `<span class="state" style="--c:var(--${c})">${s}</span>` + (i < a.length - 1 ? `<span class="arrow">${["G0", "G1", "", "G2", "G3", "G4", "review"][i]} →</span>` : "")).join("");
 document.getElementById("side").innerHTML = [
-  ["Repair", "Un gate falla con algo reparable: nuevo intento, que cuenta en el ledger."],
-  ["Blocked", "Falta una dependencia, un insumo o una decisión externa."],
-  ["Escalated", "Se agotaron intentos o plata, se violó un guardrail o un gate no puede decidir. Decide una persona."],
-  ["Rejected", "No se puede cumplir tal como está escrito: revisión nueva o cancelado."],
-  ["Reopened", "La outcome review dice que no se logró: vuelve como revisión nueva."],
-  ["Vence la evidencia si…", "Cambia la revisión del intent, el subject, el plan después de G1, la versión de la política (sea más estricta o no) o pasa su plazo."],
+  ["Repair", "A gate fails on a repairable issue. The new attempt counts in the ledger."],
+  ["Blocked", "A dependency, input or external decision is missing."],
+  ["Escalated", "Attempts or budget ran out, a guardrail was violated or a gate cannot decide. A person decides."],
+  ["Rejected", "The intent cannot be fulfilled as written. Revise or cancel it."],
+  ["Reopened", "The outcome review found the outcome was missed. The intent returns as a new revision."],
+  ["Evidence expires if…", "The intent revision, the subject, the plan after G1 or the policy version changes, or the evidence passes its expiry. Any policy version change counts."],
 ].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join("");
 
 const roleIcon = { person: "i-person", agent: "i-agent", system: "i-gear", cp: "i-cp" };
 const TAB_LEAD = {
-  roles: "Responsabilidades. Las tiene una persona, un agente o un sistema; los agentes no responden por nada, así que cada decisión que importa tiene una persona detrás.",
-  artifacts: "Lo que queda escrito. Cada artefacto principal tiene un compromiso: aquello contra lo que se mide.",
-  events: "Momentos donde algo se decide o se revisa. Los gates son por intent o por subject; las personas mantienen su propia cadencia.",
-  controls: "Reglas que hace cumplir el sistema en vez de acordarlas el equipo. No tienen equivalente en Scrum, que confiaba en la autoorganización.",
+  roles: "People, agents and systems have responsibilities. A person remains accountable for every consequential decision.",
+  artifacts: "Each main artifact has a commitment against which it is measured.",
+  events: "Events are points for decisions or review. Gates are per intent or subject. People keep their own cadence.",
+  controls: "The system enforces these rules. Scrum relies on self-organisation and has no equivalent controls.",
 };
 function partCard(iconId, c, t, d, extra, scrum) {
-  return `<div class="role"><svg viewBox="0 0 40 40" style="color:${colorOf(c)}"><use href="#${iconId}"/></svg><div><b>${t}</b>${d}${extra || ""}${scrum ? `<div class="scrum">En Scrum: ${scrum}</div>` : ""}</div></div>`;
+  return `<div class="role"><svg viewBox="0 0 40 40" style="color:${colorOf(c)}"><use href="#${iconId}"/></svg><div><b>${t}</b>${d}${extra || ""}${scrum ? `<div class="scrum">In Scrum:${scrum}</div>` : ""}</div></div>`;
 }
 const PANEL_OF = { who: "p-who", life: "p-life", roles: "p-parts", artifacts: "p-parts", events: "p-parts", controls: "p-parts", impl: "p-impl" };
 const PARTS = {
@@ -834,6 +873,13 @@ document.getElementById("anti").innerHTML = ANTI.map(([a, b, c]) => `<div><b>${a
 document.querySelectorAll(".seg button[data-risk]").forEach(b => b.onclick = () => { risk = b.dataset.risk; render(); });
 
 render();
+</script>
+<script>
+document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("afa-theme", t); } catch (e) {}
+}));
 </script>
 </body>
 </html>

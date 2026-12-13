@@ -20,8 +20,9 @@ The method is the product; the reference checkers and tests make the spec checka
   projects) and use it.
 - **Tests assert the requirement id.** Every negative core or runtime test states which requirement (C01–C12, C15–C18; R00–R07 for decision logs) must deny it.
 - **Run `scripts/check.sh` before committing.** There is no hosted CI. Do not add workflows.
-- **Visual pages are built, not edited.** Change `visual/template.html` or `visual/play-template.html`,
-  then run `scripts/build_visual.py`; it fails if the core evaluator's decisions on the scenario stop matching the story.
+- **The website is built, not edited.** Change `visual/template.html` or `visual/play-template.html`
+  (and `visual/i18n/en.json` for the English pages), then run `scripts/build_visual.py`, which writes
+  `docs/`; it fails if the core evaluator's decisions on the scenario stop matching the story.
 
 ## Research discipline
 
