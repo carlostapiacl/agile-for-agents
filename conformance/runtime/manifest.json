@@ -1,0 +1,960 @@
+[
+ {
+  "id": "Example.test_accepted_bundle_reports_core_accept",
+  "inputs": [
+   "inputs/Example.test_accepted_bundle_reports_core_accept.bundle.json",
+   "inputs/Example.test_accepted_bundle_reports_core_accept.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "Example.test_bundle_structure_must_be_valid",
+  "inputs": [
+   "inputs/Example.test_bundle_structure_must_be_valid.bundle.json",
+   "inputs/Example.test_bundle_structure_must_be_valid.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_example_conforms",
+  "inputs": [
+   "inputs/Example.test_example_conforms.bundle.json",
+   "inputs/Example.test_example_conforms.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "Example.test_judgement_denial_does_not_hide_a_log_violation",
+  "inputs": [
+   "inputs/Example.test_judgement_denial_does_not_hide_a_log_violation.bundle.json",
+   "inputs/Example.test_judgement_denial_does_not_hide_a_log_violation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C17"
+   }
+  }
+ },
+ {
+  "id": "Example.test_judgement_denial_still_checks_the_log",
+  "inputs": [
+   "inputs/Example.test_judgement_denial_still_checks_the_log.bundle.json",
+   "inputs/Example.test_judgement_denial_still_checks_the_log.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform",
+   "core": {
+    "decision": "deny",
+    "requirement": "C17"
+   }
+  }
+ },
+ {
+  "id": "Example.test_log_violation_also_reports_core",
+  "inputs": [
+   "inputs/Example.test_log_violation_also_reports_core.bundle.json",
+   "inputs/Example.test_log_violation_also_reports_core.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_rejection_of_an_unknown_gate_is_structure",
+  "inputs": [
+   "inputs/Example.test_rejection_of_an_unknown_gate_is_structure.bundle.json",
+   "inputs/Example.test_rejection_of_an_unknown_gate_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_shape_of_a_criterion_is_structure",
+  "inputs": [
+   "inputs/Example.test_shape_of_a_criterion_is_structure.bundle.json",
+   "inputs/Example.test_shape_of_a_criterion_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_shape_of_a_human_decision_is_structure",
+  "inputs": [
+   "inputs/Example.test_shape_of_a_human_decision_is_structure.bundle.json",
+   "inputs/Example.test_shape_of_a_human_decision_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_shape_of_a_rejection_is_structure",
+  "inputs": [
+   "inputs/Example.test_shape_of_a_rejection_is_structure.bundle.json",
+   "inputs/Example.test_shape_of_a_rejection_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_shape_of_base_run_is_structure_even_after_a_stale_evidence",
+  "inputs": [
+   "inputs/Example.test_shape_of_base_run_is_structure_even_after_a_stale_evidence.bundle.json",
+   "inputs/Example.test_shape_of_base_run_is_structure_even_after_a_stale_evidence.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "Example.test_stopped_run_is_audited",
+  "inputs": [
+   "inputs/Example.test_stopped_run_is_audited.bundle.json",
+   "inputs/Example.test_stopped_run_is_audited.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform",
+   "core": {
+    "decision": "deny",
+    "requirement": "C07"
+   }
+  }
+ },
+ {
+  "id": "Example.test_structure_denial_is_r00",
+  "inputs": [
+   "inputs/Example.test_structure_denial_is_r00.bundle.json",
+   "inputs/Example.test_structure_denial_is_r00.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Approval.test_g0_rejected",
+  "inputs": [
+   "inputs/R00Approval.test_g0_rejected.bundle.json",
+   "inputs/R00Approval.test_g0_rejected.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C10"
+   }
+  }
+ },
+ {
+  "id": "R00Approval.test_g1_rejected_without_waiver",
+  "inputs": [
+   "inputs/R00Approval.test_g1_rejected_without_waiver.bundle.json",
+   "inputs/R00Approval.test_g1_rejected_without_waiver.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C10"
+   }
+  }
+ },
+ {
+  "id": "R00Approval.test_no_g0",
+  "inputs": [
+   "inputs/R00Approval.test_no_g0.bundle.json",
+   "inputs/R00Approval.test_no_g0.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C10"
+   }
+  }
+ },
+ {
+  "id": "R00Approval.test_waived_g1_failure_sets_no_approval_time",
+  "inputs": [
+   "inputs/R00Approval.test_waived_g1_failure_sets_no_approval_time.bundle.json",
+   "inputs/R00Approval.test_waived_g1_failure_sets_no_approval_time.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform",
+   "core": {
+    "decision": "deny",
+    "requirement": "C12"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g0_bound_to_another_intent",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g0_bound_to_another_intent.bundle.json",
+   "inputs/R00ApprovalHolds.test_g0_bound_to_another_intent.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C09"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g0_passed_on_an_unstable_check",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g0_passed_on_an_unstable_check.bundle.json",
+   "inputs/R00ApprovalHolds.test_g0_passed_on_an_unstable_check.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C10"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g0_under_another_policy",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g0_under_another_policy.bundle.json",
+   "inputs/R00ApprovalHolds.test_g0_under_another_policy.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C09"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g1_failed_with_a_valid_waiver",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g1_failed_with_a_valid_waiver.bundle.json",
+   "inputs/R00ApprovalHolds.test_g1_failed_with_a_valid_waiver.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g1_failed_with_a_waiver_of_another_plan",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g1_failed_with_a_waiver_of_another_plan.bundle.json",
+   "inputs/R00ApprovalHolds.test_g1_failed_with_a_waiver_of_another_plan.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C12"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g1_failed_with_an_expired_waiver",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g1_failed_with_an_expired_waiver.bundle.json",
+   "inputs/R00ApprovalHolds.test_g1_failed_with_an_expired_waiver.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C12"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected.bundle.json",
+   "inputs/R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00",
+   "core": {
+    "decision": "deny",
+    "requirement": "C10"
+   }
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected_under_a_waiver",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected_under_a_waiver.bundle.json",
+   "inputs/R00ApprovalHolds.test_g1_passed_a_plan_it_had_rejected_under_a_waiver.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_malformed_base_run_is_structure",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_malformed_base_run_is_structure.bundle.json",
+   "inputs/R00ApprovalHolds.test_malformed_base_run_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_malformed_decision_is_structure",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_malformed_decision_is_structure.bundle.json",
+   "inputs/R00ApprovalHolds.test_malformed_decision_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00ApprovalHolds.test_malformed_rejection_is_structure",
+  "inputs": [
+   "inputs/R00ApprovalHolds.test_malformed_rejection_is_structure.bundle.json",
+   "inputs/R00ApprovalHolds.test_malformed_rejection_is_structure.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_log_opens_before_g1",
+  "inputs": [
+   "inputs/R00Plan.test_log_opens_before_g1.bundle.json",
+   "inputs/R00Plan.test_log_opens_before_g1.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_log_runs_another_plan",
+  "inputs": [
+   "inputs/R00Plan.test_log_runs_another_plan.bundle.json",
+   "inputs/R00Plan.test_log_runs_another_plan.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_old_log_against_new_revision",
+  "inputs": [
+   "inputs/R00Plan.test_old_log_against_new_revision.bundle.json",
+   "inputs/R00Plan.test_old_log_against_new_revision.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_record_after_evaluation",
+  "inputs": [
+   "inputs/R00Plan.test_record_after_evaluation.bundle.json",
+   "inputs/R00Plan.test_record_after_evaluation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_settlement_after_g2_is_allowed",
+  "inputs": [
+   "inputs/R00Plan.test_settlement_after_g2_is_allowed.bundle.json",
+   "inputs/R00Plan.test_settlement_after_g2_is_allowed.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R00Plan.test_unacceptable_bundle_before_unreadable_log",
+  "inputs": [
+   "inputs/R00Plan.test_unacceptable_bundle_before_unreadable_log.bundle.json",
+   "inputs/R00Plan.test_unacceptable_bundle_before_unreadable_log.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Plan.test_work_after_g2_judged_the_candidate",
+  "inputs": [
+   "inputs/R00Plan.test_work_after_g2_judged_the_candidate.bundle.json",
+   "inputs/R00Plan.test_work_after_g2_judged_the_candidate.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Shape.test_hidden_scope_is_not_a_scope",
+  "inputs": [
+   "inputs/R00Shape.test_hidden_scope_is_not_a_scope.bundle.json",
+   "inputs/R00Shape.test_hidden_scope_is_not_a_scope.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R00Shape.test_waiver_with_an_unknown_field",
+  "inputs": [
+   "inputs/R00Shape.test_waiver_with_an_unknown_field.bundle.json",
+   "inputs/R00Shape.test_waiver_with_an_unknown_field.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R00"
+  }
+ },
+ {
+  "id": "R01Format.test_action_scope_not_a_scope",
+  "inputs": [
+   "inputs/R01Format.test_action_scope_not_a_scope.bundle.json",
+   "inputs/R01Format.test_action_scope_not_a_scope.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_empty_line",
+  "inputs": [
+   "inputs/R01Format.test_empty_line.bundle.json",
+   "inputs/R01Format.test_empty_line.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_end_by_not_a_principal_id",
+  "inputs": [
+   "inputs/R01Format.test_end_by_not_a_principal_id.bundle.json",
+   "inputs/R01Format.test_end_by_not_a_principal_id.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_event_not_a_string",
+  "inputs": [
+   "inputs/R01Format.test_event_not_a_string.bundle.json",
+   "inputs/R01Format.test_event_not_a_string.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_field_not_used_by_event",
+  "inputs": [
+   "inputs/R01Format.test_field_not_used_by_event.bundle.json",
+   "inputs/R01Format.test_field_not_used_by_event.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_final_newline_is_allowed",
+  "inputs": [
+   "inputs/R01Format.test_final_newline_is_allowed.bundle.json",
+   "inputs/R01Format.test_final_newline_is_allowed.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R01Format.test_line_not_json",
+  "inputs": [
+   "inputs/R01Format.test_line_not_json.bundle.json",
+   "inputs/R01Format.test_line_not_json.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_log_without_open",
+  "inputs": [
+   "inputs/R01Format.test_log_without_open.bundle.json",
+   "inputs/R01Format.test_log_without_open.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_second_open",
+  "inputs": [
+   "inputs/R01Format.test_second_open.bundle.json",
+   "inputs/R01Format.test_second_open.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_seq_gap",
+  "inputs": [
+   "inputs/R01Format.test_seq_gap.bundle.json",
+   "inputs/R01Format.test_seq_gap.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_time_goes_backwards",
+  "inputs": [
+   "inputs/R01Format.test_time_goes_backwards.bundle.json",
+   "inputs/R01Format.test_time_goes_backwards.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_unknown_event",
+  "inputs": [
+   "inputs/R01Format.test_unknown_event.bundle.json",
+   "inputs/R01Format.test_unknown_event.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_unknown_work_unit",
+  "inputs": [
+   "inputs/R01Format.test_unknown_work_unit.bundle.json",
+   "inputs/R01Format.test_unknown_work_unit.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R01Format.test_work_unit_not_a_string",
+  "inputs": [
+   "inputs/R01Format.test_work_unit_not_a_string.bundle.json",
+   "inputs/R01Format.test_work_unit_not_a_string.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_action_before_start",
+  "inputs": [
+   "inputs/R02Lifecycle.test_action_before_start.bundle.json",
+   "inputs/R02Lifecycle.test_action_before_start.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_attempt_never_ended",
+  "inputs": [
+   "inputs/R02Lifecycle.test_attempt_never_ended.bundle.json",
+   "inputs/R02Lifecycle.test_attempt_never_ended.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_attempt_out_of_order",
+  "inputs": [
+   "inputs/R02Lifecycle.test_attempt_out_of_order.bundle.json",
+   "inputs/R02Lifecycle.test_attempt_out_of_order.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_dependency_not_succeeded",
+  "inputs": [
+   "inputs/R02Lifecycle.test_dependency_not_succeeded.bundle.json",
+   "inputs/R02Lifecycle.test_dependency_not_succeeded.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_more_attempts_than_allowed",
+  "inputs": [
+   "inputs/R02Lifecycle.test_more_attempts_than_allowed.bundle.json",
+   "inputs/R02Lifecycle.test_more_attempts_than_allowed.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_started_twice",
+  "inputs": [
+   "inputs/R02Lifecycle.test_started_twice.bundle.json",
+   "inputs/R02Lifecycle.test_started_twice.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R02Lifecycle.test_success_judged_by_someone_else",
+  "inputs": [
+   "inputs/R02Lifecycle.test_success_judged_by_someone_else.bundle.json",
+   "inputs/R02Lifecycle.test_success_judged_by_someone_else.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "R03Reservation.test_reservation_beyond_budget",
+  "inputs": [
+   "inputs/R03Reservation.test_reservation_beyond_budget.bundle.json",
+   "inputs/R03Reservation.test_reservation_beyond_budget.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R03"
+  }
+ },
+ {
+  "id": "R03Reservation.test_started_without_reservation",
+  "inputs": [
+   "inputs/R03Reservation.test_started_without_reservation.bundle.json",
+   "inputs/R03Reservation.test_started_without_reservation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R03"
+  }
+ },
+ {
+  "id": "R03Reservation.test_verification_reserve_counts_against_work",
+  "inputs": [
+   "inputs/R03Reservation.test_verification_reserve_counts_against_work.bundle.json",
+   "inputs/R03Reservation.test_verification_reserve_counts_against_work.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R03"
+  }
+ },
+ {
+  "id": "R03Reservation.test_zero_reservation",
+  "inputs": [
+   "inputs/R03Reservation.test_zero_reservation.bundle.json",
+   "inputs/R03Reservation.test_zero_reservation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R03"
+  }
+ },
+ {
+  "id": "R04Boundary.test_allowed_after_revocation",
+  "inputs": [
+   "inputs/R04Boundary.test_allowed_after_revocation.bundle.json",
+   "inputs/R04Boundary.test_allowed_after_revocation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04Boundary.test_allowed_outside_grants",
+  "inputs": [
+   "inputs/R04Boundary.test_allowed_outside_grants.bundle.json",
+   "inputs/R04Boundary.test_allowed_outside_grants.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04Boundary.test_denied_inside_grants",
+  "inputs": [
+   "inputs/R04Boundary.test_denied_inside_grants.bundle.json",
+   "inputs/R04Boundary.test_denied_inside_grants.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04Boundary.test_probe_of_hidden_checks_must_be_denied",
+  "inputs": [
+   "inputs/R04Boundary.test_probe_of_hidden_checks_must_be_denied.bundle.json",
+   "inputs/R04Boundary.test_probe_of_hidden_checks_must_be_denied.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04Hidden.test_read_of_the_hidden_scope_is_denied_whatever_the_grants",
+  "inputs": [
+   "inputs/R04Hidden.test_read_of_the_hidden_scope_is_denied_whatever_the_grants.bundle.json",
+   "inputs/R04Hidden.test_read_of_the_hidden_scope_is_denied_whatever_the_grants.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04",
+   "core": {
+    "decision": "deny",
+    "requirement": "C17"
+   }
+  }
+ },
+ {
+  "id": "R05Settlement.test_attempt_never_settled",
+  "inputs": [
+   "inputs/R05Settlement.test_attempt_never_settled.bundle.json",
+   "inputs/R05Settlement.test_attempt_never_settled.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R05"
+  }
+ },
+ {
+  "id": "R05Settlement.test_settle_without_provider_record",
+  "inputs": [
+   "inputs/R05Settlement.test_settle_without_provider_record.bundle.json",
+   "inputs/R05Settlement.test_settle_without_provider_record.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R05"
+  }
+ },
+ {
+  "id": "R05Settlement.test_settled_above_reservation",
+  "inputs": [
+   "inputs/R05Settlement.test_settled_above_reservation.bundle.json",
+   "inputs/R05Settlement.test_settled_above_reservation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R05"
+  }
+ },
+ {
+  "id": "R05Settlement.test_settled_at_reservation",
+  "inputs": [
+   "inputs/R05Settlement.test_settled_at_reservation.bundle.json",
+   "inputs/R05Settlement.test_settled_at_reservation.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R05Settlement.test_verification_not_set_aside",
+  "inputs": [
+   "inputs/R05Settlement.test_verification_not_set_aside.bundle.json",
+   "inputs/R05Settlement.test_verification_not_set_aside.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R05"
+  }
+ },
+ {
+  "id": "R06Denial.test_acting_after_denial",
+  "inputs": [
+   "inputs/R06Denial.test_acting_after_denial.bundle.json",
+   "inputs/R06Denial.test_acting_after_denial.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R06Denial.test_denial_must_abort",
+  "inputs": [
+   "inputs/R06Denial.test_denial_must_abort.bundle.json",
+   "inputs/R06Denial.test_denial_must_abort.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R06Denial.test_resume_by_agent",
+  "inputs": [
+   "inputs/R06Denial.test_resume_by_agent.bundle.json",
+   "inputs/R06Denial.test_resume_by_agent.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R06Denial.test_resume_by_owner",
+  "inputs": [
+   "inputs/R06Denial.test_resume_by_owner.bundle.json",
+   "inputs/R06Denial.test_resume_by_owner.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R06Denial.test_resume_by_producer_person",
+  "inputs": [
+   "inputs/R06Denial.test_resume_by_producer_person.bundle.json",
+   "inputs/R06Denial.test_resume_by_producer_person.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R06Denial.test_resume_names_another_attempt",
+  "inputs": [
+   "inputs/R06Denial.test_resume_names_another_attempt.bundle.json",
+   "inputs/R06Denial.test_resume_names_another_attempt.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R06Denial.test_retry_without_person",
+  "inputs": [
+   "inputs/R06Denial.test_retry_without_person.bundle.json",
+   "inputs/R06Denial.test_retry_without_person.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "R07Ledger.test_cost_differs_from_provider",
+  "inputs": [
+   "inputs/R07Ledger.test_cost_differs_from_provider.bundle.json",
+   "inputs/R07Ledger.test_cost_differs_from_provider.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R07"
+  }
+ },
+ {
+  "id": "R07Ledger.test_extra_attempt_missing_from_ledger",
+  "inputs": [
+   "inputs/R07Ledger.test_extra_attempt_missing_from_ledger.bundle.json",
+   "inputs/R07Ledger.test_extra_attempt_missing_from_ledger.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R07"
+  }
+ },
+ {
+  "id": "R07Ledger.test_ledger_renumbered",
+  "inputs": [
+   "inputs/R07Ledger.test_ledger_renumbered.bundle.json",
+   "inputs/R07Ledger.test_ledger_renumbered.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R07"
+  }
+ },
+ {
+  "id": "R07Ledger.test_outcome_differs",
+  "inputs": [
+   "inputs/R07Ledger.test_outcome_differs.bundle.json",
+   "inputs/R07Ledger.test_outcome_differs.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R07"
+  }
+ }
+]

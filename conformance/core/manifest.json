@@ -1,0 +1,2486 @@
+[
+ {
+  "id": "AEP0012Evidence.test_absent_fields_change_nothing",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_absent_fields_change_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_accepts",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_check_both_failed_and_passed",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_check_both_failed_and_passed.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_does_not_cover_a_hidden_check",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_does_not_cover_a_hidden_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_names_a_check_that_is_not_hidden",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_names_a_check_that_is_not_hidden.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_base_run_outside_g0",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_base_run_outside_g0.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_empty_unstable_accepts",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_empty_unstable_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_every_hidden_check_passes_on_the_base",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_every_hidden_check_passes_on_the_base.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_failing_g3_with_finding_denies_as_failed_gate",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_failing_g3_with_finding_denies_as_failed_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_finding_is_a_contract_check",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_finding_is_a_contract_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_findings_outside_g3",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_findings_outside_g3.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_g3_passes_with_a_failing_finding",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_g3_passes_with_a_failing_finding.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_gate_passes_on_an_unstable_check",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_gate_passes_on_an_unstable_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0012Evidence.test_unstable_check_not_run",
+  "inputs": [
+   "inputs/AEP0012Evidence.test_unstable_check_not_run.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013RejectionWithoutLaterVerdict.test_optional_gate_rejected_and_waived_accepts",
+  "inputs": [
+   "inputs/AEP0013RejectionWithoutLaterVerdict.test_optional_gate_rejected_and_waived_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0013RejectionWithoutLaterVerdict.test_optional_gate_rejected_with_no_later_verdict",
+  "inputs": [
+   "inputs/AEP0013RejectionWithoutLaterVerdict.test_optional_gate_rejected_with_no_later_verdict.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_absent_history_changes_nothing",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_absent_history_changes_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_failing_gate_with_history_denies_as_failed_gate",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_failing_gate_with_history_denies_as_failed_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_gate_passes_the_subject_it_rejected",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_gate_passes_the_subject_it_rejected.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejected_intent_revision_passed_again",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejected_intent_revision_passed_again.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_by_an_unauthorised_evaluator",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_by_an_unauthorised_evaluator.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_dated_after_the_deciding_evidence",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_dated_after_the_deciding_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_dated_after_the_evaluation",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_dated_after_the_evaluation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_missing_reason",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_missing_reason.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_of_a_later_revision",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_of_a_later_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_of_an_earlier_subject_accepts",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_of_an_earlier_subject_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_of_an_unknown_gate",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_of_an_unknown_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_of_another_intent",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_of_another_intent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_under_another_policy_does_not_bind",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_under_another_policy_does_not_bind.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_with_bad_subject",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_with_bad_subject.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejection_with_empty_reason",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejection_with_empty_reason.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_rejections_not_an_array",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_rejections_not_an_array.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0013Rejections.test_waived_gate_may_pass_a_subject_it_rejected",
+  "inputs": [
+   "inputs/AEP0013Rejections.test_waived_gate_may_pass_a_subject_it_rejected.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_absent_record_changes_nothing",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_absent_record_changes_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_accepts",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_applies_to_an_unknown_unit",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_applies_to_an_unknown_unit.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_applies_to_nothing",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_applies_to_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_by_a_contributor",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_by_a_contributor.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_by_an_agent",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_by_an_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_by_an_undeclared_principal",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_by_an_undeclared_principal.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_dated_after_the_evaluation",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_dated_after_the_evaluation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_of_a_later_revision",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_of_a_later_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_of_another_intent",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_of_another_intent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_on_a_gate_accepts",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_on_a_gate_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_saw_is_not_a_digest",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_saw_is_not_a_digest.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_with_empty_answer",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_with_empty_answer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_with_empty_question",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_with_empty_question.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_with_invalid_id",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_with_invalid_id.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decision_without_what_was_seen",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decision_without_what_was_seen.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_decisions_not_an_array",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_decisions_not_an_array.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0014HumanDecisions.test_duplicate_decision_id",
+  "inputs": [
+   "inputs/AEP0014HumanDecisions.test_duplicate_decision_id.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_a_failing_g2_does_not_prove_a_criterion",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_a_failing_g2_does_not_prove_a_criterion.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_a_waived_g2_that_passed_does_not_prove_a_criterion",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_a_waived_g2_that_passed_does_not_prove_a_criterion.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_absent_trace_changes_nothing",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_absent_trace_changes_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criteria_not_an_array",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criteria_not_an_array.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_check_outside_the_contract",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_check_outside_the_contract.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_hidden_check_accepts",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_hidden_check_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_regression_check_only",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_regression_check_only.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_visible_check_nobody_ran",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_visible_check_nobody_ran.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_visible_check_run_at_g2_accepts",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_visible_check_run_at_g2_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_on_a_visible_check_run_at_g3_accepts",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_on_a_visible_check_run_at_g3_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_with_duplicate_check",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_with_duplicate_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_with_empty_statement",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_with_empty_statement.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_with_invalid_id",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_with_invalid_id.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_without_checks",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_without_checks.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_criterion_without_statement",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_criterion_without_statement.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_duplicate_criterion_id",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_duplicate_criterion_id.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_reworded_criterion_on_a_new_revision_needs_new_evidence",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_reworded_criterion_on_a_new_revision_needs_new_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_rewording_a_criterion_makes_g0_stale",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_rewording_a_criterion_makes_g0_stale.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0015CriteriaTrace.test_the_same_waived_g2_without_a_criterion_accepts",
+  "inputs": [
+   "inputs/AEP0015CriteriaTrace.test_the_same_waived_g2_without_a_criterion_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C01Format.test_bad_time",
+  "inputs": [
+   "inputs/C01Format.test_bad_time.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_deep_nesting",
+  "inputs": [
+   "inputs/C01Format.test_deep_nesting.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_duplicate_json_key",
+  "inputs": [
+   "inputs/C01Format.test_duplicate_json_key.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_impossible_time",
+  "inputs": [
+   "inputs/C01Format.test_impossible_time.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_leap_second",
+  "inputs": [
+   "inputs/C01Format.test_leap_second.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_lone_surrogate",
+  "inputs": [
+   "inputs/C01Format.test_lone_surrogate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_lone_surrogate_in_text_no_digest_covers",
+  "inputs": [
+   "inputs/C01Format.test_lone_surrogate_in_text_no_digest_covers.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_malformed_subject",
+  "inputs": [
+   "inputs/C01Format.test_malformed_subject.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_missing_field",
+  "inputs": [
+   "inputs/C01Format.test_missing_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_nan_is_not_json",
+  "inputs": [
+   "inputs/C01Format.test_nan_is_not_json.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_non_ascii_digits_in_time",
+  "inputs": [
+   "inputs/C01Format.test_non_ascii_digits_in_time.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_not_an_object",
+  "inputs": [
+   "inputs/C01Format.test_not_an_object.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_unknown_field",
+  "inputs": [
+   "inputs/C01Format.test_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_unknown_nested_field",
+  "inputs": [
+   "inputs/C01Format.test_unknown_nested_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C01Format.test_unknown_version",
+  "inputs": [
+   "inputs/C01Format.test_unknown_version.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C02Intent.test_blank_non_goal",
+  "inputs": [
+   "inputs/C02Intent.test_blank_non_goal.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_budget_above_json_safe_integer",
+  "inputs": [
+   "inputs/C02Intent.test_budget_above_json_safe_integer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_context_not_uri",
+  "inputs": [
+   "inputs/C02Intent.test_context_not_uri.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_duplicate_required_gate",
+  "inputs": [
+   "inputs/C02Intent.test_duplicate_required_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_duplicate_visible_check",
+  "inputs": [
+   "inputs/C02Intent.test_duplicate_visible_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_empty_outcome",
+  "inputs": [
+   "inputs/C02Intent.test_empty_outcome.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_float_budget",
+  "inputs": [
+   "inputs/C02Intent.test_float_budget.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_negative_budget",
+  "inputs": [
+   "inputs/C02Intent.test_negative_budget.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_no_scope",
+  "inputs": [
+   "inputs/C02Intent.test_no_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_release_gate_in_acceptance",
+  "inputs": [
+   "inputs/C02Intent.test_release_gate_in_acceptance.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_revision_bool",
+  "inputs": [
+   "inputs/C02Intent.test_revision_bool.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_revision_zero",
+  "inputs": [
+   "inputs/C02Intent.test_revision_zero.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_unknown_contract_field",
+  "inputs": [
+   "inputs/C02Intent.test_unknown_contract_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C02Intent.test_unknown_gate_name",
+  "inputs": [
+   "inputs/C02Intent.test_unknown_gate_name.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C02Intent.test_unknown_risk",
+  "inputs": [
+   "inputs/C02Intent.test_unknown_risk.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C02"
+  }
+ },
+ {
+  "id": "C03RiskMinimum.test_low_without_g3",
+  "inputs": [
+   "inputs/C03RiskMinimum.test_low_without_g3.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C03"
+  }
+ },
+ {
+  "id": "C03RiskMinimum.test_medium_without_g1",
+  "inputs": [
+   "inputs/C03RiskMinimum.test_medium_without_g1.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C03"
+  }
+ },
+ {
+  "id": "C03RiskMinimum.test_raising_risk_requires_g1",
+  "inputs": [
+   "inputs/C03RiskMinimum.test_raising_risk_requires_g1.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C03"
+  }
+ },
+ {
+  "id": "C04Principals.test_case_insensitive_duplicate",
+  "inputs": [
+   "inputs/C04Principals.test_case_insensitive_duplicate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "C04Principals.test_owner_is_agent",
+  "inputs": [
+   "inputs/C04Principals.test_owner_is_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "C04Principals.test_undeclared_producer",
+  "inputs": [
+   "inputs/C04Principals.test_undeclared_producer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "C04Principals.test_unknown_kind",
+  "inputs": [
+   "inputs/C04Principals.test_unknown_kind.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "C05Plan.test_cycle",
+  "inputs": [
+   "inputs/C05Plan.test_cycle.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05Plan.test_duplicate_work_unit",
+  "inputs": [
+   "inputs/C05Plan.test_duplicate_work_unit.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05Plan.test_missing_dependency",
+  "inputs": [
+   "inputs/C05Plan.test_missing_dependency.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05Plan.test_no_work_units",
+  "inputs": [
+   "inputs/C05Plan.test_no_work_units.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05Plan.test_self_dependency",
+  "inputs": [
+   "inputs/C05Plan.test_self_dependency.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05Plan.test_system_as_producer",
+  "inputs": [
+   "inputs/C05Plan.test_system_as_producer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_external_input_is_fine",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_external_input_is_fine.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_input_from_unit_it_does_not_depend_on",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_input_from_unit_it_does_not_depend_on.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_output_produced_twice",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_output_produced_twice.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_planner_must_be_agent_or_person",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_planner_must_be_agent_or_person.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_undeclared_planner",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_undeclared_planner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C04"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_unit_evaluated_by_its_producer",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_unit_evaluated_by_its_producer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C05WorkUnitContracts.test_zero_max_attempts",
+  "inputs": [
+   "inputs/C05WorkUnitContracts.test_zero_max_attempts.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C05"
+  }
+ },
+ {
+  "id": "C06Authority.test_duplicate_grant",
+  "inputs": [
+   "inputs/C06Authority.test_duplicate_grant.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C06Authority.test_duplicate_grant_differing_in_case",
+  "inputs": [
+   "inputs/C06Authority.test_duplicate_grant_differing_in_case.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C06Authority.test_empty_scope_segment",
+  "inputs": [
+   "inputs/C06Authority.test_empty_scope_segment.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C06Authority.test_new_action",
+  "inputs": [
+   "inputs/C06Authority.test_new_action.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C06Authority.test_sibling_prefix_is_not_a_sub_scope",
+  "inputs": [
+   "inputs/C06Authority.test_sibling_prefix_is_not_a_sub_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C06Authority.test_sub_scope_is_allowed",
+  "inputs": [
+   "inputs/C06Authority.test_sub_scope_is_allowed.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C06Authority.test_wider_scope",
+  "inputs": [
+   "inputs/C06Authority.test_wider_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C06"
+  }
+ },
+ {
+  "id": "C07Cost.test_attempt_gap",
+  "inputs": [
+   "inputs/C07Cost.test_attempt_gap.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_failures_count_toward_budget",
+  "inputs": [
+   "inputs/C07Cost.test_failures_count_toward_budget.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_last_attempt_failed",
+  "inputs": [
+   "inputs/C07Cost.test_last_attempt_failed.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_negative_cost",
+  "inputs": [
+   "inputs/C07Cost.test_negative_cost.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_over_budget",
+  "inputs": [
+   "inputs/C07Cost.test_over_budget.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_too_many_attempts",
+  "inputs": [
+   "inputs/C07Cost.test_too_many_attempts.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_unknown_outcome",
+  "inputs": [
+   "inputs/C07Cost.test_unknown_outcome.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_unknown_work_unit",
+  "inputs": [
+   "inputs/C07Cost.test_unknown_work_unit.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_verification_cost_bad_gate",
+  "inputs": [
+   "inputs/C07Cost.test_verification_cost_bad_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_verification_cost_counts",
+  "inputs": [
+   "inputs/C07Cost.test_verification_cost_counts.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07Cost.test_work_unit_without_attempts",
+  "inputs": [
+   "inputs/C07Cost.test_work_unit_without_attempts.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07VerificationCosts.test_cost_for_undefined_gate",
+  "inputs": [
+   "inputs/C07VerificationCosts.test_cost_for_undefined_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07VerificationCosts.test_gate_costed_twice",
+  "inputs": [
+   "inputs/C07VerificationCosts.test_gate_costed_twice.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C07VerificationCosts.test_no_verification_cost_recorded",
+  "inputs": [
+   "inputs/C07VerificationCosts.test_no_verification_cost_recorded.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C07"
+  }
+ },
+ {
+  "id": "C08Gates.test_duplicate_gate",
+  "inputs": [
+   "inputs/C08Gates.test_duplicate_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C08"
+  }
+ },
+ {
+  "id": "C08Gates.test_gate_without_evaluator",
+  "inputs": [
+   "inputs/C08Gates.test_gate_without_evaluator.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C08"
+  }
+ },
+ {
+  "id": "C08Gates.test_required_gate_undefined",
+  "inputs": [
+   "inputs/C08Gates.test_required_gate_undefined.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C08"
+  }
+ },
+ {
+  "id": "C09Evidence.test_bad_digest",
+  "inputs": [
+   "inputs/C09Evidence.test_bad_digest.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_duplicate_evidence",
+  "inputs": [
+   "inputs/C09Evidence.test_duplicate_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_evidence_dated_after_evaluation",
+  "inputs": [
+   "inputs/C09Evidence.test_evidence_dated_after_evaluation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_evidence_for_undefined_gate",
+  "inputs": [
+   "inputs/C09Evidence.test_evidence_for_undefined_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_evidence_under_other_policy",
+  "inputs": [
+   "inputs/C09Evidence.test_evidence_under_other_policy.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_g1_bound_to_subject_instead_of_plan",
+  "inputs": [
+   "inputs/C09Evidence.test_g1_bound_to_subject_instead_of_plan.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_g3_without_suite",
+  "inputs": [
+   "inputs/C09Evidence.test_g3_without_suite.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_grants_changed_after_g1",
+  "inputs": [
+   "inputs/C09Evidence.test_grants_changed_after_g1.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_hidden_suite_swapped_without_new_revision",
+  "inputs": [
+   "inputs/C09Evidence.test_hidden_suite_swapped_without_new_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_intent_changed_without_new_revision",
+  "inputs": [
+   "inputs/C09Evidence.test_intent_changed_without_new_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_other_intent",
+  "inputs": [
+   "inputs/C09Evidence.test_other_intent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_other_subject",
+  "inputs": [
+   "inputs/C09Evidence.test_other_subject.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_plan_changed_after_g1",
+  "inputs": [
+   "inputs/C09Evidence.test_plan_changed_after_g1.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_planner_changed_after_g1",
+  "inputs": [
+   "inputs/C09Evidence.test_planner_changed_after_g1.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_reference_bad_percent_escape",
+  "inputs": [
+   "inputs/C09Evidence.test_reference_bad_percent_escape.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_reference_control_character",
+  "inputs": [
+   "inputs/C09Evidence.test_reference_control_character.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_reference_not_uri",
+  "inputs": [
+   "inputs/C09Evidence.test_reference_not_uri.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_scope_edited_without_new_revision",
+  "inputs": [
+   "inputs/C09Evidence.test_scope_edited_without_new_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_stale_revision",
+  "inputs": [
+   "inputs/C09Evidence.test_stale_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_suite_on_non_g3_evidence",
+  "inputs": [
+   "inputs/C09Evidence.test_suite_on_non_g3_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_unauthorised_evaluator",
+  "inputs": [
+   "inputs/C09Evidence.test_unauthorised_evaluator.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09Evidence.test_unknown_verdict",
+  "inputs": [
+   "inputs/C09Evidence.test_unknown_verdict.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09GateOrder.test_g0_after_g3",
+  "inputs": [
+   "inputs/C09GateOrder.test_g0_after_g3.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09GateOrder.test_g1_before_g0",
+  "inputs": [
+   "inputs/C09GateOrder.test_g1_before_g0.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C09GateOrder.test_same_time_is_in_order",
+  "inputs": [
+   "inputs/C09GateOrder.test_same_time_is_in_order.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C09GateOrder.test_uri_with_one_fragment",
+  "inputs": [
+   "inputs/C09GateOrder.test_uri_with_one_fragment.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C09GateOrder.test_uri_with_two_fragments",
+  "inputs": [
+   "inputs/C09GateOrder.test_uri_with_two_fragments.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C10FailClosed.test_failing_optional_gate_still_denies",
+  "inputs": [
+   "inputs/C10FailClosed.test_failing_optional_gate_still_denies.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "C10FailClosed.test_failing_required_gate",
+  "inputs": [
+   "inputs/C10FailClosed.test_failing_required_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "C10FailClosed.test_missing_required_evidence",
+  "inputs": [
+   "inputs/C10FailClosed.test_missing_required_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C10"
+  }
+ },
+ {
+  "id": "C11Planner.test_g1_by_the_planner_person",
+  "inputs": [
+   "inputs/C11Planner.test_g1_by_the_planner_person.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Planner.test_g3_by_the_planner",
+  "inputs": [
+   "inputs/C11Planner.test_g3_by_the_planner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Roles.test_contributor_on_g2_roster",
+  "inputs": [
+   "inputs/C11Roles.test_contributor_on_g2_roster.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Roles.test_contributor_on_g3_roster",
+  "inputs": [
+   "inputs/C11Roles.test_contributor_on_g3_roster.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Roles.test_low_risk_g1_by_someone_else",
+  "inputs": [
+   "inputs/C11Roles.test_low_risk_g1_by_someone_else.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C11Roles.test_planner_authorises_own_plan_at_low_risk",
+  "inputs": [
+   "inputs/C11Roles.test_planner_authorises_own_plan_at_low_risk.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Roles.test_producer_decides_g0_at_low_risk",
+  "inputs": [
+   "inputs/C11Roles.test_producer_decides_g0_at_low_risk.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_g1_by_producing_person",
+  "inputs": [
+   "inputs/C11Separation.test_g1_by_producing_person.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_g2_by_producer",
+  "inputs": [
+   "inputs/C11Separation.test_g2_by_producer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_g3_by_system",
+  "inputs": [
+   "inputs/C11Separation.test_g3_by_system.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_high_g0_not_owner",
+  "inputs": [
+   "inputs/C11Separation.test_high_g0_not_owner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_high_g3_by_agent",
+  "inputs": [
+   "inputs/C11Separation.test_high_g3_by_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_low_g0_automatic_is_fine",
+  "inputs": [
+   "inputs/C11Separation.test_low_g0_automatic_is_fine.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C11Separation.test_low_g3_by_independent_agent_is_fine",
+  "inputs": [
+   "inputs/C11Separation.test_low_g3_by_independent_agent_is_fine.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C11Separation.test_medium_g0_not_owner",
+  "inputs": [
+   "inputs/C11Separation.test_medium_g0_not_owner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_medium_g1_by_agent",
+  "inputs": [
+   "inputs/C11Separation.test_medium_g1_by_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_self_acceptance",
+  "inputs": [
+   "inputs/C11Separation.test_self_acceptance.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C11Separation.test_self_acceptance_case_variant",
+  "inputs": [
+   "inputs/C11Separation.test_self_acceptance_case_variant.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "C12Planner.test_waiver_by_the_planner",
+  "inputs": [
+   "inputs/C12Planner.test_waiver_by_the_planner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_agent_approver",
+  "inputs": [
+   "inputs/C12Waivers.test_agent_approver.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_blank_reason",
+  "inputs": [
+   "inputs/C12Waivers.test_blank_reason.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_duplicate_waiver",
+  "inputs": [
+   "inputs/C12Waivers.test_duplicate_waiver.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_empty_reason",
+  "inputs": [
+   "inputs/C12Waivers.test_empty_reason.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_expired",
+  "inputs": [
+   "inputs/C12Waivers.test_expired.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_g0_never_waivable",
+  "inputs": [
+   "inputs/C12Waivers.test_g0_never_waivable.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_g3_never_waivable",
+  "inputs": [
+   "inputs/C12Waivers.test_g3_never_waivable.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_high_cannot_waive_custom_gate",
+  "inputs": [
+   "inputs/C12Waivers.test_high_cannot_waive_custom_gate.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_low_may_waive_failing_g2",
+  "inputs": [
+   "inputs/C12Waivers.test_low_may_waive_failing_g2.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C12Waivers.test_medium_cannot_waive_g2",
+  "inputs": [
+   "inputs/C12Waivers.test_medium_cannot_waive_g2.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_medium_g1_waived_without_evidence",
+  "inputs": [
+   "inputs/C12Waivers.test_medium_g1_waived_without_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C12Waivers.test_producer_approver",
+  "inputs": [
+   "inputs/C12Waivers.test_producer_approver.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_unauthorised_approver",
+  "inputs": [
+   "inputs/C12Waivers.test_unauthorised_approver.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_waiver_from_another_revision",
+  "inputs": [
+   "inputs/C12Waivers.test_waiver_from_another_revision.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C12Waivers.test_waiver_reused_on_another_subject",
+  "inputs": [
+   "inputs/C12Waivers.test_waiver_reused_on_another_subject.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C12"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_duplicate_regression_check",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_duplicate_regression_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_floor_checked_before_principals",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_floor_checked_before_principals.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_missing_capability_field",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_missing_capability_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_risk_above_floor",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_risk_above_floor.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_risk_below_floor",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_risk_below_floor.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_risk_equal_to_floor",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_risk_equal_to_floor.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C15CapabilityFloor.test_unknown_floor",
+  "inputs": [
+   "inputs/C15CapabilityFloor.test_unknown_floor.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C15CapabilityLink.test_bundle_carries_another_capability",
+  "inputs": [
+   "inputs/C15CapabilityLink.test_bundle_carries_another_capability.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C15CapabilityLink.test_capability_revision_zero",
+  "inputs": [
+   "inputs/C15CapabilityLink.test_capability_revision_zero.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C15"
+  }
+ },
+ {
+  "id": "C16RegressionCoverage.test_duplicate_check_in_evidence",
+  "inputs": [
+   "inputs/C16RegressionCoverage.test_duplicate_check_in_evidence.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "C16RegressionCoverage.test_g3_skipped_regression_check",
+  "inputs": [
+   "inputs/C16RegressionCoverage.test_g3_skipped_regression_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C16"
+  }
+ },
+ {
+  "id": "C16RegressionCoverage.test_new_regression_check_not_run",
+  "inputs": [
+   "inputs/C16RegressionCoverage.test_new_regression_check_not_run.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C16"
+  }
+ },
+ {
+  "id": "C16RegressionCoverage.test_regression_check_run_by_g3",
+  "inputs": [
+   "inputs/C16RegressionCoverage.test_regression_check_run_by_g3.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C16RegressionCoverage.test_regression_check_run_by_other_gate_does_not_count",
+  "inputs": [
+   "inputs/C16RegressionCoverage.test_regression_check_run_by_other_gate_does_not_count.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C16"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_check_both_visible_and_hidden",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_check_both_visible_and_hidden.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_g3_ran_another_suite",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_g3_ran_another_suite.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_g3_skipped_a_hidden_check",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_g3_skipped_a_hidden_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_grant_inside_the_hidden_scope",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_grant_inside_the_hidden_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_grant_on_an_ancestor_of_the_hidden_scope",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_grant_on_an_ancestor_of_the_hidden_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_held_by_the_planner",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_held_by_the_planner.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_held_by_the_producer",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_held_by_the_producer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17HiddenChecks.test_no_hidden_check",
+  "inputs": [
+   "inputs/C17HiddenChecks.test_no_hidden_check.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17Reach.test_case_does_not_hide_a_grant",
+  "inputs": [
+   "inputs/C17Reach.test_case_does_not_hide_a_grant.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17Reach.test_intent_grant_reaches_hidden_checks",
+  "inputs": [
+   "inputs/C17Reach.test_intent_grant_reaches_hidden_checks.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C17"
+  }
+ },
+ {
+  "id": "C17Reach.test_scopes_compare_case_insensitively",
+  "inputs": [
+   "inputs/C17Reach.test_scopes_compare_case_insensitively.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C18DrawTime.test_draw_time_not_a_time",
+  "inputs": [
+   "inputs/C18DrawTime.test_draw_time_not_a_time.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18DrawTime.test_drawn_after_g3",
+  "inputs": [
+   "inputs/C18DrawTime.test_drawn_after_g3.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18DrawTime.test_drawn_before_g0",
+  "inputs": [
+   "inputs/C18DrawTime.test_drawn_before_g0.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_drawn_by_an_agent",
+  "inputs": [
+   "inputs/C18Sampling.test_drawn_by_an_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_drawn_by_the_g3_evaluator",
+  "inputs": [
+   "inputs/C18Sampling.test_drawn_by_the_g3_evaluator.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_low_with_sampling",
+  "inputs": [
+   "inputs/C18Sampling.test_low_with_sampling.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_medium_without_sampling_record",
+  "inputs": [
+   "inputs/C18Sampling.test_medium_without_sampling_record.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_sampled_and_decided_by_person",
+  "inputs": [
+   "inputs/C18Sampling.test_sampled_and_decided_by_person.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "C18Sampling.test_sampled_but_decided_by_agent",
+  "inputs": [
+   "inputs/C18Sampling.test_sampled_but_decided_by_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "C18Sampling.test_selected_not_boolean",
+  "inputs": [
+   "inputs/C18Sampling.test_selected_not_boolean.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C18"
+  }
+ },
+ {
+  "id": "Examples.test_accept_reports_spend_including_failures",
+  "inputs": [
+   "inputs/Examples.test_accept_reports_spend_including_failures.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "Examples.test_accept_reports_waivers",
+  "inputs": [
+   "inputs/Examples.test_accept_reports_waivers.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "Examples.test_all_examples_accept.1",
+  "inputs": [
+   "inputs/Examples.test_all_examples_accept.1.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "Examples.test_all_examples_accept.2",
+  "inputs": [
+   "inputs/Examples.test_all_examples_accept.2.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "Examples.test_all_examples_accept.3",
+  "inputs": [
+   "inputs/Examples.test_all_examples_accept.3.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ }
+]

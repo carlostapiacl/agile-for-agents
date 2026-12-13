@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agile for Agents · el proceso</title>
+<style>
+:root{
+  --bg:#F4F6FA; --ink:#1B2233; --dim:#5A6478; --faint:#667085; --line:#D6DBE6; --card:#FFFFFF;
+  --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#169C8C; --g3:#C8326E; --g4:#2E9B4E;
+  --outcome:#0E8FB8; --learn:#17A2B8; --fail:#D64545; --ok:#2E9B4E; --warn:#E8A317; --feedback:#8E44AD;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+.tablewrap{overflow-x:auto;border-radius:14px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+::selection{background:#2F6FD033}
+a{color:var(--g0);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--g0);outline-offset:2px}
+header{max-width:1440px;margin:0 auto;padding:18px 24px 10px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:26px;letter-spacing:-.01em;line-height:1.2}
+h1 small{display:block;font-size:14px;font-weight:600;color:var(--dim);margin-top:4px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#E6EAF2;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--dim);border-radius:999px;padding:6px 16px;font:600 14px system-ui;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #1b223326}
+.seg-label{font-size:13px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font:600 14px system-ui;text-decoration:none}
+.btn svg{width:14px;height:14px}
+main{padding:0 20px 40px}
+.stage{max-width:1440px;margin:0 auto 28px;background:var(--card);border-radius:18px;box-shadow:0 1px 2px #1b22330f,0 12px 32px #1b22330d;overflow:hidden}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:1060px;height:auto}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node .hit{transition:filter .2s}
+.node:hover .hit,.node:focus-visible .hit{filter:drop-shadow(0 3px 6px #1b223340)}
+.node:focus-visible .ring{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 4}
+.mover{transition:transform .7s var(--ease)}
+.flowpath{transition:d .7s var(--ease)}
+.flowdash{stroke-dasharray:0 16;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.flowdash{animation:none;display:none}.mover,.flowpath{transition:none}}
+.example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid #EEF1F6;font-size:14px;color:var(--dim)}
+.example b{color:var(--ink)}
+.example .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.example .bar{width:160px;height:8px;border-radius:6px;background:#E6EAF2;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.example .bar i{display:block;height:100%;background:var(--warn);border-radius:6px;transition:width .7s var(--ease)}
+.example .pill{color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.example .hint{margin-left:auto;font-size:13px;color:var(--faint)}
+/* drawer */
+aside{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:var(--card);box-shadow:-10px 0 40px #1b223322;transform:translateX(105%);transition:transform .3s var(--ease);z-index:10;display:flex;flex-direction:column}
+aside.open{transform:none}
+aside .top{padding:22px 24px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+aside .chip{width:14px;height:14px;border-radius:4px;margin-top:8px;flex:none}
+aside h2{margin:0;font-size:21px;line-height:1.25}
+aside .sub{color:var(--dim);font-size:13px;margin-top:2px}
+aside .close{margin-left:auto;border:0;background:none;width:36px;height:36px;border-radius:10px;cursor:pointer;color:var(--dim);display:grid;place-items:center}
+aside .close:hover{background:#F0F2F7}
+aside .body{padding:16px 24px 28px;overflow:auto}
+aside .body h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:18px 0 6px}
+aside .body ul{margin:0;padding-left:18px}
+aside .body li{margin:3px 0}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.who div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.who div b{display:block;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.who div.on{border-color:var(--ink);background:#F0F2F7}
+/* sections */
+section{max-width:1240px;margin:0 auto 36px}
+section>h2{font-size:22px;margin:0 0 4px}
+p.lead{color:var(--dim);margin:0 0 16px;max-width:72ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 14px;font:600 14px system-ui;cursor:pointer;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.tabpanel[hidden]{display:none}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.value{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:baseline}
+.value i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.value strong{display:block;font-size:17px}
+.value span{color:var(--faint);font-size:14px}
+.value span::before{content:"por sobre ";}
+details{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:10px}
+details summary{cursor:pointer;font-weight:600}
+details ol{margin:10px 0 0;padding-left:22px;columns:2 380px;column-gap:36px}
+details li{break-inside:avoid;margin:0 0 8px}
+table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.matrix thead th{background:#EEF1F7;font-size:13px}
+.matrix thead th.col-on{background:var(--ink);color:#fff}
+.matrix td.col-on{background:#F3F5FA;font-weight:600}
+.matrix th[scope=row]{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:baseline}
+.ic{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+.states{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.state{background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;border:2px solid var(--c,var(--line))}
+.arrow{color:var(--faint);font-size:13px}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.side div{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px}
+.side b{display:block}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.role{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;gap:12px}
+.role svg{flex:none;width:40px;height:40px}
+.role b{display:block}
+.role .scrum{color:var(--faint);font-size:12.5px;margin-top:4px}
+.role .commit{color:var(--ink);font-size:13px;margin-top:4px;font-weight:600}
+.role .never{color:var(--fail);font-size:13px;margin-top:4px}
+.anti{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.anti div{background:#F7F9FC;border-radius:12px;padding:12px 14px;font-size:14px}
+.anti b{color:var(--fail)}
+.anti em{font-style:normal;color:var(--ok);font-weight:600}
+footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Agile for Agents <small>Las personas dirigen · los agentes ejecutan · la política gobierna · la evidencia verifica</small></h1>
+  <div class="controls">
+    <span class="seg-label" id="risk-label">Riesgo del intent</span>
+    <div class="seg" role="group" aria-labelledby="risk-label">
+      <button data-risk="low">Bajo</button>
+      <button data-risk="medium" aria-pressed="true">Medio</button>
+      <button data-risk="high">Alto</button>
+    </div>
+    <a class="btn" href="play.html"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Ver un caso paso a paso</a>
+  </div>
+</header>
+
+<main>
+<div class="stage">
+<div class="scroll">
+<svg id="map" viewBox="0 0 1560 640" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Flujo de AFA por carriles</title>
+<desc id="map-desc">Un intent avanza de izquierda a derecha por cinco gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), producción y outcome review. Cada gate está en el carril de quien lo decide: personas, agentes o sistema; el nivel de riesgo lo cambia. Arriba, el objetivo y la capability que recibe las señales de producción; abajo, lo que queda escrito en cada etapa.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A6"/></marker>
+    <marker id="ahd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B2233"/></marker>
+    <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8E44AD"/></marker>
+    <marker id="aho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E8871E"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D64545"/></marker>
+
+    <!-- pictograms, drawn in a 40x40 box -->
+    <symbol id="i-person" viewBox="0 0 40 40"><circle cx="20" cy="13" r="7" fill="#F2C29B"/><path d="M8 37c0-8 5-13 12-13s12 5 12 13z" fill="currentColor"/><path d="M13 11c1-5 13-6 14 1-3-2-9-3-14-1z" fill="#3A2A20"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 40 40"><line x1="20" y1="3" x2="20" y2="9" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="3.5" r="2.5" fill="#E8871E"/><rect x="7" y="9" width="26" height="20" rx="6" fill="currentColor"/><rect x="11" y="14" width="18" height="9" rx="4" fill="#E9F6FF"/><circle cx="16" cy="18.5" r="2" fill="#1B2233"/><circle cx="24" cy="18.5" r="2" fill="#1B2233"/><rect x="12" y="31" width="16" height="6" rx="3" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="5 3.2"/><circle cx="20" cy="20" r="10" fill="currentColor"/><circle cx="20" cy="20" r="4" fill="#fff"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 40 40"><path d="M20 3l14 5v10c0 9-6 16-14 19C12 34 6 27 6 18V8z" fill="currentColor"/><path d="M14 20l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 40 40"><circle cx="20" cy="16" r="11" fill="#FFD25A"/><rect x="15" y="26" width="10" height="8" rx="2" fill="#8A93A6"/><path d="M16 17l4 4 4-4" fill="none" stroke="#E8871E" stroke-width="2"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 40 40"><rect x="6" y="22" width="28" height="9" rx="2" fill="#2F6FD0"/><rect x="8" y="13" width="24" height="9" rx="2" fill="#5A8FE0"/><rect x="10" y="4" width="20" height="9" rx="2" fill="#9CBDF0"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 40 40"><path d="M9 3h16l7 7v27H9z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M25 3v7h7" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" opacity=".55"><line x1="13" y1="17" x2="28" y2="17"/><line x1="13" y1="22" x2="28" y2="22"/><line x1="13" y1="27" x2="23" y2="27"/></g></symbol>
+    <symbol id="i-contract" viewBox="0 0 40 40"><path d="M7 3h20l6 6v28H7z" fill="#fff" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" opacity=".55"><line x1="11" y1="12" x2="25" y2="12"/><line x1="11" y1="17" x2="25" y2="17"/></g><rect x="17" y="22" width="16" height="13" rx="2" fill="#1B2233"/><path d="M20 22v-3a5 5 0 0110 0v3" fill="none" stroke="#1B2233" stroke-width="2.5"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="2"><line x1="10" y1="10" x2="28" y2="10"/><line x1="10" y1="10" x2="20" y2="30"/><line x1="28" y1="10" x2="20" y2="30"/></g><circle cx="10" cy="10" r="5" fill="#6B4FD8"/><circle cx="28" cy="10" r="5" fill="#6B4FD8"/><circle cx="20" cy="30" r="5" fill="#E8871E"/></symbol>
+    <symbol id="i-check" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="currentColor"/><path d="M12 20l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 40 40"><line x1="10" y1="4" x2="10" y2="37" stroke="#1B2233" stroke-width="3"/><path d="M11 5h20l-5 7 5 7H11z" fill="currentColor"/></symbol>
+    <symbol id="i-box" viewBox="0 0 40 40"><path d="M4 13l16-8 16 8-16 8z" fill="#F7D59B"/><path d="M4 13v16l16 8V21z" fill="#E8B465"/><path d="M36 13v16l-16 8V21z" fill="#D49A43"/><path d="M12 9l16 8v6" fill="none" stroke="#fff" stroke-width="2.5"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 40 40"><rect x="3" y="14" width="18" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="19" y="14" width="18" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#F2B632"/><circle cx="20" cy="20" r="11" fill="none" stroke="#C88A12" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#8A5A00" font-family="system-ui">$</text></symbol>
+    <symbol id="i-loupe" viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="#E9F6FF" stroke="currentColor" stroke-width="4"/><line x1="25" y1="25" x2="35" y2="35" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-cp" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="24" rx="4" fill="currentColor"/><g fill="#fff"><rect x="8" y="11" width="10" height="3" rx="1.5"/><rect x="8" y="17" width="16" height="3" rx="1.5"/><rect x="8" y="23" width="7" height="3" rx="1.5"/></g><circle cx="29" cy="12.5" r="2.5" fill="#2E9B4E"/><rect x="14" y="31" width="12" height="5" fill="currentColor" opacity=".6"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="8" fill="currentColor"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui">G</text></symbol>
+    <symbol id="i-diamond" viewBox="0 0 40 40"><path d="M20 3l17 17-17 17L3 20z" fill="currentColor"/><text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="system-ui">?</text></symbol>
+    <symbol id="i-signal" viewBox="0 0 40 40"><path d="M20 4l17 30H3z" fill="currentColor"/><rect x="18.3" y="14" width="3.4" height="11" rx="1.5" fill="#fff"/><circle cx="20" cy="29.5" r="2.1" fill="#fff"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 40 40"><path d="M31 15a12 12 0 1 0 1 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M26 9l8 4-4 8z" fill="currentColor"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 40 40"><path d="M5 22l5-14h20l5 14v11H5z" fill="currentColor" opacity=".25"/><path d="M5 22h9l2 4h8l2-4h9v11H5z" fill="currentColor"/></symbol>
+    <symbol id="i-risk" viewBox="0 0 40 40"><rect x="5" y="24" width="8" height="11" rx="2" fill="#2E9B4E"/><rect x="16" y="16" width="8" height="19" rx="2" fill="#E8A317"/><rect x="27" y="7" width="8" height="28" rx="2" fill="#D64545"/></symbol>
+    <symbol id="i-floor" viewBox="0 0 40 40"><rect x="5" y="24" width="8" height="11" rx="2" fill="#C5CCDA"/><rect x="16" y="16" width="8" height="19" rx="2" fill="#E8A317"/><rect x="27" y="7" width="8" height="28" rx="2" fill="#D64545"/><line x1="3" y1="15" x2="37" y2="15" stroke="#8E44AD" stroke-width="3" stroke-dasharray="4 3"/></symbol>
+    <symbol id="i-waiver" viewBox="0 0 40 40"><path d="M4 10h32v7a3 3 0 0 0 0 6v7H4v-7a3 3 0 0 0 0-6z" fill="currentColor"/><circle cx="20" cy="20" r="6" fill="#fff"/><path d="M20 16.5V20l2.5 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-split" viewBox="0 0 40 40"><circle cx="12" cy="13" r="6" fill="#2F6FD0"/><circle cx="28" cy="13" r="6" fill="#C8326E"/><path d="M3 34c0-7 4-11 9-11s9 4 9 11zM19 34c0-7 4-11 9-11s9 4 9 11z" fill="currentColor" opacity=".55"/><line x1="20" y1="4" x2="20" y2="37" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></symbol>
+  </defs>
+  <g id="sw"></g>
+</svg>
+</div>
+<div class="example" id="example" aria-live="polite"></div>
+</div>
+
+<section aria-labelledby="det-h">
+  <h2 id="det-h">En detalle</h2>
+  <p class="lead">Cada pieza del diagrama se abre con un toque. Aquí está lo mismo ordenado por tema.</p>
+  <div class="tabs" role="tablist" aria-label="Detalle del método">
+    <button role="tab" id="tab-who" aria-controls="p-who" data-tab="who" aria-selected="true">Quién decide</button>
+    <button role="tab" id="tab-life" aria-controls="p-life" data-tab="life" aria-selected="false" tabindex="-1">Ciclo de vida</button>
+    <button role="tab" id="tab-roles" aria-controls="p-parts" data-tab="roles" aria-selected="false" tabindex="-1">Roles</button>
+    <button role="tab" id="tab-artifacts" aria-controls="p-parts" data-tab="artifacts" aria-selected="false" tabindex="-1">Artefactos</button>
+    <button role="tab" id="tab-events" aria-controls="p-parts" data-tab="events" aria-selected="false" tabindex="-1">Eventos</button>
+    <button role="tab" id="tab-controls" aria-controls="p-parts" data-tab="controls" aria-selected="false" tabindex="-1">Controles</button>
+    <button role="tab" id="tab-impl" aria-controls="p-impl" data-tab="impl" aria-selected="false" tabindex="-1">Cómo se implementa</button>
+  </div>
+  <div class="tabpanel" id="p-who" role="tabpanel" aria-labelledby="tab-who" tabindex="0">
+    <p class="lead">El riesgo lo fija el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Cualquiera puede subirlo; bajarlo solo el intent owner, con razón registrada.</p>
+    <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
+  </div>
+  <div class="tabpanel" id="p-life" role="tabpanel" aria-labelledby="tab-life" tabindex="0" hidden>
+    <p class="lead">Solo el control plane mueve estados, y solo por decisión de quien está autorizado. Ningún estado se salta: un nivel de riesgo puede volver automático un gate, nunca hacerlo desaparecer.</p>
+    <div class="states" id="states"></div>
+    <div class="side" id="side"></div>
+  </div>
+  <div class="tabpanel" id="p-parts" role="tabpanel" tabindex="0" hidden>
+    <p class="lead" id="tab-lead"></p>
+    <div class="roles" id="roles"></div>
+  </div>
+  <div class="tabpanel" id="p-impl" role="tabpanel" aria-labelledby="tab-impl" tabindex="0" hidden>
+    <p class="lead">Donde ya hay un estándar, AFA lo usa en vez de inventar un formato. Cada pieza tiene su formato y reglas numeradas que se comprueban con <a href="../conformance/README.md">conformance vectors</a>, contra cualquier implementación que se llame por línea de comandos. Una segunda implementación, escrita solo desde el texto, ya los corre. Las reglas se aplicaron en sombra, en solo lectura, sobre los registros de un equipo de agentes real (895 tareas aceptadas): sirve para ver qué falta registrar, no para medir si el método funciona mejor. Eso pide un experimento controlado, que todavía no existe.</p>
+    <div class="tablewrap"><table class="matrix">
+      <thead><tr><th>Pieza</th><th>Formato</th><th>Reglas</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Execution bundle</th><td>JSON con <a href="../spec/schema/bundle-0.4.schema.json">JSON Schema 2020-12</a>; los digests sobre JSON canónico (RFC 8785)</td><td>C01–C18, las comprueba el <a href="../spec/CORE.md">core evaluator</a></td></tr>
+      <tr><th scope="row">Decision log</th><td>JSON Lines, o <a href="../spec/bindings/OPENTELEMETRY.md">log records de OpenTelemetry</a></td><td>R00–R07, el <a href="../spec/RUNTIME.md">decision log checker</a>; O01–O04</td></tr>
+      <tr><th scope="row">Evidencia y waivers</th><td><a href="../spec/bindings/IN-TOTO.md">in-toto Statement v1</a> en un envelope DSSE</td><td>I01–I05</td></tr>
+      <tr><th scope="row">Instrucciones de cada rol</th><td>Una sección de <a href="../spec/bindings/AAIF.md">AGENTS.md</a> por work unit; Agent Skills para planner, producer y verifier</td><td>A01–A02, S01–S02</td></tr>
+      <tr><th scope="row">Herramientas del producer</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: ninguna expone los hidden checks</td></tr>
+      <tr><th scope="row">Prueba de enforcement</th><td>Casos con un ataque y un control, una línea base sin enforcement y un testigo fuera del runtime (<a href="../spec/ENFORCEMENT-TEST.md">protocolo</a>)</td><td>E1–E7 para C14: definido, no corrido</td></tr>
+      <tr><th scope="row">Delegación entre agentes</th><td>A2A 1.0.0, mapeo informativo</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section aria-labelledby="man-h">
+  <h2 id="man-h">Manifiesto</h2>
+  <p class="lead">Seis valores. Lo de la derecha tiene valor; lo de la izquierda vale más.</p>
+  <div class="values" id="values"></div>
+  <details><summary>Los 12 principios</summary><ol id="principles"></ol></details>
+  <details><summary>Anti-patrones: lo que AFA evita y con qué lo reemplaza</summary><div class="anti" id="anti"></div></details>
+</section>
+
+<footer>AFA v0.4 · borrador de trabajo. <a href="play.html">Ver un escenario completo paso a paso →</a> Cada principio es una hipótesis: todavía no hay evidencia de que el método funcione mejor que otros. Datos de los ejemplos: <code>spec/examples/*.json</code>, aceptados por el core evaluator de referencia. <a href="../spec/README.md">Especificación</a> · <a href="../README.md">Repositorio</a></footer>
+</main>
+
+<aside id="drawer" aria-hidden="true" inert>
+  <div class="top"><span class="chip" id="d-chip"></span><div><h2 id="d-title"></h2><div class="sub" id="d-sub"></div></div><button class="close" id="d-close" aria-label="Cerrar">×</button></div>
+  <div class="body" id="d-body"></div>
+</aside>
+
+<script>
+const EXAMPLES = /*EXAMPLES*/null;
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim();
+let risk = { bajo: "low", medio: "medium", alto: "high" }[new URLSearchParams(location.search).get("riesgo")] || "medium";
+
+/* ---------- content ---------- */
+const WHO = { auto: "Automático", agent: "Agente independiente", person: "Persona", none: "—" };
+const TIERS = {
+  G0: { low: ["auto", "Chequeo automático de completitud"], medium: ["person", "Decide el intent owner, con el chequeo automático"], high: ["person", "Decide el intent owner"] },
+  G1: { low: ["auto", "Automático dentro de la política vigente"], medium: ["person", "Approver que no planificó ni produjo"], high: ["person", "Approver que no planificó ni produjo + revisión de arquitectura"] },
+  G2: { low: ["auto", "Obligatorio"], medium: ["auto", "Obligatorio"], high: ["auto", "Obligatorio, con chequeos de seguridad"] },
+  G3: { low: ["agent", "Agente independiente"], medium: ["agent", "Agente independiente + muestreo humano"], high: ["person", "Persona independiente (agentes como herramienta)"] },
+  G4: { low: ["auto", "Automático si es reversible"], medium: ["person", "Release authority + plan de rollback"], high: ["person", "Release authority + rollback probado"] },
+  OR: { low: ["none", "Opcional"], medium: ["person", "Por muestreo"], high: ["person", "Obligatoria"] },
+};
+const WAIVABLE = { low: "G1, G2 y gates propios", medium: "G1 y gates propios", high: "ninguno" };
+
+const NODES = {
+  objective: { t: "Strategic objective", s: "Producto", c: "g0", b: [["Qué es", "El objetivo de negocio que se quiere mover, con la métrica que lo mide. Equivale a la épica."]] },
+  capability: { t: "Capability", s: "El registro que dura · reemplaza a la feature", c: "g0", b: [
+    ["Qué es", "Una capacidad del producto que agrupa intents. El intent se cierra; la capability guarda la historia."],
+    ["Acumula", ["Sus intents", "Las señales de producción que la afectaron", "Regression checks: pruebas ocultas nacidas de fallas reales", "Un piso de riesgo, que sube con las fallas", "El costo total, fallas e incidentes incluidos"]],
+    ["Reglas que hace cumplir", ["C15: ningún intent sobre ella puede tener menos riesgo que su piso", "C16: G3 tiene que correr todas sus regression checks"]]] },
+  signal: { t: "Production signal", s: "De producción de vuelta a la capability y al objetivo", c: "fail", b: [
+    ["Qué es", "Un incidente, defecto, regresión u outcome no logrado. Lo registra el operator o el monitoreo, nunca el agente que produjo."],
+    ["Cómo se resuelve", "Digest que corría → release log (G4) → intents candidatos de ese release → triage → capability atribuida → objetivo. Encontrar los candidatos es una consulta, no arqueología; atribuir es una decisión."],
+    ["Qué puede cambiar, según la severidad", ["Agrega una regression check que todo intent futuro sobre la capability debe pasar en G3", "Sube el piso de riesgo de la capability por un tiempo", "Un learning record: qué gate debió atraparla y por qué no lo hizo", "Si no hay rollback, un intent de reparación que hereda todo lo anterior"]],
+    ["Para qué", "Saber qué objetivo costó cuántos incidentes, qué capability se rompe más y qué gate deja pasar más fallas."]] },
+  intent: { t: "Intent", s: "La unidad de valor · reemplaza a la historia de usuario", c: "g0", b: [
+    ["Lleva", ["Resultado observable, en términos del usuario o del sistema", "Alcance y non-goals explícitos", "Restricciones verificables", "Riesgo (bajo, medio, alto) con los factores que lo fijan", "Presupuesto: plata para trabajo y verificación (el máximo de intentos va en cada work unit del plan)", "Verification contract", "Gates requeridos (al menos el mínimo del riesgo)"]],
+    ["Regla", "Cualquier cambio sube la revisión, y toda la evidencia de la revisión anterior vence. Si cambió el resultado, las aprobaciones pasadas ya no significan nada."]] },
+  contract: { t: "Verification contract", s: "Se escribe antes de ejecutar · reemplaza a los criterios de aceptación", c: "g3", b: [
+    ["Partes", ["Visibles: tests y chequeos que el productor puede correr", "Ocultas: pruebas de aceptación que el productor nunca ve; las guarda alguien que no planificó ni produjo (normalmente el verifier)", "Criterios de juicio: lo que no se automatiza, y quién lo juzga", "Lista de evidencia que recibe cada gate"]],
+    ["Por qué ocultas", "Para que pasar no sea el resultado de ajustarse a la prueba."]] },
+  g0: { t: "G0 · Ready", s: "Proposed → Ready", c: "g0", gate: "G0", b: [
+    ["Pregunta", "¿El intent está completo y se puede verificar?"],
+    ["Revisa", ["El resultado es observable", "Hay non-goals", "Cada restricción se puede chequear", "La parte oculta del contrato existe, comprometida por su digest, y la guarda alguien que no contribuyó", "Cada prueba oculta de comportamiento se corrió en la base, sin el cambio, y falla ahí: si pasa sin el cambio no prueba nada", "Riesgo y presupuesto fijados"]],
+    ["Si falla", "Vuelve a Proposed. Falla típica: «mejorar la UX»; se reescribe hasta que se pueda probar."],
+    ["Waiver", "Nunca."]] },
+  g1: { t: "G1 · Planned", s: "Ready → Authorized", c: "g1", gate: "G1", b: [
+    ["Pregunta", "¿Se aprueba este plan, con estos permisos y este presupuesto?"],
+    ["Evidencia", ["Grafo de work units, acíclico, con todas las dependencias resueltas", "Impacto en contratos, APIs y arquitectura", "Grants que necesita cada work unit", "Reparto del presupuesto y límites de intentos"]],
+    ["Separación", "Nunca lo aprueba quien planificó. En riesgo bajo lo decide la política vigente; desde riesgo medio, una persona que no planificó ni produjo."],
+    ["Si falla", "Vuelve a Ready."]] },
+  exec: { t: "Executing", s: "Flujo por dependencias, no timebox", c: "exec", b: [
+    ["Cómo corre", "El control plane arranca cada work unit cuando sus dependencias están listas. Cada intento queda en el ledger, salga bien o mal."],
+    ["Repair", "Si un gate falla con algo reparable, la work unit vuelve a ejecutarse como un intento nuevo. Los loops de reparación son transiciones de estado, nunca ciclos en el plan."],
+    ["Al agotar intentos o plata", "Se detiene y escala a una persona. Los agentes no deciden seguir gastando."]] },
+  guard: { t: "Guardrails", s: "No es un gate: se aplica en cada acción", c: "exec", b: [
+    ["Qué aplica", ["Autoridad y scope de cada grant", "Presupuesto y ritmo", "Límites del sandbox: archivos, red, procesos"]],
+    ["Por qué no es un gate", "Nunca «pasa». Una corrida respetó los límites en cada acción o no los respetó. Deja un log de decisiones que los gates después usan como evidencia."],
+    ["Si se viola", "Se niega la acción, el intento termina y una persona decide si se reanuda. Nunca se reintenta en silencio."],
+    ["Cómo se prueba", "Con la prueba de enforcement: una acción que el runtime debe negar junto a una que debe dejar pasar, mirada por un testigo que el runtime no puede escribir. El protocolo está definido; todavía no se corrió contra ningún runtime."],
+    ["Regla", "Una regla que no se aplica en el momento de la acción es una sugerencia. «No toques producción» en un archivo de contexto es un pedido, no un límite."]] },
+  g2: { t: "G2 · Verified", s: "Executing → Verified", c: "g2", gate: "G2", b: [
+    ["Pregunta", "¿El subject exacto pasa todos los chequeos deterministas?"],
+    ["Evidencia", ["Build, tests unitarios y de contrato", "Análisis estático, seguridad, dependencias y licencias", "Todo corrido sobre el digest congelado, con el digest de cada resultado"]],
+    ["Integración", "Es parte de G2: el subject es el árbol tal como se integraría, no una rama aislada."],
+    ["Separación", "Corre en un entorno que el productor no puede modificar. Un «los tests pasan» del productor no es evidencia."],
+    ["Si falla", "Repair."]] },
+  g3: { t: "G3 · Accepted", s: "Verified → Accepted", c: "g3", gate: "G3", b: [
+    ["Pregunta", "¿Un verifier independiente lo acepta contra el contrato?"],
+    ["Evidencia", ["Resultado de las pruebas ocultas", "Traza de cada cláusula del contrato a su evidencia", "Hallazgos de la revisión semántica", "En UI, comportamiento observado"]],
+    ["Separación", "Quien evalúa no planificó ni produjo ninguna parte, ni recibió el contexto del productor como instrucciones. En riesgo alto es una persona, y en medio también si el sorteo eligió el subject."],
+    ["Regresiones", "También corre todas las regression checks de la capability: las fallas de producción anteriores no se pueden saltar (C16)."],
+    ["Checks inestables", "Una falla se repite sobre el mismo subject y cuenta solo si se reproduce. Un check que pasa y falla en el mismo subject es inestable: ningún gate pasa con él."],
+    ["Hallazgos", "Las pruebas que el verifier escribe después de ver el cambio no son la suite comprometida: si fallan, rechazan; nunca sirven para aceptar."],
+    ["Ojo", "Aceptar no da permiso para mergear ni desplegar. Eso es G4."],
+    ["Waiver", "Nunca."]] },
+  g4: { t: "G4 · Released", s: "Accepted → Released · fuera de la aceptación", c: "g4", gate: "G4", b: [
+    ["Pregunta", "¿Se libera este subject aceptado, cómo y con qué rollback?"],
+    ["Evidencia", ["Aceptación G3 de este mismo digest", "Plan de release", "Plan de rollback (probado en riesgo alto)"]],
+    ["Si falla", "Queda en Accepted y se puede liberar más tarde mientras su evidencia siga vigente."]] },
+  outcome: { t: "Outcome review", s: "Released → Closed o Reopened · no es un gate", c: "outcome", gate: "OR", b: [
+    ["Pregunta", "¿El release logró el resultado que prometía el intent?"],
+    ["Cuándo", "Después de la ventana que fija el intent."],
+    ["Si no", "Reabre el intent como revisión nueva. No deshace el release por sí sola: el rollback es una decisión operativa."]] },
+  closed: { t: "Closed", s: "Fin del intent", c: "ok", b: [["", "El intent owner registró la outcome review y el resultado se logró; o, si el intent no la necesita (riesgo bajo, o medio no sorteado), pasó la ventana de resultado sin señales abiertas."]] },
+  reopen: { t: "Reopened", s: "Vuelve como revisión nueva", c: "fail", b: [["", "Revisión nueva del intent: vence toda la evidencia anterior y vuelve a pasar por G0."]] },
+  ledger: { t: "Ledger", s: "Todos los intentos, también los fallidos", c: "warn", b: [
+    ["Registra", "Work unit, número de intento, costo y resultado (succeeded, failed, aborted)."],
+    ["Regla", "Fallos y reintentos cuentan igual que los éxitos. Mostrar solo la corrida buena subestima el costo en tantas veces como intentos hubo."],
+    ["Aceptación", "Se niega si lo gastado pasa el límite, aunque el trabajo esté bien: el presupuesto era parte del intent."]] },
+  hidden: { t: "Suite oculta", s: "Hidden checks · C17", c: "g3", b: [
+    ["", "Las pruebas de aceptación que quien produce nunca ve. Las escribe y las guarda alguien que no planificó ni produjo, en un lugar al que no llega ningún grant."],
+    ["En G0", ["Se compromete por su digest: después nadie la puede cambiar sin una revisión nueva del intent", "Cada prueba de comportamiento se corre en la base, sin el cambio, y tiene que fallar ahí; si pasa, no distingue nada"]],
+    ["En G3", ["Corre esa suite exacta y todas sus pruebas", "Una prueba que pasa y falla sobre el mismo subject es inestable: ningún gate pasa con ella", "Lo que el verifier escribe después de ver el cambio es un hallazgo: si falla, rechaza; nunca sirve para aceptar"]]] },
+  evidence: { t: "Evidence", s: "Atada a la revisión y al digest", c: "g2", b: [
+    ["Campos", ["Gate, intent y revisión", "Digest de lo que juzgó el gate: el intent (G0), el plan (G1) o el subject (los demás)", "Evaluador", "Veredicto: pass o fail", "URI del resultado completo y su digest", "Versión de la política y fecha", "Opcionales: la corrida de las pruebas ocultas en la base (G0), los checks inestables y los hallazgos (G3)"]],
+    ["Vencimiento", "Una revisión nueva del intent vence toda la evidencia; un cambio del plan vence G1; un commit nuevo, un rebase u otro lockfile vencen la evidencia sobre el subject. Evidencia vieja cuenta como faltante."],
+    ["Fuerza", ["1 · lo que dice el productor: nunca es evidencia", "2 · un log que el productor pudo editar", "3 · chequeo del control plane en entorno aislado (mínimo para G2)", "4 · lo mismo con atestación firmada", "5 · reproducción independiente"]]] },
+  learning: { t: "Learning loop", s: "Reemplaza a la daily y alimenta la retro", c: "learn", b: [
+    ["Un learning record", ["Observación: «G3 rechaza el 40 % de los intents medios por casos borde»", "Hipótesis: «los contratos no listan casos borde»", "Cambio: «G0 exige sección de casos borde en riesgo medio»", "Evidencia esperada: «el rechazo por esa razón baja a la mitad en dos ciclos»", "Resultado: si no ayudó, el cambio se revierte"]],
+    ["Métrica principal", "Intents aceptados dentro del presupuesto, sobre intents autorizados."]] },
+  "who-person": { t: "Persona", s: "Quién actúa", c: "g0", b: [["", "Decide lo que importa y responde por ello: el intent, el riesgo, el plan y la plata, la aceptación en riesgo alto, el release y las excepciones."], ["Roles que tiene", ["Intent owner", "Approver", "Verifier (siempre en riesgo alto)", "Release authority", "Operator"]]] },
+  "who-agent": { t: "Agente", s: "Quién actúa", c: "exec", b: [["", "Ejecuta dentro de la autoridad que se le delega. No responde por nada: cada decisión suya que importa tiene una persona detrás."], ["Roles que tiene", ["Planner", "Producer", "Reviewer (y verifier independiente en riesgo bajo y medio)"]]] },
+  "who-system": { t: "Sistema", s: "Quién actúa", c: "dim", b: [["", "Corre chequeos deterministas o aplica política sin criterio propio: el CI de G2, el chequeo de completitud de G0, el escáner de accesibilidad."], ["Rol", ["Checker", "Control plane"]]] },
+  "ev-gates": { t: "Gates", s: "Eventos de decisión", c: "g1", b: [["", "Cinco puntos donde algo avanza o no: G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released. Cada uno con pregunta, evaluador, evidencia y qué pasa si falla."], ["En Scrum", "Sprint Planning, Definition of Done y Sprint Review cumplían parte de esto, pero sin evidencia atada al artefacto."]] },
+  "ev-intake": { t: "Intake review", s: "Evento de las personas · cadencia fija", c: "g0", b: [["", "Los intent owners y approvers escriben y priorizan intents, y rechazan temprano los que no se pueden verificar."], ["En Scrum", "Refinement del Product Backlog y parte del Sprint Planning."]] },
+  "ev-learning": { t: "Learning review", s: "Evento de las personas · cada 2 a 4 semanas", c: "learn", b: [["", "Se mira la telemetría (ledger, rechazos por gate, señales de producción, waivers) y se deciden cambios al proceso, cada uno con la evidencia que mostrará si sirvió."], ["En Scrum", "Sprint Retrospective."]] },
+  "ctl-risk": { t: "Riesgo y piso de riesgo", s: "Control", c: "warn", b: [["Riesgo", "Bajo, medio o alto, según el factor más alto: alcance del daño, reversibilidad, datos, permisos, contratos externos y novedad. Fija quién decide cada gate."], ["Piso", "Riesgo mínimo de cualquier intent sobre una capability. Lo suben las señales de producción por un tiempo (C15)."]] },
+  "ctl-waiver": { t: "Waiver", s: "Control", c: "warn", b: [["", "Excepción con nombre, razón y vencimiento que deja pasar un gate sin evidencia aprobada. La firma una persona que no planificó ni produjo nada del subject."], ["Límites", ["G0 y G3 nunca", "Riesgo bajo: G1, G2 y gates propios", "Riesgo medio: G1 y gates propios", "Riesgo alto: ninguno"]]] },
+  "ctl-separation": { t: "Reglas de separación", s: "Control", c: "dim", b: [["", ["Quien planificó o produjo no decide G0, G2 ni G3", "El planner nunca aprueba su propio plan (G1)", "Desde riesgo medio, G1 lo decide una persona que no planificó ni produjo, y G0 el intent owner", "En riesgo alto, G3 lo decide una persona", "Un waiver lo firma una persona que no planificó ni produjo"]]] },
+  cp: { t: "Control plane", s: "Rol de sistema", c: "ink", b: [["Hace", "Guarda el estado, agenda el plan, emite y angosta grants, aplica guardrails en cada acción, escribe el decision log, lo cuadra con el ledger y rechaza transiciones ilegales. Es lo único que mueve un intent entre estados."]] },
+};
+
+const ROLES = [
+  { k: "person", c: "g0", t: "Intent owner", d: "Dueño del resultado. Fija riesgo y presupuesto; decide G0 desde riesgo medio y la outcome review; fija cuánto dura el piso de riesgo.", n: "", sc: "Product Owner" },
+  { k: "person", c: "g1", t: "Approver", d: "Autoriza el plan, los permisos y la plata (G1).", n: "Nunca aprueba un plan que planificó o donde produce.", sc: "Parte del Product Owner y del equipo en Sprint Planning" },
+  { k: "person", c: "g3", t: "Verifier", d: "Acepta contra el contrato con pruebas ocultas y regression checks (G3). Una persona, o un agente independiente en riesgo bajo y medio.", n: "Nunca planificó ni produjo parte del subject.", sc: "No existe: el trabajo pasa a ser Increment cuando cumple la Definition of Done, que aplican los mismos Developers" },
+  { k: "person", c: "g4", t: "Release authority", d: "Decide si se libera, cuándo y cómo (G4).", n: "", sc: "Fuera de Scrum" },
+  { k: "person", c: "dim", t: "Operator", d: "Opera el sistema: escalamientos, waivers dentro de la política, incidentes; registra las señales de producción.", n: "", sc: "Scrum Master, en quitar impedimentos" },
+  { k: "agent", c: "g1", t: "Planner", d: "Propone el grafo de work units, sus contratos y los grants.", n: "Nunca autoriza su propio plan.", sc: "Developers" },
+  { k: "agent", c: "exec", t: "Producer", d: "Ejecuta work units dentro de sus grants.", n: "Nunca ve las pruebas ocultas ni sube su propia autoridad.", sc: "Developers" },
+  { k: "system", c: "g2", t: "Checker", d: "Corre G2 en un entorno que el productor no controla.", n: "Nunca modifica el subject.", sc: "CI, fuera de Scrum" },
+  { k: "agent", c: "g3", t: "Reviewer", d: "Revisión semántica. En riesgo bajo y medio puede ser el verifier; en riesgo alto es insumo de una persona.", n: "No es independiente si recibió el contexto del productor.", sc: "Code review, fuera de Scrum" },
+  { k: "cp", c: "ink", t: "Control plane", d: "Estado, agenda, grants, guardrails, decision log y ledger. Lo único que mueve estados.", n: "", sc: "Lo que el Scrum Master pedía respetar, ahora lo hace cumplir el sistema" },
+];
+const ARTIFACTS = [
+  { i: "bulb", c: "g0", t: "Strategic objective", d: "El resultado de negocio y su métrica.", m: "Compromiso: meta medible con fecha", sc: "Product Backlog → Product Goal" },
+  { i: "stack", c: "g0", t: "Capability", d: "El registro que dura: intents, señales de producción, costo.", m: "Compromiso: piso de riesgo y regression checks", sc: "No existe" },
+  { i: "doc", c: "g0", t: "Intent", d: "Un resultado con alcance, non-goals, restricciones, riesgo y presupuesto.", m: "Compromiso: verification contract", sc: "Ítem del Product Backlog y sus criterios de aceptación" },
+  { i: "graph", c: "g1", t: "Plan", d: "Grafo de work units con grants y límite de intentos.", m: "Compromiso: presupuesto y grants aprobados en G1", sc: "Sprint Backlog → Sprint Goal" },
+  { i: "box", c: "g2", t: "Subject", d: "El candidato inmutable, identificado por su digest.", m: "Compromiso: aceptación en G3", sc: "Increment → Definition of Done" },
+  { i: "chain", c: "g2", t: "Evidence", d: "Resultado de un gate, atado a la revisión del intent y al digest.", m: "Registro", sc: "No existe" },
+  { i: "coin", c: "warn", t: "Ledger", d: "Todos los intentos, con costo y resultado, fallidos incluidos.", m: "Registro", sc: "Burndown (no es Scrum oficial)" },
+  { i: "signal", c: "fail", t: "Production signal", d: "Falla en producción resuelta hasta el intent, la capability y el objetivo.", m: "Registro", sc: "Un bug que entra al Product Backlog, sin vínculo obligatorio con el Product Goal ni con lo que lo causó" },
+  { i: "loupe", c: "learn", t: "Learning record", d: "Observación, hipótesis, cambio al proceso y evidencia esperada.", m: "Compromiso: la evidencia esperada", sc: "Acciones de la retrospectiva" },
+];
+const EVENTS = [
+  { i: "inbox", c: "g0", t: "Intake review", d: "Escribir y priorizar intents; rechazar los que no se pueden verificar.", m: "Cadencia fija, a menudo semanal", sc: "Refinement y parte de Sprint Planning" },
+  { i: "gate", c: "g0", t: "G0 Ready", d: "¿El intent está completo y se puede verificar?", m: "Por intent", sc: "Definition of Ready (no es Scrum oficial)" },
+  { i: "gate", c: "g1", t: "G1 Planned", d: "Plan, permisos y plata aprobados.", m: "Por intent", sc: "Sprint Planning" },
+  { i: "gate", c: "g2", t: "G2 Verified", d: "Chequeos deterministas sobre el digest.", m: "Por subject", sc: "Parte de la Definition of Done" },
+  { i: "gate", c: "g3", t: "G3 Accepted", d: "Aceptación independiente con pruebas ocultas y regression checks.", m: "Por subject", sc: "Definition of Done (la Sprint Review inspecciona el resultado, pero no es un gate)" },
+  { i: "gate", c: "g4", t: "G4 Released", d: "Decisión de release y rollback.", m: "Por subject", sc: "Fuera de Scrum" },
+  { i: "diamond", c: "outcome", t: "Outcome review", d: "¿El release logró el resultado del intent?", m: "Tras la ventana que fija el intent", sc: "Parte de la Sprint Review" },
+  { i: "signal", c: "fail", t: "Signal triage", d: "Severidad, cadena hasta el objetivo, regression check, piso de riesgo.", m: "Cuando llega una señal", sc: "No existe" },
+  { i: "cycle", c: "learn", t: "Learning review", d: "Telemetría → cambios al proceso con evidencia esperada.", m: "Cada 2 a 4 semanas", sc: "Sprint Retrospective" },
+  { i: "graph", c: "dim", t: "Telemetría continua", d: "El ledger y los gates muestran el estado sin reunión.", m: "Siempre", sc: "Cubre la parte de la Daily Scrum que muestra el estado; adaptar el plan queda en el control plane y las personas" },
+  { i: "cycle", c: "dim", t: "Sin sprint", d: "Los agentes trabajan en flujo por dependencias; las personas mantienen su cadencia.", m: "Flujo continuo", sc: "Reemplaza al Sprint" },
+];
+const CONTROLS = [
+  { i: "shield", c: "exec", t: "Guardrails", d: "Autoridad, scope, presupuesto y sandbox, aplicados en cada acción del agente. El control plane deja un decision log: el plan aprobado que corre, la reserva antes de cada intento, cada acción permitida o negada (tras una negación el intento se detiene), el orden de dependencias y el costo liquidado desde el registro del proveedor, sin pasar de lo reservado.", m: "C14 · R00–R07 del perfil de runtime" },
+  { i: "risk", c: "warn", t: "Niveles de riesgo", d: "Bajo, medio o alto según el factor más alto; fijan quién decide cada gate.", m: "Mínimos de gates por nivel (C03)" },
+  { i: "floor", c: "g0", t: "Risk floor", d: "Riesgo mínimo de todo intent sobre una capability; lo suben las señales de producción.", m: "C15" },
+  { i: "waiver", c: "warn", t: "Waivers", d: "Excepciones con nombre, razón y vencimiento. G0 y G3 nunca.", m: "C12" },
+  { i: "coin", c: "warn", t: "Límites de presupuesto e intentos", d: "Plata e intentos por work unit; al agotarse, se detiene y escala.", m: "C07" },
+  { i: "split", c: "dim", t: "Reglas de separación", d: "Nadie acepta lo suyo: ni quien produjo ni quien planificó decide G0, G2, G3 ni un waiver; quien planifica nunca aprueba su plan, y desde riesgo medio tampoco quien produce; en alto, G3 es una persona.", m: "C11" },
+  { i: "contract", c: "g3", t: "Hidden checks", d: "Se comprometen en G0 con su digest; las guarda alguien que no produce, en un lugar al que ningún grant (del intent ni de un work unit) llega; G3 corre esa suite y todas sus pruebas. Cada una tiene que fallar en la base; las que se escriben después de ver el cambio son hallazgos: pueden rechazar, nunca aceptar.", m: "C17" },
+  { i: "cycle", c: "warn", t: "Checks inestables", d: "Una falla se repite antes del veredicto. Un check que pasa y falla sobre el mismo subject no decide nada: ningún gate pasa con él hasta que se arregle o se reemplace.", m: "C10" },
+  { i: "person", c: "g0", t: "Sampling (riesgo medio)", d: "El sorteo de revisión humana queda con su hora, entre G0 y G3; lo hace una persona o un sistema que no planificó, no produjo y no decide G3. Si sale elegido, G3 lo decide una persona.", m: "C18" },
+];
+
+const VALUES = [["La intención y los resultados", "las secuencias de pasos prescritas", "g0"], ["La evidencia", "las declaraciones de «terminado»", "g2"], ["Los contratos durables", "las conversaciones efímeras", "g1"], ["Los límites que se aplican", "la supervisión continua", "exec"], ["La verificación independiente", "la autoevaluación", "g3"], ["El flujo por dependencias", "los timeboxes fijos", "g4"]];
+const PRINCIPLES = [
+  "Nuestra mayor prioridad es el resultado que las personas pidieron, demostrado con evidencia y entregado dentro del presupuesto que fijaron.",
+  "Las personas son dueñas de la intención, del riesgo y del release. Los agentes son dueños de la ejecución, dentro de la autoridad que se les delega.",
+  "El trabajo parte de una intención escrita y del verification contract que decidirá si está terminado. Ambos existen antes de ejecutar.",
+  "Nadie acepta su propio trabajo. Quien produce no escribe ni ve las pruebas ocultas, y el rigor de la revisión crece con el riesgo.",
+  "La autoridad se delega de forma explícita y se angosta al pasar hacia abajo. Nunca se amplía.",
+  "Una regla que no se aplica en el momento de la acción es una sugerencia.",
+  "La evidencia queda atada a la revisión exacta del intent y a lo que juzgó su gate: el intent, el plan o el artefacto. Si eso cambia, vence.",
+  "Evidencia faltante, desconocida, vencida o ambigua significa no. Las excepciones tienen responsable y vencen.",
+  "Todo intento cuesta, incluidos los fallidos. El trabajo se detiene cuando se acaba su presupuesto.",
+  "Aceptar no es liberar, y liberar no es lograr el resultado. Lo que falla en producción se sigue hasta la capability y el objetivo, y vuelve más cuidadoso el próximo cambio.",
+  "Los métodos sobreviven a las herramientas. Cada runtime declara qué garantías aplica, cuáles emula y cuáles no tiene.",
+  "El proceso aprende de lo que efectivamente pasó, y sus cambios se exigen con la misma evidencia que los del producto.",
+];
+const ANTI = [
+  ["Markdown como límite", "«Nunca toques producción» en un archivo de contexto es un pedido.", "Política en el borde de la acción"],
+  ["CI verde = terminado", "Los tests visibles se pueden ajustar; no revisan el resultado.", "G3 con pruebas ocultas"],
+  ["El revisor del productor", "Con el mismo contexto comparte los mismos puntos ciegos.", "Contexto e identidad separados"],
+  ["Gates en todo", "Cada cambio pasa por cada gate humano; las personas son la cola.", "Escalar por riesgo"],
+  ["Reintentos sin límite", "El agente prueba hasta que algo pasa.", "Límite de intentos y escalar"],
+  ["Contar solo la corrida buena", "Esconde el costo real.", "Ledger con todos los intentos"],
+  ["Aceptar = desplegar", "Lo aceptado sale sin decisión de release.", "G4 aparte"],
+  ["Story points para agentes", "Estimar esfuerzo relativo de algo que se mide directo.", "Presupuesto en plata e intentos"],
+  ["Aprobar la rama", "Evidencia sobre algo que se mueve.", "Atarla al digest"],
+  ["Waivers permanentes", "La excepción que nadie revisa se vuelve la regla.", "Waivers que vencen y se cuentan"],
+];
+
+/* ---------- svg helpers ---------- */
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, a = {}) {
+  const t = el("text", Object.assign({ x, y, "text-anchor": "middle", "font-size": 13, fill: "#1B2233" }, a), parent);
+  String(s).split("\n").forEach((line, i) => { const ts = el("tspan", { x, dy: i ? "1.2em" : 0 }, t); ts.textContent = line; });
+  return t;
+}
+function icon(parent, id, x, y, size, color) {
+  return el("use", { href: "#" + id, x: x - size / 2, y: y - size / 2, width: size, height: size, style: "color:" + color }, parent);
+}
+function node(parent, key, label) {
+  const g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": label || NODES[key].t }, parent);
+  g.addEventListener("click", () => open(key));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(key); } });
+  return g;
+}
+
+/* ---------- extra pieces the lanes open ---------- */
+Object.assign(NODES, {
+  plan: { t: "Plan", s: "Lo propone el planner · se aprueba en G1", c: "g1", b: [
+    ["Qué es", "Un grafo de work units con sus dependencias, entradas y salidas, quién produce y quién evalúa cada una, su límite de intentos y los grants mínimos que necesita, siempre dentro de los del intent."],
+    ["Regla", "Cualquier cambio después de G1 (una work unit, una dependencia, un grant, el planner) cambia el digest del plan y vuelve a G1."]] },
+  release: { t: "Release log", s: "Lo escribe G4", c: "g4", b: [["Registra", "Qué digest salió, en qué versión y qué intents trae. Es lo que permite seguir una falla de producción hasta los intents que la causaron."]] },
+  escalated: { t: "Escalated", s: "Estado lateral · decide una persona", c: "fail", b: [
+    ["Cuándo", "Se agotan los intentos o la plata, un guardrail niega una acción, el intent es ambiguo o un gate no puede decidir."],
+    ["Cómo sale", "Solo por decisión de una persona que no planificó ni produjo el trabajo. Tras un intento abortado, esa decisión queda como un resume en el decision log antes del intento siguiente (R06). Los agentes no deciden seguir."]] },
+});
+
+/* ---------- lanes ---------- */
+const LANES = {
+  person: { y: 195, label: "Personas", sub: "deciden y responden", icon: "i-person", col: "#2F6FD0", key: "who-person" },
+  agent: { y: 305, label: "Agentes", sub: "ejecutan lo delegado", icon: "i-agent", col: "#E8871E", key: "who-agent" },
+  system: { y: 415, label: "Sistema", sub: "control plane y CI", icon: "i-cp", col: "#1B2233", key: "who-system" },
+};
+const LANE_H = 110, LANE_TOP = 140, LANE_BOTTOM = 470;
+// Stages, left to right: [key, width]. Gates are 96 wide.
+const STAGES = [["intent", 124], ["g0", 96], ["plan", 150], ["g1", 96], ["exec", 186], ["g2", 96], ["g3", 96], ["g4", 96], ["prod", 150], ["outcome", 84], ["closed", 70]];
+const X = {}, HW = {};
+{ let x = 132; const gap = (1548 - 132 - STAGES.reduce((s, [, w]) => s + w, 0)) / STAGES.length;
+  STAGES.forEach(([k, w]) => { x += gap / 2; X[k] = x + w / 2; HW[k] = w / 2; x += w + gap / 2; }); }
+const GATE_KEY = { g0: "G0", g1: "G1", g2: "G2", g3: "G3", g4: "G4", outcome: "OR" };
+const KIND_LANE = { auto: "system", agent: "agent", person: "person", none: "person" };
+const SUB = {
+  G0: { low: "completitud", medium: "intent owner", high: "intent owner" },
+  G1: { low: "política vigente", medium: "approver", high: "approver + arq." },
+  G2: { low: "CI y chequeos", medium: "CI y chequeos", high: "CI + seguridad" },
+  G3: { low: "agente indep.", medium: "agente indep.", high: "persona indep." },
+  G4: { low: "si es reversible", medium: "release authority", high: "rollback probado" },
+  OR: { low: "opcional", medium: "por muestreo", high: "obligatoria" },
+};
+const BADGE = { // a second actor that joins the decision
+  G0: { medium: ["i-gear", "#5A6478", "con chequeo automático"] },
+  G3: { medium: ["i-person", "#2F6FD0", "si el sorteo lo elige, decide una persona"] },
+};
+function laneOf(k) {
+  if (k === "intent" || k === "closed") return "person";
+  if (k === "plan" || k === "exec") return "agent";
+  if (k === "prod") return "system";
+  return KIND_LANE[TIERS[GATE_KEY[k]][risk][0]];
+}
+const Y = k => LANES[laneOf(k)].y;
+
+const sw = document.getElementById("sw");
+const movers = {};
+function mover(key, label) {
+  const g = node(sw, key, label);
+  g.classList.add("mover");
+  movers[key] = g;
+  return g;
+}
+function place(k) { movers[k].style.transform = `translate(${X[k]}px, ${Y(k)}px)`; }
+
+function drawBackdrop() {
+  const bg = el("g", {}, sw);
+  // product band
+  el("rect", { x: 0, y: 0, width: 1560, height: 98, fill: "#F7F9FC" }, bg);
+  // header strip with the lifecycle states
+  el("rect", { x: 0, y: 98, width: 1560, height: 42, fill: "#fff" }, bg);
+  el("line", { x1: 0, y1: 139.5, x2: 1560, y2: 139.5, stroke: "#E3E7EF" }, bg);
+  // lanes
+  Object.entries(LANES).forEach(([k, l], i) => {
+    el("rect", { x: 0, y: l.y - LANE_H / 2, width: 1560, height: LANE_H, fill: i % 2 ? "#FBFCFE" : "#fff" }, bg);
+    el("line", { x1: 0, y1: l.y + LANE_H / 2 - .5, x2: 1560, y2: l.y + LANE_H / 2 - .5, stroke: "#EEF1F6" }, bg);
+    const g = node(bg, l.key, l.label);
+    el("rect", { class: "hit", x: 10, y: l.y - 34, width: 112, height: 68, rx: 12, fill: "transparent" }, g);
+    icon(g, l.icon, 34, l.y - 6, 30, l.col);
+    txt(g, 56, l.y - 6, l.label, { "text-anchor": "start", "font-size": 14, "font-weight": 800 });
+    txt(g, 56, l.y + 12, l.sub.replace(" ", "\n"), { "text-anchor": "start", "font-size": 11, fill: "#667085" });
+  });
+  el("line", { x1: 128.5, y1: LANE_TOP, x2: 128.5, y2: LANE_BOTTOM, stroke: "#E3E7EF" }, bg);
+  // artifact band
+  el("rect", { x: 0, y: 482, width: 1560, height: 158, fill: "#F7F9FC" }, bg);
+  txt(bg, 20, 512, "Lo que queda", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  txt(bg, 20, 529, "escrito", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  txt(bg, 20, 40, "Producto", { "text-anchor": "start", "font-size": 13, "font-weight": 800, fill: "#5A6478" });
+  // gate checkpoints: a dashed line through every lane
+  ["g0", "g1", "g2", "g3", "g4"].forEach(k => {
+    el("line", { x1: X[k], y1: LANE_TOP + 4, x2: X[k], y2: LANE_BOTTOM - 4, stroke: css(k), "stroke-width": 1.5, "stroke-dasharray": "2 6", opacity: .22 }, bg);
+  });
+  // lifecycle states between the gates
+  const mid = (a, b) => (X[a] + X[b]) / 2;
+  [["Proposed", X.intent], ["Ready", X.plan], ["Authorized · Executing", X.exec], ["Verified", mid("g2", "g3")], ["Accepted", mid("g3", "g4")], ["Released", X.prod], ["Closed", X.closed]]
+    .forEach(([s, x]) => txt(bg, x, 124, s, { "font-size": 12, "font-weight": 700, fill: "#667085" }));
+  // the attempt boundary: everything an agent does passes the guardrails
+  el("rect", { x: X.exec - 100, y: LANE_TOP + 8, width: 200, height: LANE_BOTTOM - LANE_TOP - 16, rx: 16, fill: "none", stroke: "#E8871E", "stroke-width": 1.5, "stroke-dasharray": "2 5", opacity: .7 }, bg);
+}
+
+function drawProduct() {
+  const g = el("g", {}, sw);
+  const obj = node(g, "objective");
+  el("rect", { class: "hit", x: X.intent - 62, y: 26, width: 124, height: 46, rx: 12, fill: "#fff", stroke: "#C9D6F0", "stroke-width": 1.5 }, obj);
+  icon(obj, "i-bulb", X.intent - 40, 49, 26, "");
+  txt(obj, X.intent + 12, 54, "Objetivo", { "font-size": 13.5, "font-weight": 800 });
+  const cap = node(g, "capability");
+  el("rect", { class: "hit", x: X.plan - 64, y: 26, width: 128, height: 46, rx: 12, fill: "#fff", stroke: "#C9D6F0", "stroke-width": 1.5 }, cap);
+  icon(cap, "i-stack", X.plan - 42, 49, 26, "");
+  txt(cap, X.plan + 12, 54, "Capability", { "font-size": 13.5, "font-weight": 800 });
+  el("line", { x1: X.plan - 66, y1: 49, x2: X.intent + 66, y2: 49, stroke: "#8A93A6", "stroke-width": 2, "marker-end": "url(#ah)" }, g);
+  txt(g, (X.intent + X.plan) / 2 + 2, 42, "sirve a", { "font-size": 11, fill: "#667085" });
+  // intent changes one capability
+  el("path", { d: `M${X.plan - 30} 74 C ${X.plan - 30} 120 ${X.intent + 30} 120 ${X.intent + 30} 164`, fill: "none", stroke: "#8A93A6", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, g);
+}
+
+function drawFeedback() {
+  const fb = node(sw, "signal", "Production signal: vuelve a la capability");
+  const top = 72, fx = X.prod + HW.prod - 20, d = `M${fx} ${LANES.system.y - 30} L${fx} ${top + 14} Q${fx} ${top} ${fx - 14} ${top} L${X.plan + 80} ${top} Q${X.plan + 66} ${top} ${X.plan + 66} ${top - 14} L${X.plan + 66} 64`;
+  el("path", { d, fill: "none", stroke: "#8E44AD", "stroke-width": 2.5, "stroke-dasharray": "2 6", "stroke-linecap": "round", "marker-end": "url(#ahp)" }, fb);
+  el("path", { class: "hit", d, fill: "none", stroke: "transparent", "stroke-width": 18 }, fb);
+  const lx = (X.prod + X.plan) / 2 + 40;
+  el("rect", { x: lx - 230, y: top - 15, width: 460, height: 28, rx: 14, fill: "#F3EEFB" }, fb);
+  txt(fb, lx, top + 4, "falla en producción → capability: regression check y piso de riesgo", { "font-size": 12, "font-weight": 800, fill: "#7A3A99" });
+  // reopened: the outcome was not achieved
+  const ro = node(sw, "reopen");
+  const ry = LANE_TOP + 12, d2 = `M${X.outcome} ${LANES.person.y - 38} L${X.outcome} ${ry + 10} Q${X.outcome} ${ry} ${X.outcome - 10} ${ry} L${X.intent + 40} ${ry} Q${X.intent + 30} ${ry} ${X.intent + 30} ${ry + 10} L${X.intent + 30} ${LANES.person.y - 30}`;
+  el("path", { d: d2, fill: "none", stroke: "#D64545", "stroke-width": 2, "stroke-dasharray": "7 6", "marker-end": "url(#ahr)" }, ro);
+  el("path", { class: "hit", d: d2, fill: "none", stroke: "transparent", "stroke-width": 16 }, ro);
+  el("rect", { x: X.g4 - 120, y: ry - 11, width: 240, height: 22, rx: 11, fill: "#FDECEC" }, ro);
+  txt(ro, X.g4, ry + 4, "no se logró → revisión nueva del intent", { "font-size": 11.5, "font-weight": 800, fill: "#B83232" });
+}
+
+function drawNodes() {
+  // work: intent, plan, execution, production
+  const work = (k, label, sub, ic, col, w) => {
+    const g = mover(k, label);
+    el("rect", { class: "hit ring", x: -w / 2, y: -28, width: w, height: 56, rx: 14, fill: "#fff", stroke: col, "stroke-width": 2 }, g);
+    icon(g, ic, -w / 2 + 22, 0, 26, col);
+    txt(g, -w / 2 + 42, -3, label, { "text-anchor": "start", "font-size": 13.5, "font-weight": 800 });
+    txt(g, -w / 2 + 42, 13, sub, { "text-anchor": "start", "font-size": 11, fill: "#667085" });
+    return g;
+  };
+  work("intent", "Intent", "+ contrato", "i-doc", "#2F6FD0", HW.intent * 2);
+  work("plan", "Plan", "work units, grants", "i-graph", "#6B4FD8", HW.plan * 2);
+  const ex = work("exec", "Work units", "intentos con presupuesto", "i-agent", "#E8871E", HW.exec * 2);
+  // repair loop on the execution node
+  el("path", { d: `M${HW.exec - 26} -28 C ${HW.exec - 26} -58 ${HW.exec + 14} -58 ${HW.exec + 14} -28`, fill: "none", stroke: "#E8871E", "stroke-width": 2, "marker-end": "url(#aho)" }, ex);
+  txt(ex, HW.exec - 6, -50, "repair", { "font-size": 11, "font-weight": 800, fill: "#B5650C" });
+  work("prod", "En producción", "monitoreo", "i-box", "#5A6478", HW.prod * 2);
+  // gates
+  ["g0", "g1", "g2", "g3", "g4"].forEach(k => {
+    const g = mover(k, NODES[k].t);
+    el("rect", { class: "hit ring", x: -48, y: -30, width: 96, height: 60, rx: 14, fill: css(k) }, g);
+    txt(g, 0, -5, k.toUpperCase(), { "font-size": 19, "font-weight": 800, fill: "#fff" });
+    el("text", { "data-sub": 1, x: 0, y: 14, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: "#fff" }, g);
+    el("g", { "data-badge": 1 }, g);
+  });
+  // outcome review: a decision, not a gate
+  const oc = mover("outcome", "Outcome review");
+  el("path", { class: "hit ring", "data-shape": 1, d: "M0 -40 L42 0 L0 40 L-42 0Z", fill: "#0E8FB8", "stroke-width": 2 }, oc);
+  txt(oc, 0, 4, "¿Logrado?", { "font-size": 10, "font-weight": 800, fill: "#fff" });
+  const os = el("text", { x: 0, y: 56, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: "#0B6F8F" }, oc);
+  el("tspan", { x: 0, dy: 0 }, os).textContent = "revisión";
+  el("tspan", { "data-sub": 1, x: 0, dy: 13 }, os);
+  const cl = mover("closed", "Closed");
+  el("rect", { class: "hit ring", x: -35, y: -20, width: 70, height: 40, rx: 20, fill: "#EAF6EE", stroke: "#2E9B4E", "stroke-width": 1.5 }, cl);
+  txt(cl, 0, 5, "Closed", { "font-size": 13, "font-weight": 800, fill: "#1F7A3A" });
+  // guardrails: every action of the execution passes through the control plane
+  const gd = node(sw, "guard");
+  const gy = LANES.system.y;
+  el("rect", { class: "hit ring", x: X.exec - 76, y: gy - 30, width: 152, height: 60, rx: 14, fill: "#FFF4E6", stroke: "#E8871E", "stroke-width": 1.5 }, gd);
+  [-48, -24, 0].forEach(dx => icon(gd, "i-shield", X.exec - 44 + dx + 24, gy - 8, 20, "#E8871E"));
+  txt(gd, X.exec + 34, gy - 4, "Guardrails", { "font-size": 13, "font-weight": 800, fill: "#9A5208" });
+  txt(gd, X.exec, gy + 18, "en cada acción", { "font-size": 11, fill: "#9A5208" });
+  el("line", { x1: X.exec, y1: LANES.agent.y + 30, x2: X.exec, y2: gy - 32, stroke: "#E8871E", "stroke-width": 2, "stroke-dasharray": "4 4", "marker-start": "url(#aho)", "marker-end": "url(#aho)" }, gd);
+  // escalation: up to a person
+  const es = node(sw, "escalated");
+  el("path", { d: `M${X.exec - 40} ${LANES.agent.y - 30} L${X.exec - 40} ${LANES.person.y + 22}`, fill: "none", stroke: "#D64545", "stroke-width": 2, "stroke-dasharray": "5 5", "marker-end": "url(#ahr)" }, es);
+  el("rect", { class: "hit ring", x: X.exec - 86, y: LANES.person.y - 18, width: 172, height: 38, rx: 19, fill: "#FDECEC" }, es);
+  txt(es, X.exec, LANES.person.y + 6, "Escala: decide una persona", { "font-size": 12, "font-weight": 800, fill: "#B83232" });
+}
+
+function drawArtifacts() {
+  const items = [
+    ["intent", X.intent, 0, "Intent y contrato", "revisión y digest", "i-doc", "#2F6FD0"],
+    ["hidden", X.intent, 1, "Suite oculta", "digest en G0 · corre en G3", "i-contract", "#C8326E"],
+    ["plan", X.plan, 0, "Plan", "digest que aprueba G1", "i-graph", "#6B4FD8"],
+    ["ledger", X.exec, 0, "Ledger", "cada intento, falle o no", "i-coin", "#B07A00"],
+    ["guard", X.exec, 1, "Decision log", "lo que permitió y negó", "i-shield", "#E8871E"],
+    ["evidence", (X.g2 + X.g3) / 2, 0, "Evidence", "atada al digest", "i-chain", "#169C8C"],
+    ["ctl-waiver", (X.g2 + X.g3) / 2, 1, "Waiver", "con nombre y vencimiento", "i-waiver", "#B07A00"],
+    ["release", X.g4, 0, "Release log", "digest → intents", "i-flag", "#2E9B4E"],
+    ["signal", X.prod, 0, "Production signal", "→ capability", "i-signal", "#D64545"],
+    ["learning", (X.outcome + X.closed) / 2, 0, "Learning record", "cambia el proceso", "i-loupe", "#17A2B8"],
+  ];
+  const g = el("g", {}, sw);
+  const firsts = items.filter(it => !it[2]), step = (1548 - 140) / firsts.length;
+  const at = {};
+  firsts.forEach((it, i) => { at[it[0]] = 140 + step * (i + .5); });
+  items.forEach(([k, sx, row, label, sub, ic, col], i) => {
+    const x = row ? at[items[i - 1][0]] : at[k];
+    const y = 516 + row * 62, w = 176;
+    const n = node(g, k, label);
+    el("rect", { class: "hit ring", x: x - w / 2, y: y - 22, width: w, height: 48, rx: 12, fill: "#fff", stroke: "#E3E7EF" }, n);
+    icon(n, ic, x - w / 2 + 20, y + 2, 22, col);
+    txt(n, x - w / 2 + 38, y - 1, label, { "text-anchor": "start", "font-size": 12.5, "font-weight": 800 });
+    txt(n, x - w / 2 + 38, y + 15, sub, { "text-anchor": "start", "font-size": 10.5, fill: "#667085" });
+    if (!row) el("path", { d: `M${sx} ${LANE_BOTTOM + 2} L${sx} ${LANE_BOTTOM + 10} L${x} ${y - 32} L${x} ${y - 24}`, fill: "none", stroke: "#C3CAD8", "stroke-dasharray": "2 4" }, g);
+  });
+}
+
+// the work's path through the lanes: redrawn when the risk moves a gate
+const ORDER = ["intent", "g0", "plan", "g1", "exec", "g2", "g3", "g4", "prod", "outcome", "closed"];
+let flowSegs = [];
+// Orthogonal route: out horizontally, down or up in the gap between the two columns, in horizontally.
+// Always the same commands, so the transition can morph it when the risk moves a gate to another lane.
+function segD(a, b) {
+  const x1 = X[a] + HW[a], y1 = Y(a), x2 = X[b] - HW[b] - 6, y2 = Y(b), xm = (x1 + x2) / 2;
+  const s = Math.sign(y2 - y1), r = Math.min(12, Math.abs(y2 - y1) / 2, (x2 - x1) / 2);
+  return `M${x1} ${y1} L${xm - r} ${y1} Q${xm} ${y1} ${xm} ${y1 + s * r} L${xm} ${y2 - s * r} Q${xm} ${y2} ${xm + r} ${y2} L${x2} ${y2}`;
+}
+function drawFlow() {
+  const g = el("g", {}, sw);
+  flowSegs = ORDER.slice(0, -1).map((a, i) => {
+    const b = ORDER[i + 1];
+    const base = el("path", { class: "flowpath", fill: "none", stroke: "#5A6478", "stroke-width": 2, "stroke-linejoin": "round", "marker-end": "url(#ahd)" }, g);
+    const dash = el("path", { class: "flowpath flowdash", fill: "none", stroke: "#1B2233", "stroke-width": 4, "stroke-linecap": "round", opacity: .7 }, g);
+    return [a, b, base, dash];
+  });
+}
+function updateFlow() {
+  flowSegs.forEach(([a, b, base, dash]) => {
+    const d = segD(a, b);
+    [base, dash].forEach(p => { p.setAttribute("d", d); p.style.d = `path("${d}")`; });
+  });
+}
+
+function updateNodes() {
+  ORDER.forEach(place);
+  Object.entries(GATE_KEY).forEach(([k, G]) => {
+    const g = movers[k];
+    g.querySelector("[data-sub]").textContent = SUB[G][risk];
+    const [who, desc] = TIERS[G][risk];
+    g.setAttribute("aria-label", `${NODES[k].t}: ${WHO[who]}. ${desc}`);
+    const b = g.querySelector("[data-badge]");
+    if (b) {
+      b.innerHTML = "";
+      const extra = (BADGE[G] || {})[risk];
+      if (extra) {
+        el("circle", { cx: 44, cy: -28, r: 14, fill: "#fff", stroke: "#D6DBE6", "stroke-width": 1.5 }, b);
+        icon(b, extra[0], 44, -28, 20, extra[1]);
+        el("title", {}, b).textContent = extra[2];
+      }
+    }
+  });
+  const shape = movers.outcome.querySelector("[data-shape]");
+  shape.setAttribute("fill", risk === "low" ? "#fff" : "#0E8FB8");
+  shape.setAttribute("stroke", risk === "low" ? "#0E8FB8" : "none");
+  shape.setAttribute("stroke-dasharray", risk === "low" ? "5 4" : "");
+  movers.outcome.querySelectorAll("text")[0].setAttribute("fill", risk === "low" ? "#0B6F8F" : "#fff");
+}
+
+drawBackdrop();
+drawProduct();
+drawFlow();
+drawFeedback();
+drawNodes();
+drawArtifacts();
+
+/* ---------- dynamic: risk ---------- */
+const WHO_ICON = { auto: ["i-gear", "#5A6478"], agent: ["i-agent", "#E8871E"], person: ["i-person", "#2F6FD0"], none: [null, ""] };
+function money(m) { return "$" + (m / 1e6).toFixed(2); }
+const RISK_NAME = { low: "bajo", medium: "medio", high: "alto" };
+const RISK_COL = { low: "#2E9B4E", medium: "#B7790F", high: "#D64545" };
+
+function render() {
+  document.querySelectorAll(".seg button[data-risk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.risk === risk));
+  updateNodes();
+  updateFlow();
+  const ex = EXAMPLES[risk], i = ex.intent;
+  const spent = ex.ledger.reduce((s, e) => s + e.costMicrousd, 0) + ex.verificationCosts.reduce((s, e) => s + e.costMicrousd, 0), limit = i.budget.limitMicrousd;
+  const fails = ex.ledger.filter(e => e.outcome !== "succeeded").length;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("example").innerHTML =
+    `<span class="pill" style="background:${RISK_COL[risk]}">Riesgo ${RISK_NAME[risk]}</span>` +
+    `<span><b>${esc(i.id)} · rev ${i.revision}</b> ${esc(i.outcome)}</span>` +
+    `<span><span class="bar"><i style="width:${Math.min(100, spent / limit * 100).toFixed(1)}%"></i></span><span class="num">${money(spent)}</span> de ${money(limit)}, fallas y verificación incluidas</span>` +
+    `<span><span class="num">${ex.ledger.length}</span> intentos, <span class="num">${fails}</span> ${fails === 1 ? "fallido" : "fallidos"}</span>` +
+    `<span><span class="num">${ex.waivers.length}</span> ${ex.waivers.length === 1 ? "waiver" : "waivers"}</span>` +
+    `<span class="hint">Datos del ejemplo de este riesgo, aceptado por el core evaluator</span>`;
+  renderMatrix();
+  if (current) open(current);
+}
+
+/* ---------- drawer ---------- */
+let current = null;
+const drawer = document.getElementById("drawer");
+function colorOf(c) { return c === "ink" ? "#1B2233" : c === "dim" ? "#5A6478" : css(c); }
+function open(key) {
+  current = key;
+  const n = NODES[key];
+  document.getElementById("d-chip").style.background = colorOf(n.c);
+  document.getElementById("d-title").textContent = n.t;
+  document.getElementById("d-sub").textContent = n.s;
+  const body = document.getElementById("d-body"); body.innerHTML = "";
+  if (n.gate) {
+    const h = document.createElement("h3"); h.textContent = "Quién decide"; body.appendChild(h);
+    const who = document.createElement("div"); who.className = "who";
+    ["low", "medium", "high"].forEach(r => {
+      const d = document.createElement("div"); if (r === risk) d.className = "on";
+      const [w, desc] = TIERS[n.gate][r];
+      d.innerHTML = `<b>${{ low: "Bajo", medium: "Medio", high: "Alto" }[r]}</b>${desc}`;
+      who.appendChild(d);
+    });
+    body.appendChild(who);
+  }
+  n.b.forEach(([h, v]) => {
+    if (h) { const e = document.createElement("h3"); e.textContent = h; body.appendChild(e); }
+    if (Array.isArray(v)) { const ul = document.createElement("ul"); v.forEach(s => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); }); body.appendChild(ul); }
+    else { const p = document.createElement("p"); p.style.margin = "0"; p.textContent = v; body.appendChild(p); }
+  });
+  if (!drawer.classList.contains("open")) opener = document.activeElement;
+  drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); drawer.inert = false;
+  document.getElementById("d-close").focus({ preventScroll: true });
+}
+let opener = null;
+document.getElementById("d-close").onclick = () => {
+  current = null; drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); drawer.inert = true;
+  if (opener && opener.focus) opener.focus({ preventScroll: true });
+  opener = null;
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("d-close").click(); });
+/* ---------- sections ---------- */
+document.getElementById("values").innerHTML = VALUES.map(([a, b, c]) => `<div class="value" style="--c:var(--${c})"><i></i><div><strong>${a}</strong><span>${b}</span></div></div>`).join("");
+document.getElementById("principles").innerHTML = PRINCIPLES.map(p => `<li>${p}</li>`).join("");
+
+const svgIcon = (id, col) => `<svg class="ic" viewBox="0 0 40 40" style="color:${col}"><use href="#${id}"/></svg>`;
+function renderMatrix() {
+  const cols = ["low", "medium", "high"], names = { low: "Bajo", medium: "Medio", high: "Alto" };
+  const rows = [["G0", "G0 · Ready", "g0"], ["G1", "G1 · Planned", "g1"], ["G2", "G2 · Verified", "g2"], ["G3", "G3 · Accepted", "g3"], ["G4", "G4 · Released", "g4"], ["OR", "Outcome review", "outcome"]];
+  let h = `<thead><tr><th></th>${cols.map(c => `<th class="${c === risk ? "col-on" : ""}">${names[c]}</th>`).join("")}</tr></thead><tbody>`;
+  rows.forEach(([g, label, c]) => {
+    h += `<tr><th scope="row"><span class="dot" style="background:var(--${c})"></span>${label}</th>` + cols.map(r => {
+      const [w, d] = TIERS[g][r], ic = WHO_ICON[w];
+      return `<td class="${r === risk ? "col-on" : ""}">${ic[0] ? svgIcon(ic[0], ic[1]) : ""}${d}</td>`;
+    }).join("") + "</tr>";
+  });
+  h += `<tr><th scope="row"><span class="dot" style="background:var(--exec)"></span>Guardrails</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${svgIcon("i-shield", "#E8871E")}${r === "high" ? "Aplicados, con sandbox y grants mínimos" : "Aplicados en cada acción"}</td>`).join("")}</tr>`;
+  h += `<tr><th scope="row">Waivers posibles</th>${cols.map(r => `<td class="${r === risk ? "col-on" : ""}">${WAIVABLE[r]}</td>`).join("")}</tr></tbody>`;
+  document.getElementById("matrix").innerHTML = h;
+}
+
+document.getElementById("states").innerHTML = [["Proposed", "g0"], ["Ready", "g0"], ["Authorized", "g1"], ["Executing", "exec"], ["Verified", "g2"], ["Accepted", "g3"], ["Released", "g4"], ["Closed", "ok"]]
+  .map(([s, c], i, a) => `<span class="state" style="--c:var(--${c})">${s}</span>` + (i < a.length - 1 ? `<span class="arrow">${["G0", "G1", "", "G2", "G3", "G4", "review"][i]} →</span>` : "")).join("");
+document.getElementById("side").innerHTML = [
+  ["Repair", "Un gate falla con algo reparable: nuevo intento, que cuenta en el ledger."],
+  ["Blocked", "Falta una dependencia, un insumo o una decisión externa."],
+  ["Escalated", "Se agotaron intentos o plata, se violó un guardrail o un gate no puede decidir. Decide una persona."],
+  ["Rejected", "No se puede cumplir tal como está escrito: revisión nueva o cancelado."],
+  ["Reopened", "La outcome review dice que no se logró: vuelve como revisión nueva."],
+  ["Vence la evidencia si…", "Cambia la revisión del intent, el subject, el plan después de G1, la versión de la política (sea más estricta o no) o pasa su plazo."],
+].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join("");
+
+const roleIcon = { person: "i-person", agent: "i-agent", system: "i-gear", cp: "i-cp" };
+const TAB_LEAD = {
+  roles: "Responsabilidades. Las tiene una persona, un agente o un sistema; los agentes no responden por nada, así que cada decisión que importa tiene una persona detrás.",
+  artifacts: "Lo que queda escrito. Cada artefacto principal tiene un compromiso: aquello contra lo que se mide.",
+  events: "Momentos donde algo se decide o se revisa. Los gates son por intent o por subject; las personas mantienen su propia cadencia.",
+  controls: "Reglas que hace cumplir el sistema en vez de acordarlas el equipo. No tienen equivalente en Scrum, que confiaba en la autoorganización.",
+};
+function partCard(iconId, c, t, d, extra, scrum) {
+  return `<div class="role"><svg viewBox="0 0 40 40" style="color:${colorOf(c)}"><use href="#${iconId}"/></svg><div><b>${t}</b>${d}${extra || ""}${scrum ? `<div class="scrum">En Scrum: ${scrum}</div>` : ""}</div></div>`;
+}
+const PANEL_OF = { who: "p-who", life: "p-life", roles: "p-parts", artifacts: "p-parts", events: "p-parts", controls: "p-parts", impl: "p-impl" };
+const PARTS = {
+  roles: () => ROLES.map(r => partCard(roleIcon[r.k], r.c, r.t, r.d, r.n ? `<div class="never">${r.n}</div>` : "", r.sc)),
+  artifacts: () => ARTIFACTS.map(a => partCard("i-" + a.i, a.c, a.t, a.d, `<div class="commit">${a.m}</div>`, a.sc)),
+  events: () => EVENTS.map(e => partCard("i-" + e.i, e.c, e.t, e.d, `<div class="commit">${e.m}</div>`, e.sc)),
+  controls: () => CONTROLS.map(k => partCard("i-" + k.i, k.c, k.t, k.d, `<div class="commit">${k.m}</div>`, "")),
+};
+function renderTab(tab) {
+  TABS.forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".tabpanel").forEach(p => { p.hidden = p.id !== PANEL_OF[tab]; });
+  if (PARTS[tab]) {
+    const p = document.getElementById("p-parts");
+    p.setAttribute("aria-labelledby", "tab-" + tab);
+    document.getElementById("tab-lead").textContent = TAB_LEAD[tab];
+    document.getElementById("roles").innerHTML = PARTS[tab]().join("");
+  }
+}
+const TABS = [...document.querySelectorAll(".tabs button")];
+TABS.forEach((b, k) => {
+  b.onclick = () => renderTab(b.dataset.tab);
+  b.onkeydown = e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = TABS[(k + d + TABS.length) % TABS.length];
+    renderTab(n.dataset.tab); n.focus();
+  };
+});
+renderTab("who");
+document.getElementById("anti").innerHTML = ANTI.map(([a, b, c]) => `<div><b>${a}.</b> ${b} <em>→ ${c}</em></div>`).join("");
+document.querySelectorAll(".seg button[data-risk]").forEach(b => b.onclick = () => { risk = b.dataset.risk; render(); });
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+[
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-301/r1/intent",
+    "digest": {
+     "sha256": "44da3775927ee53a8bff923ace9d3eea8cda81c411ffaf8b25ea15cb8ee7a4e6"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G0",
+   "intentId": "INT-301",
+   "revision": 1,
+   "evaluator": "ana",
+   "verdict": "pass",
+   "reference": "urn:example:intake/INT-301/r1",
+   "digest": "sha256:1bf28d0be1600670ecc28641704262e4836c846b5f2865ad10eac07f18f7f367",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-08T09:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-301/r1/plan",
+    "digest": {
+     "sha256": "eb8d7e829451124586700ff587368ca42f9d7f468bf37142cba9402f9c54d1d2"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G1",
+   "intentId": "INT-301",
+   "revision": 1,
+   "evaluator": "luis",
+   "verdict": "pass",
+   "reference": "urn:example:plans/INT-301/r1",
+   "digest": "sha256:12e55530b6e63be25ae206b2e393982a10df60e5330a999da51238083124dbd8",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-08T14:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-301/r1/subject",
+    "digest": {
+     "sha256": "d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G2",
+   "intentId": "INT-301",
+   "revision": 1,
+   "evaluator": "ci",
+   "verdict": "pass",
+   "reference": "https://ci.example.org/runs/8100",
+   "digest": "sha256:efdd685fad5e60f25c2da6edc94a6773835f116aad6c40ae2f66c571b627ab6d",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T10:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-301/r1/subject",
+    "digest": {
+     "sha256": "d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G3",
+   "intentId": "INT-301",
+   "revision": 1,
+   "evaluator": "marta",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-301/r1",
+   "digest": "sha256:380037bb0c8f29fa7de4095c100ccb4ca0fbe4aad989749e86ccc3d175218de1",
+   "checks": [
+    "H-1",
+    "H-2",
+    "REG-4"
+   ],
+   "suite": "sha256:7e4a088d5245dfd3a2a07e96b16459c896de478ed1d22c5994e02cff098939ea",
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T18:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-301/r1/subject",
+    "digest": {
+     "sha256": "d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "X-security-review",
+   "intentId": "INT-301",
+   "revision": 1,
+   "evaluator": "marta",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-301/r1/security",
+   "digest": "sha256:edbc5e93d9eaf93aed4c5abf2f964deefdf863f4ccd7283427ddbb465f52aff3",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T17:00:00Z"
+  }
+ }
+]

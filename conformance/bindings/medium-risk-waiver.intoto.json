@@ -1,0 +1,151 @@
+[
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/intent",
+    "digest": {
+     "sha256": "9c443f125133872c435a775e3c14aeb51015bd3abcbee6a929f3371f386fd1e3"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G0",
+   "intentId": "INT-214",
+   "revision": 2,
+   "evaluator": "ana",
+   "verdict": "pass",
+   "reference": "urn:example:intake/INT-214/r2",
+   "digest": "sha256:1cc003eee5eba5ee203464be625f3dd0fce775b8e860bd942226f2151b98bf77",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-03T09:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/plan",
+    "digest": {
+     "sha256": "f828417d2be766b26c8a16c7a83e0b03e2ac1c177ad859304bec514841c714fc"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G1",
+   "intentId": "INT-214",
+   "revision": 2,
+   "evaluator": "luis",
+   "verdict": "pass",
+   "reference": "urn:example:plans/INT-214/r2",
+   "digest": "sha256:8c46d2f06a403fbc8ba7e66ee813b4b0f93b91b5d7188b18cf456a4eea70b2ea",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-03T16:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/subject",
+    "digest": {
+     "sha256": "bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G2",
+   "intentId": "INT-214",
+   "revision": 2,
+   "evaluator": "ci",
+   "verdict": "pass",
+   "reference": "https://ci.example.org/runs/7730",
+   "digest": "sha256:f2d85c7dec273c790bf592ec22ca1b2a02397db8fd45a02078d32049a8fd9bbe",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-05T15:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/subject",
+    "digest": {
+     "sha256": "bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G3",
+   "intentId": "INT-214",
+   "revision": 2,
+   "evaluator": "review-agent",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-214/r2",
+   "digest": "sha256:01a1e2d484b1d3f1400ef88bb953fb907afb83238d8742823e8e684584b6a8e1",
+   "checks": [
+    "H-1",
+    "H-2",
+    "H-3"
+   ],
+   "suite": "sha256:7cc51a0607ccc56fdc93cdbc92786332753ce18aadf301c99acd0687422b49e8",
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-08T11:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/subject",
+    "digest": {
+     "sha256": "bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "X-accessibility",
+   "intentId": "INT-214",
+   "revision": 2,
+   "evaluator": "a11y-scanner",
+   "verdict": "fail",
+   "reference": "https://ci.example.org/runs/7730/a11y",
+   "digest": "sha256:174e7bde9f70eda986b3b9bb38dcf8b3051a9bc7926577a027db044385d3a343",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-05T15:10:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-214/r2/subject",
+    "digest": {
+     "sha256": "bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:waiver:0.4",
+  "predicate": {
+   "gate": "X-accessibility",
+   "intentId": "INT-214",
+   "revision": 2,
+   "approver": "luis",
+   "reason": "Contrast finding is in a third-party date picker; tracked as INT-219",
+   "expires": "2027-01-15T00:00:00Z"
+  }
+ }
+]

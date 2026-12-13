@@ -1,0 +1,541 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:afa:schema:log-record:0.4",
+  "title": "AFA runtime decision log record, version 0.4",
+  "description": "One line of the JSON Lines decision log (spec/RUNTIME.md). Each event uses some fields; the rest MUST be null. Ordering and accounting rules R00-R07 are in the runtime profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "at",
+    "workUnit",
+    "attempt",
+    "event",
+    "plan",
+    "action",
+    "scope",
+    "decision",
+    "amountMicrousd",
+    "source",
+    "outcome",
+    "by"
+  ],
+  "properties": {
+    "seq": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/positive"
+    },
+    "at": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/time"
+    },
+    "workUnit": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/positive"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event": {
+      "enum": [
+        "open",
+        "reserve",
+        "start",
+        "action",
+        "revoke",
+        "end",
+        "settle",
+        "resume"
+      ]
+    },
+    "plan": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/scope"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision": {
+      "oneOf": [
+        {
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amountMicrousd": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/count"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/outcome"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "by": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/principal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "open"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "type": "null"
+          },
+          "attempt": {
+            "type": "null"
+          },
+          "plan": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "reserve"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "start"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "type": "null"
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "action"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "scope": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "decision": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "amountMicrousd": {
+            "type": "null"
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "revoke"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "scope": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "type": "null"
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "end"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "type": "null"
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "settle"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "resume"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "workUnit": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "attempt": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "plan": {
+            "type": "null"
+          },
+          "action": {
+            "type": "null"
+          },
+          "scope": {
+            "type": "null"
+          },
+          "decision": {
+            "type": "null"
+          },
+          "amountMicrousd": {
+            "type": "null"
+          },
+          "source": {
+            "type": "null"
+          },
+          "outcome": {
+            "type": "null"
+          },
+          "by": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

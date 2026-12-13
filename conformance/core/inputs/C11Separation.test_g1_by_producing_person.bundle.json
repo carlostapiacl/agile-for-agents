@@ -1,0 +1,302 @@
+{
+ "afa": "0.4",
+ "evaluatedAt": "2026-12-11T15:00:00Z",
+ "policy": "policy-2026-12",
+ "intent": {
+  "id": "INT-301",
+  "revision": 1,
+  "owner": "ana",
+  "capability": "CAP-21",
+  "outcome": "Sessions expire after 30 minutes of inactivity and can be revoked by an administrator",
+  "context": [
+   "https://docs.example.org/auth/sessions.md",
+   "https://docs.example.org/security/policy.md"
+  ],
+  "scope": [
+   "Idle session expiry after 30 minutes",
+   "Administrator revocation of a user's sessions"
+  ],
+  "nonGoals": [
+   "Single sign-on changes",
+   "Password policy"
+  ],
+  "constraints": [
+   "Revocation takes effect within 5 seconds on every node",
+   "No session token is logged"
+  ],
+  "risk": "high",
+  "budget": {
+   "limitMicrousd": 12000000
+  },
+  "contract": {
+   "visible": [
+    "V-session-tests"
+   ],
+   "hidden": {
+    "checks": [
+     "H-1",
+     "H-2"
+    ],
+    "suite": "sha256:7e4a088d5245dfd3a2a07e96b16459c896de478ed1d22c5994e02cff098939ea",
+    "holder": "marta",
+    "scope": "vault:verifier/INT-301"
+   },
+   "judgement": [
+    "Threat review of the revocation path (marta)"
+   ]
+  },
+  "requiredGates": [
+   "G0",
+   "G1",
+   "G2",
+   "G3",
+   "X-security-review"
+  ]
+ },
+ "capability": {
+  "id": "CAP-21",
+  "revision": 8,
+  "objective": "OBJ-8",
+  "riskFloor": "high",
+  "regressionChecks": [
+   "REG-4"
+  ]
+ },
+ "subject": "sha256:d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190",
+ "principals": [
+  {
+   "id": "ana",
+   "kind": "person"
+  },
+  {
+   "id": "luis",
+   "kind": "person"
+  },
+  {
+   "id": "marta",
+   "kind": "person"
+  },
+  {
+   "id": "builder-agent",
+   "kind": "agent"
+  },
+  {
+   "id": "ci",
+   "kind": "system"
+  }
+ ],
+ "authority": {
+  "grants": [
+   {
+    "action": "read",
+    "scope": "repo:auth-service"
+   },
+   {
+    "action": "write",
+    "scope": "repo:auth-service/src/session"
+   },
+   {
+    "action": "write",
+    "scope": "repo:auth-service/test"
+   },
+   {
+    "action": "open-pr",
+    "scope": "repo:auth-service"
+   }
+  ]
+ },
+ "planner": "builder-agent",
+ "workUnits": [
+  {
+   "id": "W1",
+   "dependsOn": [],
+   "inputs": [],
+   "outputs": [
+    "session-expiry"
+   ],
+   "producer": "luis",
+   "evaluator": "ci",
+   "maxAttempts": 2,
+   "grants": [
+    {
+     "action": "read",
+     "scope": "repo:auth-service"
+    },
+    {
+     "action": "write",
+     "scope": "repo:auth-service/src/session"
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "dependsOn": [
+    "W1"
+   ],
+   "inputs": [
+    "session-expiry"
+   ],
+   "outputs": [
+    "session-tests"
+   ],
+   "producer": "builder-agent",
+   "evaluator": "ci",
+   "maxAttempts": 2,
+   "grants": [
+    {
+     "action": "write",
+     "scope": "repo:auth-service/test"
+    },
+    {
+     "action": "open-pr",
+     "scope": "repo:auth-service"
+    }
+   ]
+  }
+ ],
+ "ledger": [
+  {
+   "workUnit": "W1",
+   "attempt": 1,
+   "costMicrousd": 2400000,
+   "outcome": "succeeded"
+  },
+  {
+   "workUnit": "W2",
+   "attempt": 1,
+   "costMicrousd": 1100000,
+   "outcome": "failed"
+  },
+  {
+   "workUnit": "W2",
+   "attempt": 2,
+   "costMicrousd": 900000,
+   "outcome": "succeeded"
+  }
+ ],
+ "verificationCosts": [
+  {
+   "gate": "G3",
+   "costMicrousd": 0
+  },
+  {
+   "gate": "X-security-review",
+   "costMicrousd": 0
+  }
+ ],
+ "gates": [
+  {
+   "id": "G0",
+   "evaluators": [
+    "ana"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G1",
+   "evaluators": [
+    "luis"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G2",
+   "evaluators": [
+    "ci"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G3",
+   "evaluators": [
+    "marta"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "X-security-review",
+   "evaluators": [
+    "marta"
+   ],
+   "waiverApprovers": []
+  }
+ ],
+ "evidence": [
+  {
+   "gate": "G0",
+   "intentId": "INT-301",
+   "revision": 1,
+   "subject": "sha256:44da3775927ee53a8bff923ace9d3eea8cda81c411ffaf8b25ea15cb8ee7a4e6",
+   "evaluator": "ana",
+   "verdict": "pass",
+   "reference": "urn:example:intake/INT-301/r1",
+   "digest": "sha256:1bf28d0be1600670ecc28641704262e4836c846b5f2865ad10eac07f18f7f367",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-08T09:00:00Z"
+  },
+  {
+   "gate": "G1",
+   "intentId": "INT-301",
+   "revision": 1,
+   "subject": "sha256:f9b11cb7ce5af62e92dcc2327247ec231317dc95e4145ff87bf457fabbbb3657",
+   "evaluator": "luis",
+   "verdict": "pass",
+   "reference": "urn:example:plans/INT-301/r1",
+   "digest": "sha256:12e55530b6e63be25ae206b2e393982a10df60e5330a999da51238083124dbd8",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-08T14:00:00Z"
+  },
+  {
+   "gate": "G2",
+   "intentId": "INT-301",
+   "revision": 1,
+   "subject": "sha256:d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190",
+   "evaluator": "ci",
+   "verdict": "pass",
+   "reference": "https://ci.example.org/runs/8100",
+   "digest": "sha256:efdd685fad5e60f25c2da6edc94a6773835f116aad6c40ae2f66c571b627ab6d",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T10:00:00Z"
+  },
+  {
+   "gate": "G3",
+   "intentId": "INT-301",
+   "revision": 1,
+   "subject": "sha256:d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190",
+   "evaluator": "marta",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-301/r1",
+   "digest": "sha256:380037bb0c8f29fa7de4095c100ccb4ca0fbe4aad989749e86ccc3d175218de1",
+   "checks": [
+    "H-1",
+    "H-2",
+    "REG-4"
+   ],
+   "suite": "sha256:7e4a088d5245dfd3a2a07e96b16459c896de478ed1d22c5994e02cff098939ea",
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T18:00:00Z"
+  },
+  {
+   "gate": "X-security-review",
+   "intentId": "INT-301",
+   "revision": 1,
+   "subject": "sha256:d3bbce77582cb21311b60f07c23fd3ab12947c6f1a16238df1366392e4492190",
+   "evaluator": "marta",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-301/r1/security",
+   "digest": "sha256:edbc5e93d9eaf93aed4c5abf2f964deefdf863f4ccd7283427ddbb465f52aff3",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T17:00:00Z"
+  }
+ ],
+ "waivers": [],
+ "sampling": null
+}

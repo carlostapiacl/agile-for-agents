@@ -1,0 +1,80 @@
+[
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-101/r1/intent",
+    "digest": {
+     "sha256": "5ca16cfaf4d078410c58558f34779ae07ff29fc1c2233c5cd271e3f46083e9b0"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G0",
+   "intentId": "INT-101",
+   "revision": 1,
+   "evaluator": "intake-check",
+   "verdict": "pass",
+   "reference": "urn:example:intake/INT-101/r1",
+   "digest": "sha256:8dd0a9a864c5f7a991782808d33d2b1365e09dab6c71125ba048304c3d7a4347",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-09T09:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-101/r1/subject",
+    "digest": {
+     "sha256": "ddcb7f078766ed0b38b42590c5c20085afef25f45d1bb1e7cb9c50cc0f893b4d"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G2",
+   "intentId": "INT-101",
+   "revision": 1,
+   "evaluator": "ci",
+   "verdict": "pass",
+   "reference": "https://ci.example.org/runs/5512",
+   "digest": "sha256:fed412e1ce213e7960a5caf74ce3baee1512538c13cd3e6eb3fc8264d9e534e1",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T10:00:00Z"
+  }
+ },
+ {
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+   {
+    "name": "afa:INT-101/r1/subject",
+    "digest": {
+     "sha256": "ddcb7f078766ed0b38b42590c5c20085afef25f45d1bb1e7cb9c50cc0f893b4d"
+    }
+   }
+  ],
+  "predicateType": "urn:afa:predicate:gate-evidence:0.4",
+  "predicate": {
+   "gate": "G3",
+   "intentId": "INT-101",
+   "revision": 1,
+   "evaluator": "review-agent",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-101/r1",
+   "digest": "sha256:bd628198601661430b5954a4962867dd0009f23b04a55f7b38b5b63e49c41ef0",
+   "checks": [
+    "H-1",
+    "H-2"
+   ],
+   "suite": "sha256:06751f5e363df8f40804652c5bde6b47e1ba645179216382f0c3e9abcdf05a9a",
+   "policy": "policy-2026-12",
+   "producedAt": "2026-12-10T16:00:00Z"
+  }
+ }
+]

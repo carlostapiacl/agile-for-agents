@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:afa:predicate:waiver:0.4",
+  "title": "AFA waiver predicate for in-toto Statement v1, version 0.4",
+  "description": "The predicate of an in-toto Statement whose predicateType is urn:afa:predicate:waiver:0.4: the bundle's waiver record without `subject`, which moves to the Statement's subject (spec/bindings/IN-TOTO.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate",
+    "intentId",
+    "revision",
+    "approver",
+    "reason",
+    "expires"
+  ],
+  "properties": {
+    "gate": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/gateId"
+    },
+    "intentId": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/id"
+    },
+    "revision": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/positive"
+    },
+    "approver": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/principal"
+    },
+    "reason": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/text"
+    },
+    "expires": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/time"
+    }
+  }
+}

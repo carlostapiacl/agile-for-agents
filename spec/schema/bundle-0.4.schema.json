@@ -1,0 +1,768 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:afa:schema:bundle:0.4",
+  "title": "AFA execution bundle, version 0.4",
+  "description": "Structure of the bundle the core profile (spec/CORE.md) evaluates. Passing this schema is necessary, not sufficient: the cross-field rules C02-C18 are in the core profile and its conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "afa",
+    "evaluatedAt",
+    "policy",
+    "intent",
+    "capability",
+    "subject",
+    "principals",
+    "authority",
+    "planner",
+    "workUnits",
+    "ledger",
+    "verificationCosts",
+    "gates",
+    "evidence",
+    "waivers",
+    "sampling"
+  ],
+  "properties": {
+    "afa": {
+      "const": "0.4"
+    },
+    "evaluatedAt": {
+      "$ref": "#/$defs/time"
+    },
+    "policy": {
+      "$ref": "#/$defs/id"
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "owner",
+        "capability",
+        "outcome",
+        "context",
+        "scope",
+        "nonGoals",
+        "constraints",
+        "risk",
+        "budget",
+        "contract",
+        "requiredGates"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/positive"
+        },
+        "owner": {
+          "$ref": "#/$defs/principal"
+        },
+        "capability": {
+          "$ref": "#/$defs/id"
+        },
+        "outcome": {
+          "$ref": "#/$defs/text"
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          }
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        },
+        "nonGoals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "risk": {
+          "$ref": "#/$defs/risk"
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "limitMicrousd"
+          ],
+          "properties": {
+            "limitMicrousd": {
+              "$ref": "#/$defs/count"
+            }
+          },
+          "description": "Covers work and verification"
+        },
+        "contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visible",
+            "hidden",
+            "judgement"
+          ],
+          "properties": {
+            "visible": {
+              "$ref": "#/$defs/ids"
+            },
+            "hidden": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "checks",
+                "suite",
+                "holder",
+                "scope"
+              ],
+              "properties": {
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
+                },
+                "suite": {
+                  "$ref": "#/$defs/digest"
+                },
+                "holder": {
+                  "$ref": "#/$defs/principal"
+                },
+                "scope": {
+                  "$ref": "#/$defs/scope"
+                }
+              }
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "statement",
+                  "checks"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "statement": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            "judgement": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "requiredGates": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/gateId"
+              },
+              {
+                "not": {
+                  "const": "G4"
+                }
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "objective",
+        "riskFloor",
+        "regressionChecks"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/positive"
+        },
+        "objective": {
+          "$ref": "#/$defs/id"
+        },
+        "riskFloor": {
+          "$ref": "#/$defs/risk"
+        },
+        "regressionChecks": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    "subject": {
+      "$ref": "#/$defs/digest"
+    },
+    "principals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/principal"
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "agent",
+              "system"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grants"
+      ],
+      "properties": {
+        "grants": {
+          "$ref": "#/$defs/grants"
+        }
+      }
+    },
+    "planner": {
+      "$ref": "#/$defs/principal"
+    },
+    "workUnits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dependsOn",
+          "inputs",
+          "outputs",
+          "producer",
+          "evaluator",
+          "maxAttempts",
+          "grants"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "dependsOn": {
+            "$ref": "#/$defs/ids"
+          },
+          "inputs": {
+            "$ref": "#/$defs/ids"
+          },
+          "outputs": {
+            "$ref": "#/$defs/ids"
+          },
+          "producer": {
+            "$ref": "#/$defs/principal"
+          },
+          "evaluator": {
+            "$ref": "#/$defs/principal"
+          },
+          "maxAttempts": {
+            "$ref": "#/$defs/positive"
+          },
+          "grants": {
+            "$ref": "#/$defs/grants"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workUnit",
+          "attempt",
+          "costMicrousd",
+          "outcome"
+        ],
+        "properties": {
+          "workUnit": {
+            "$ref": "#/$defs/id"
+          },
+          "attempt": {
+            "$ref": "#/$defs/positive"
+          },
+          "costMicrousd": {
+            "$ref": "#/$defs/count"
+          },
+          "outcome": {
+            "$ref": "#/$defs/outcome"
+          }
+        }
+      }
+    },
+    "verificationCosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "costMicrousd"
+        ],
+        "properties": {
+          "gate": {
+            "$ref": "#/$defs/gateId"
+          },
+          "costMicrousd": {
+            "$ref": "#/$defs/count"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "evaluators",
+          "waiverApprovers"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/gateId"
+          },
+          "evaluators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/principal"
+            },
+            "minItems": 1
+          },
+          "waiverApprovers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/principal"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "intentId",
+          "revision",
+          "subject",
+          "evaluator",
+          "verdict",
+          "reference",
+          "digest",
+          "checks",
+          "suite",
+          "policy",
+          "producedAt"
+        ],
+        "properties": {
+          "gate": {
+            "$ref": "#/$defs/gateId"
+          },
+          "intentId": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "$ref": "#/$defs/positive"
+          },
+          "subject": {
+            "$ref": "#/$defs/digest"
+          },
+          "evaluator": {
+            "$ref": "#/$defs/principal"
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "reference": {
+            "$ref": "#/$defs/uri"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "checks": {
+            "$ref": "#/$defs/ids"
+          },
+          "suite": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/digest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The hidden suite a G3 run used; null on every other gate"
+          },
+          "policy": {
+            "$ref": "#/$defs/id"
+          },
+          "producedAt": {
+            "$ref": "#/$defs/time"
+          },
+          "unstable": {
+            "$ref": "#/$defs/ids",
+            "description": "Checks that both passed and failed on the subject; a gate cannot pass with any (AEP 0012). Absent means none"
+          },
+          "baseRun": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base",
+              "failed",
+              "passed"
+            ],
+            "properties": {
+              "base": {
+                "$ref": "#/$defs/digest"
+              },
+              "failed": {
+                "$ref": "#/$defs/ids"
+              },
+              "passed": {
+                "$ref": "#/$defs/ids"
+              }
+            },
+            "description": "G0 only: the hidden checks run on the base the work starts from (AEP 0012)"
+          },
+          "findings": {
+            "$ref": "#/$defs/ids",
+            "description": "G3 only: exploratory checks outside the committed contract that failed on the subject; they can deny, never accept (AEP 0012)"
+          }
+        }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "intentId",
+          "revision",
+          "subject",
+          "approver",
+          "reason",
+          "expires"
+        ],
+        "properties": {
+          "gate": {
+            "$ref": "#/$defs/gateId"
+          },
+          "intentId": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "$ref": "#/$defs/positive"
+          },
+          "subject": {
+            "$ref": "#/$defs/digest"
+          },
+          "approver": {
+            "$ref": "#/$defs/principal"
+          },
+          "reason": {
+            "$ref": "#/$defs/text"
+          },
+          "expires": {
+            "$ref": "#/$defs/time"
+          }
+        }
+      }
+    },
+    "rejections": {
+      "type": "array",
+      "description": "Optional (AEP 0013): earlier failing verdicts of a gate, before the evidence that decides it. Absent means none",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "intentId",
+          "revision",
+          "subject",
+          "evaluator",
+          "reference",
+          "digest",
+          "checks",
+          "policy",
+          "producedAt",
+          "reason"
+        ],
+        "properties": {
+          "gate": {
+            "$ref": "#/$defs/gateId"
+          },
+          "intentId": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "$ref": "#/$defs/positive"
+          },
+          "subject": {
+            "$ref": "#/$defs/digest"
+          },
+          "evaluator": {
+            "$ref": "#/$defs/principal"
+          },
+          "reference": {
+            "$ref": "#/$defs/uri"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "checks": {
+            "$ref": "#/$defs/ids"
+          },
+          "policy": {
+            "$ref": "#/$defs/id"
+          },
+          "producedAt": {
+            "$ref": "#/$defs/time"
+          },
+          "reason": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "description": "Optional (AEP 0014): decisions people took during the work, with who, when, a digest of what they saw and what each covers. Absent means none",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "intentId",
+          "revision",
+          "by",
+          "at",
+          "question",
+          "answer",
+          "saw",
+          "appliesTo"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "intentId": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "$ref": "#/$defs/positive"
+          },
+          "by": {
+            "$ref": "#/$defs/principal"
+          },
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "question": {
+            "$ref": "#/$defs/text"
+          },
+          "answer": {
+            "$ref": "#/$defs/text"
+          },
+          "saw": {
+            "$ref": "#/$defs/digest"
+          },
+          "appliesTo": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/ids"
+              },
+              {
+                "minItems": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sampling": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "drawnBy",
+            "drawnAt",
+            "selected"
+          ],
+          "properties": {
+            "drawnBy": {
+              "$ref": "#/$defs/principal"
+            },
+            "drawnAt": {
+              "$ref": "#/$defs/time"
+            },
+            "selected": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Required at medium risk, null at low and high (C18)"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "principal": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "description": "A declared principal id; principal ids compare case-insensitively"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}(/[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})*$",
+      "description": "Identifiers joined by /; compared case-insensitively"
+    },
+    "gateId": {
+      "type": "string",
+      "pattern": "^(G[0-3]|X-[A-Za-z0-9][A-Za-z0-9_.-]{0,63})$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$",
+      "description": "RFC 3339 UTC, whole seconds"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([A-Za-z0-9\\-._~!$&'()*+,;=:@/?\\[\\]]|%[0-9A-Fa-f]{2})+(#([A-Za-z0-9\\-._~!$&'()*+,;=:@/?\\[\\]]|%[0-9A-Fa-f]{2})*)?$",
+      "description": "RFC 3986 URI with a scheme, ASCII, at most one fragment"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Non-empty: at least one non-whitespace character"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "aborted"
+      ]
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "scope"
+      ],
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        }
+      }
+    },
+    "grants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grant"
+      },
+      "uniqueItems": true
+    }
+  }
+}

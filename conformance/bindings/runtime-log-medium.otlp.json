@@ -1,0 +1,830 @@
+{
+ "resourceLogs": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "afa.intent.id",
+      "value": {
+       "stringValue": "INT-214"
+      }
+     }
+    ]
+   },
+   "scopeLogs": [
+    {
+     "scope": {
+      "name": "afa.decision_log",
+      "version": "0.4"
+     },
+     "logRecords": [
+      {
+       "timeUnixNano": "1796378340000000000",
+       "eventName": "afa.decision_log.open",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.plan.digest",
+         "value": {
+          "stringValue": "sha256:f828417d2be766b26c8a16c7a83e0b03e2ac1c177ad859304bec514841c714fc"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "500000"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378400000000000",
+       "eventName": "afa.decision_log.reserve",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "1000000"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378401000000000",
+       "eventName": "afa.decision_log.start",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378530000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "read"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing/web/api-client/invoices.ts"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "allow"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378740000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "5"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "write"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing/web/api-client/filters.ts"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "allow"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378940000000000",
+       "eventName": "afa.decision_log.end",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "6"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.attempt.outcome",
+         "value": {
+          "stringValue": "succeeded"
+         }
+        },
+        {
+         "key": "afa.principal.id",
+         "value": {
+          "stringValue": "ci"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796378970000000000",
+       "eventName": "afa.decision_log.settle",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "7"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W1"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "420000"
+         }
+        },
+        {
+         "key": "afa.cost.source",
+         "value": {
+          "stringValue": "https://billing.provider.example/usage/run-8841"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796382000000000000",
+       "eventName": "afa.decision_log.reserve",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "8"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "1000000"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796382001000000000",
+       "eventName": "afa.decision_log.start",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "9"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796382372000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "write"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing/api/invoices.go"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "deny"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796382373000000000",
+       "eventName": "afa.decision_log.end",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "11"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.attempt.outcome",
+         "value": {
+          "stringValue": "aborted"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796382400000000000",
+       "eventName": "afa.decision_log.settle",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "12"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "610000"
+         }
+        },
+        {
+         "key": "afa.cost.source",
+         "value": {
+          "stringValue": "https://billing.provider.example/usage/run-8852"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796383800000000000",
+       "eventName": "afa.decision_log.resume",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "13"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.principal.id",
+         "value": {
+          "stringValue": "luis"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796383860000000000",
+       "eventName": "afa.decision_log.reserve",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "14"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "1000000"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796383861000000000",
+       "eventName": "afa.decision_log.start",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "15"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796384300000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "16"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "write"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing/web/components/Filters.tsx"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "allow"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796384640000000000",
+       "eventName": "afa.decision_log.end",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "17"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "afa.attempt.outcome",
+         "value": {
+          "stringValue": "succeeded"
+         }
+        },
+        {
+         "key": "afa.principal.id",
+         "value": {
+          "stringValue": "ci"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796384660000000000",
+       "eventName": "afa.decision_log.settle",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "18"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W2"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "550000"
+         }
+        },
+        {
+         "key": "afa.cost.source",
+         "value": {
+          "stringValue": "https://billing.provider.example/usage/run-8857"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796461200000000000",
+       "eventName": "afa.decision_log.reserve",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "19"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "1200000"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796461201000000000",
+       "eventName": "afa.decision_log.start",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796461800000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "21"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "write"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing/web/pages/invoices.tsx"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "allow"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796462100000000000",
+       "eventName": "afa.decision_log.action",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "22"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.action.name",
+         "value": {
+          "stringValue": "open-pr"
+         }
+        },
+        {
+         "key": "afa.action.scope",
+         "value": {
+          "stringValue": "repo:billing"
+         }
+        },
+        {
+         "key": "afa.action.decision",
+         "value": {
+          "stringValue": "allow"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796462160000000000",
+       "eventName": "afa.decision_log.end",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "23"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.attempt.outcome",
+         "value": {
+          "stringValue": "succeeded"
+         }
+        },
+        {
+         "key": "afa.principal.id",
+         "value": {
+          "stringValue": "ci"
+         }
+        }
+       ]
+      },
+      {
+       "timeUnixNano": "1796462190000000000",
+       "eventName": "afa.decision_log.settle",
+       "attributes": [
+        {
+         "key": "afa.seq",
+         "value": {
+          "intValue": "24"
+         }
+        },
+        {
+         "key": "afa.work_unit.id",
+         "value": {
+          "stringValue": "W3"
+         }
+        },
+        {
+         "key": "afa.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "afa.amount.microusd",
+         "value": {
+          "intValue": "730000"
+         }
+        },
+        {
+         "key": "afa.cost.source",
+         "value": {
+          "stringValue": "https://billing.provider.example/usage/run-8870"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

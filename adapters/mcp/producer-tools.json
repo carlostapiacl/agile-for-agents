@@ -1,0 +1,229 @@
+{
+  "afa": "0.4",
+  "tools": [
+    {
+      "name": "afa_get_assignment",
+      "title": "Get my AFA assignment",
+      "description": "Returns the caller's current work unit assignment: the intent's outcome, scope, non-goals, constraints and visible checks, the unit's inputs, outputs and grants, and the attempt number. Never returns hidden checks, the hidden suite or where it is kept.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workUnit"
+        ],
+        "properties": {
+          "workUnit": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "intentId",
+          "revision",
+          "outcome",
+          "scope",
+          "nonGoals",
+          "constraints",
+          "visibleChecks",
+          "workUnit",
+          "inputs",
+          "outputs",
+          "grants",
+          "attempt",
+          "maxAttempts"
+        ],
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nonGoals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visibleChecks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "workUnit": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "scope"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "scope": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maxAttempts": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "afa_escalate",
+      "title": "Escalate to a person",
+      "description": "Stops the caller's work on the unit and asks a person to decide: more authority or scope, more budget or attempts, a blocked or denied action, or an ambiguous intent. The control plane ends the attempt as aborted; this call is a notification to it, not an action of the attempt. Work resumes only after a person who did not plan or produce the work records a resume (runtime R06).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workUnit",
+          "kind",
+          "reason"
+        ],
+        "properties": {
+          "workUnit": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "kind": {
+            "enum": [
+              "authority",
+              "scope",
+              "budget",
+              "denied",
+              "ambiguity",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "escalation"
+        ],
+        "properties": {
+          "escalation": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          }
+        }
+      }
+    },
+    {
+      "name": "afa_submit_outputs",
+      "title": "Submit work unit outputs",
+      "description": "Hands the unit's outputs to its evaluator, each as an artifact id with the digest of its content, with a report; a work unit that declares no outputs submits an empty list. Submitting is not acceptance: the unit evaluator, and later the gates, decide.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workUnit",
+          "outputs",
+          "report"
+        ],
+        "properties": {
+          "workUnit": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "digest"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "report": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "received"
+        ],
+        "properties": {
+          "received": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ]
+}

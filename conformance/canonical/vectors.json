@@ -1,0 +1,27 @@
+[
+ {
+  "id": "rfc8785-3.2.3-key-order",
+  "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+  "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\u0080\":\"Control\",\"\u00f6\":\"Latin Small Letter O With Diaeresis\",\"\u20ac\":\"Euro Sign\",\"\ud83d\ude00\":\"Emoji: Grinning Face\",\"\ufb33\":\"Hebrew Letter Dalet With Dagesh\"}"
+ },
+ {
+  "id": "whitespace-and-nesting",
+  "input": "{ \"b\" : [ 1 , { \"d\" : true , \"c\" : null } ] , \"a\" : \"x\" }",
+  "canonical": "{\"a\":\"x\",\"b\":[1,{\"c\":null,\"d\":true}]}"
+ },
+ {
+  "id": "string-escapes",
+  "input": "[\"\\u0000\\b\\t\\n\\f\\r\\u001f\", \"\\\"\\\\/\", \"\\u007f\\u2028\u20ac\"]",
+  "canonical": "[\"\\u0000\\b\\t\\n\\f\\r\\u001f\",\"\\\"\\\\/\",\"\u007f\u2028\u20ac\"]"
+ },
+ {
+  "id": "integers",
+  "input": "[0, -0, 9007199254740991, -9007199254740991]",
+  "canonical": "[0,0,9007199254740991,-9007199254740991]"
+ },
+ {
+  "id": "rfc8785-B-numbers",
+  "input": "[1e21, 1e20, 333333333.33333329, 5e-324, 1.7976931348623157e308, 1e-7, 0.000001, 4.50, 2e-3, 1e23, 123e-20]",
+  "canonical": "[1e+21,100000000000000000000,333333333.3333333,5e-324,1.7976931348623157e+308,1e-7,0.000001,4.5,0.002,1e+23,1.23e-18]"
+ }
+]

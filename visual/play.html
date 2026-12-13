@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agile for Agents · paso a paso</title>
+<style>
+:root{
+  --ease:cubic-bezier(.16,1,.3,1);
+  --bg:#F4F6FA; --ink:#1B2233; --dim:#5A6478; --faint:#667085; --line:#DDE2EC; --card:#FFFFFF; --hot:#FFF3C4; --hotline:#E8A317;
+  --prod:#2F6FD0; --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#169C8C; --g3:#C8326E; --g4:#2E9B4E;
+  --signal:#D64545; --feedback:#8E44AD; --outcome:#0E8FB8; --ok:#2E9B4E; --fail:#D64545; --warn:#E8A317;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.bar h1{font-size:17px;margin:0;white-space:nowrap}
+.bar h1 a{color:var(--faint);font-weight:500;font-size:13px;margin-left:8px;text-decoration:none}
+.ctrl{display:flex;gap:6px;align-items:center}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:38px;height:36px;font:600 15px system-ui;cursor:pointer;color:var(--ink)}
+.ctrl button.play{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
+.ctrl button:focus-visible,.rail button:focus-visible{outline:3px solid var(--g0);outline-offset:2px}
+.ctrl button{display:inline-grid;place-items:center}.ctrl button svg{width:16px;height:16px}
+.ctrl button.play{display:inline-flex;gap:8px;justify-content:center}
+.ctrl select{height:36px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:600 13px system-ui;background:#fff}
+.count{font-weight:700;color:var(--dim);white-space:nowrap}
+.rail{flex:1 1 100%;display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.seg{flex:var(--n) 0 auto;min-width:max(calc(var(--n) * 18px), 64px);display:flex;flex-direction:column;gap:4px}
+.seg .nm{font-size:11px;font-weight:700;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.seg.on .nm{color:var(--c)}
+.seg .ticks{display:flex;gap:2px;height:22px;align-items:center;border-radius:7px;background:#EEF1F6;padding:0 3px}
+.rail button{flex:1;height:8px;border:0;border-radius:3px;background:#C9D0DD;cursor:pointer;padding:0;transition:height .25s var(--ease),background .25s}
+.rail button.done{background:var(--c)}
+.rail button.now{height:18px;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.rail button:hover{height:14px}
+/* layout */
+.grid.simple{grid-template-columns:330px minmax(0,1fr)}.grid.simple>.ops{display:none}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr) 370px;gap:16px;padding:16px 18px 40px;align-items:start}
+.grid>.col{position:sticky;top:70px;max-height:calc(100vh - 82px);overflow:auto;padding-bottom:8px;scrollbar-width:thin}
+@media (max-width:1180px){.grid,.grid.simple{grid-template-columns:1fr}.grid>.col{position:static;max-height:none}}
+.card.compact .f{display:none}.card.compact .f.keep{display:grid}
+.col>h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:2px 2px 8px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px #0000000d;padding:12px 14px;margin-bottom:10px;border-top:4px solid var(--c,var(--line));transition:box-shadow .3s}
+.card.new{animation:pop .6s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:none;opacity:1}}
+.card h3{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card h3 .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim);font-weight:600}
+.empty{color:var(--faint);font-style:italic;font-size:13px;padding:6px 2px 12px}
+.f{display:grid;grid-template-columns:96px 1fr;gap:2px 8px;padding:2px 4px;border-radius:6px;font-size:13px}
+.f b{color:var(--faint);font-weight:600;font-size:11.5px;padding-top:2px}
+.f.hot{background:var(--hot);box-shadow:0 0 0 1.5px var(--hotline)}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;color:#fff;background:var(--c,var(--dim))}
+.link{height:14px;margin:-6px 0 4px 22px;border-left:2px dashed var(--faint)}
+/* center */
+.stage{background:var(--card);border-radius:18px;box-shadow:0 1px 2px #0000000d,0 10px 30px #1b22330a;padding:20px 24px;min-height:540px}
+.phase{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.phase .tag{font-size:12px;padding:3px 12px}
+.phase .date{color:var(--faint);font-size:13px;font-weight:600}
+.stage h2{font-size:24px;line-height:1.25;margin:4px 0 14px}
+.actor{display:flex;gap:12px;align-items:center;background:#F6F8FB;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.actor svg{width:40px;height:40px;flex:none}
+.actor b{display:block;font-size:14px}
+.actor span{color:var(--dim);font-size:12.5px}
+.story{font-size:15.5px;line-height:1.6;margin:0 0 16px;max-width:72ch}
+.writes h4,.code h4,.why h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:16px 0 6px}
+.wg{background:#F6F8FB;border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.wg .tgt{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12.5px;color:var(--ink);margin-bottom:3px}
+.wg .tgt i{width:9px;height:9px;border-radius:3px;background:var(--c,var(--dim));flex:none}
+.wg .val{display:block;padding:2px 0 2px 16px;line-height:1.45}
+.w .val{font-size:13.5px}
+.w .val em{font-style:normal;color:var(--faint)}
+.code pre{background:#11161F;color:#D6E2F0;border-radius:12px;padding:12px 14px;overflow:auto;margin:0;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.code pre .ok{color:#6EE79A}.code pre .no{color:#FF8A8A}.code pre .cm{color:#8A93A6}
+.why p{margin:0;background:#F3EEFB;border-radius:8px;padding:10px 12px;font-size:14px}
+.life{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px;align-items:center}
+.life span{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1.5px solid var(--line);color:var(--faint)}
+.life span.past{color:var(--dim);border-color:#C5CCDA}
+.life span.now{background:var(--ink);color:#fff;border-color:var(--ink)}
+.life i{color:var(--faint);font-style:normal;font-size:11px}
+.life .lbl{border:0;padding:0 6px 0 0;color:var(--dim)}
+/* right panels */
+.panel{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}
+.panel h3{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;align-items:baseline}
+.panel h3 small{color:var(--faint);font-weight:600}
+.panel.hot{box-shadow:0 0 0 2px var(--hotline)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{padding:3px 4px;text-align:left;border-bottom:1px solid #EEF1F6}
+th{color:var(--faint);font-weight:600;font-size:11px}
+tr.hot td{background:var(--hot)}
+.budget{height:8px;background:#E7EBF2;border-radius:6px;margin:6px 0 2px;overflow:hidden}
+.budget div{height:100%;background:var(--warn);border-radius:6px;transition:width .5s}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 8px;border:1.5px solid var(--c);color:var(--c);background:#fff}
+.chip.pass{background:var(--c);color:#fff}
+.chip.fail{border-style:dashed}
+.chip.hot{box-shadow:0 0 0 3px var(--hot)}
+.log{font-size:12.5px;max-height:150px;overflow:auto}
+.log div{padding:3px 4px;border-bottom:1px solid #EEF1F6}
+.log div.hot{background:var(--hot)}
+.allow{color:var(--ok);font-weight:700}.deny{color:var(--fail);font-weight:700}
+.dag svg{width:100%;height:auto;display:block}
+footer{padding:0 18px 30px;color:var(--faint);font-size:12.5px;max-width:1100px}
+@media (prefers-reduced-motion:reduce){.card.new{animation:none}.budget div,.rail button{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>AFA · paso a paso <a href="index.html">← mapa del proceso</a></h1>
+  <div class="ctrl">
+    <button id="first" title="Al inicio" aria-label="Al inicio"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="2" y="3" width="2" height="10" rx="1"/><path d="M13 3v10L5 8z"/></svg></button>
+    <button id="prev" title="Paso anterior (←)" aria-label="Paso anterior"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M11 3v10L3 8z"/></svg></button>
+    <button id="play" class="play" title="Reproducir o pausar (espacio)"></button>
+    <button id="next" title="Paso siguiente (→)" aria-label="Paso siguiente"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M5 3v10l8-5z"/></svg></button>
+    <button id="last" title="Al final" aria-label="Al final"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 3v10l8-5z"/><rect x="12" y="3" width="2" height="10" rx="1"/></svg></button>
+    <button id="view" class="fit" aria-pressed="false" title="Mostrar u ocultar el panel de operación" style="min-width:150px;font-size:13px">Ver operación</button>
+    <select id="speed" aria-label="Velocidad"><option value="9000">Lento</option><option value="6000" selected>Normal</option><option value="3500">Rápido</option></select>
+  </div>
+  <span class="count" id="count"></span>
+  <div class="rail" id="rail" role="group" aria-label="Pasos, por fase"></div>
+</div>
+
+<div class="grid simple" id="grid">
+  <div class="col" aria-label="Trazabilidad">
+    <h2>Trazabilidad: lo que queda escrito</h2>
+    <div id="trace"></div>
+  </div>
+  <div class="col">
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+  <div class="col ops" aria-label="Operación">
+    <h2>Operación</h2>
+    <div id="ops"></div>
+  </div>
+</div>
+
+<footer>Escenario ficticio: personas, montos y fechas son de ejemplo. Las decisiones del core evaluator que aparecen en los pasos son reales: se calcularon corriendo <code>reference/validate.py</code> sobre los bundles del escenario al construir esta página (<code>scripts/build_visual.py</code>).</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-person" viewBox="0 0 40 40"><circle cx="20" cy="13" r="7" fill="#F2C29B"/><path d="M8 37c0-8 5-13 12-13s12 5 12 13z" fill="currentColor"/><path d="M13 11c1-5 13-6 14 1-3-2-9-3-14-1z" fill="#3A2A20"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 40 40"><line x1="20" y1="3" x2="20" y2="9" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="3.5" r="2.5" fill="#E8871E"/><rect x="7" y="9" width="26" height="20" rx="6" fill="currentColor"/><rect x="11" y="14" width="18" height="9" rx="4" fill="#E9F6FF"/><circle cx="16" cy="18.5" r="2" fill="#1B2233"/><circle cx="24" cy="18.5" r="2" fill="#1B2233"/><rect x="12" y="31" width="16" height="6" rx="3" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="i-system" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="24" rx="4" fill="currentColor"/><g fill="#fff"><rect x="8" y="11" width="10" height="3" rx="1.5"/><rect x="8" y="17" width="16" height="3" rx="1.5"/><rect x="8" y="23" width="7" height="3" rx="1.5"/></g><circle cx="29" cy="12.5" r="2.5" fill="#6EE79A"/><rect x="14" y="31" width="12" height="5" fill="currentColor" opacity=".6"/></symbol>
+</svg>
+
+<script>
+const VALIDATIONS = {"INT-214": {"bundle": {"afa": "0.4", "evaluatedAt": "2026-12-11T15:00:00Z", "policy": "policy-2026-12", "intent": {"id": "INT-214", "revision": 2, "owner": "ana", "capability": "CAP-7", "outcome": "Invoices list can be filtered by status and date range", "context": ["https://docs.example.org/billing/invoices.md"], "scope": ["Filter the invoices list by status and by date range"], "nonGoals": ["Export", "Free-text search"], "constraints": ["10,000 invoices filtered in under 2 seconds", "Dates in the customer's time zone"], "risk": "medium", "budget": {"limitMicrousd": 5000000}, "contract": {"visible": ["V-filter-tests", "V-api-contract"], "hidden": {"checks": ["H-1", "H-2", "H-3"], "suite": "sha256:7cc51a0607ccc56fdc93cdbc92786332753ce18aadf301c99acd0687422b49e8", "holder": "review-agent", "scope": "vault:verifier/INT-214"}, "judgement": ["Filter usability on the invoices page (luis, when sampled)"]}, "requiredGates": ["G0", "G1", "G2", "G3", "X-accessibility"]}, "capability": {"id": "CAP-7", "revision": 5, "objective": "OBJ-3", "riskFloor": "low", "regressionChecks": []}, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "principals": [{"id": "ana", "kind": "person"}, {"id": "luis", "kind": "person"}, {"id": "planner-agent", "kind": "agent"}, {"id": "builder-agent", "kind": "agent"}, {"id": "review-agent", "kind": "agent"}, {"id": "ci", "kind": "system"}, {"id": "a11y-scanner", "kind": "system"}, {"id": "sampler", "kind": "system"}], "authority": {"grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web"}, {"action": "open-pr", "scope": "repo:billing"}]}, "planner": "planner-agent", "workUnits": [{"id": "W1", "dependsOn": [], "inputs": [], "outputs": ["api-client-filters"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web/api-client"}]}, {"id": "W2", "dependsOn": [], "inputs": [], "outputs": ["filter-components"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "write", "scope": "repo:billing/web/components"}]}, {"id": "W3", "dependsOn": ["W1", "W2"], "inputs": ["api-client-filters", "filter-components"], "outputs": ["invoices-page"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "write", "scope": "repo:billing/web/pages"}, {"action": "open-pr", "scope": "repo:billing"}]}], "ledger": [{"workUnit": "W1", "attempt": 1, "costMicrousd": 420000, "outcome": "succeeded"}, {"workUnit": "W2", "attempt": 1, "costMicrousd": 610000, "outcome": "aborted"}, {"workUnit": "W2", "attempt": 2, "costMicrousd": 550000, "outcome": "succeeded"}, {"workUnit": "W3", "attempt": 1, "costMicrousd": 730000, "outcome": "succeeded"}], "verificationCosts": [{"gate": "G3", "costMicrousd": 420000}], "gates": [{"id": "G0", "evaluators": ["ana"], "waiverApprovers": []}, {"id": "G1", "evaluators": ["luis"], "waiverApprovers": []}, {"id": "G2", "evaluators": ["ci"], "waiverApprovers": []}, {"id": "G3", "evaluators": ["review-agent", "luis"], "waiverApprovers": []}, {"id": "X-accessibility", "evaluators": ["a11y-scanner"], "waiverApprovers": ["luis"]}], "evidence": [{"gate": "G0", "intentId": "INT-214", "revision": 2, "subject": "sha256:9c443f125133872c435a775e3c14aeb51015bd3abcbee6a929f3371f386fd1e3", "evaluator": "ana", "verdict": "pass", "reference": "urn:example:intake/INT-214/r2", "digest": "sha256:1cc003eee5eba5ee203464be625f3dd0fce775b8e860bd942226f2151b98bf77", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2026-12-03T09:00:00Z"}, {"gate": "G1", "intentId": "INT-214", "revision": 2, "subject": "sha256:f828417d2be766b26c8a16c7a83e0b03e2ac1c177ad859304bec514841c714fc", "evaluator": "luis", "verdict": "pass", "reference": "urn:example:plans/INT-214/r2", "digest": "sha256:8c46d2f06a403fbc8ba7e66ee813b4b0f93b91b5d7188b18cf456a4eea70b2ea", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2026-12-03T16:00:00Z"}, {"gate": "G2", "intentId": "INT-214", "revision": 2, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "evaluator": "ci", "verdict": "pass", "reference": "https://ci.example.org/runs/7730", "digest": "sha256:f2d85c7dec273c790bf592ec22ca1b2a02397db8fd45a02078d32049a8fd9bbe", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2026-12-05T15:00:00Z"}, {"gate": "G3", "intentId": "INT-214", "revision": 2, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "evaluator": "review-agent", "verdict": "pass", "reference": "https://review.example.org/INT-214/r2", "digest": "sha256:01a1e2d484b1d3f1400ef88bb953fb907afb83238d8742823e8e684584b6a8e1", "checks": ["H-1", "H-2", "H-3"], "suite": "sha256:7cc51a0607ccc56fdc93cdbc92786332753ce18aadf301c99acd0687422b49e8", "policy": "policy-2026-12", "producedAt": "2026-12-08T11:00:00Z"}, {"gate": "X-accessibility", "intentId": "INT-214", "revision": 2, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "evaluator": "a11y-scanner", "verdict": "fail", "reference": "https://ci.example.org/runs/7730/a11y", "digest": "sha256:174e7bde9f70eda986b3b9bb38dcf8b3051a9bc7926577a027db044385d3a343", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2026-12-05T15:10:00Z"}], "waivers": [{"gate": "X-accessibility", "intentId": "INT-214", "revision": 2, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "approver": "luis", "reason": "Contrast finding is in a third-party date picker; tracked as INT-219", "expires": "2027-01-15T00:00:00Z"}], "sampling": {"drawnBy": "sampler", "drawnAt": "2026-12-05T16:00:00Z", "selected": false}}, "result": {"decision": "accept", "profile": "afa-core-0.4-offline", "intent": "INT-214", "revision": 2, "subject": "sha256:bb2c316bd1c8a518752f89ecb203f525315ef5cd1a0d234c3568733f08b95e17", "spentMicrousd": 2310000, "verificationMicrousd": 420000, "waived": ["X-accessibility"], "capability": "CAP-7", "capabilityRevision": 5, "regressionChecks": [], "sampled": false, "intentDigest": "sha256:9c443f125133872c435a775e3c14aeb51015bd3abcbee6a929f3371f386fd1e3", "planDigest": "sha256:f828417d2be766b26c8a16c7a83e0b03e2ac1c177ad859304bec514841c714fc"}}, "INT-220": {"bundle": {"afa": "0.4", "evaluatedAt": "2027-01-06T14:00:00Z", "policy": "policy-2026-12", "intent": {"id": "INT-220", "revision": 2, "owner": "ana", "capability": "CAP-7", "outcome": "The 'this month' filter includes the last day of the month in every customer time zone", "context": ["https://docs.example.org/billing/invoices.md"], "scope": ["Date range of the 'this month' filter on the invoices list"], "nonGoals": ["Other filters", "Changes to how invoices are stored"], "constraints": ["Month boundaries computed in the customer's time zone"], "risk": "medium", "budget": {"limitMicrousd": 1500000}, "contract": {"visible": ["V-filter-tests"], "hidden": {"checks": ["H-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "holder": "review-agent", "scope": "vault:verifier/INT-220"}, "judgement": []}, "requiredGates": ["G0", "G1", "G2", "G3"]}, "capability": {"id": "CAP-7", "revision": 6, "objective": "OBJ-3", "riskFloor": "medium", "regressionChecks": ["REG-1"]}, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "principals": [{"id": "ana", "kind": "person"}, {"id": "luis", "kind": "person"}, {"id": "planner-agent", "kind": "agent"}, {"id": "builder-agent", "kind": "agent"}, {"id": "review-agent", "kind": "agent"}, {"id": "ci", "kind": "system"}, {"id": "a11y-scanner", "kind": "system"}, {"id": "sampler", "kind": "system"}], "authority": {"grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web"}, {"action": "open-pr", "scope": "repo:billing"}]}, "planner": "planner-agent", "workUnits": [{"id": "W1", "dependsOn": [], "inputs": [], "outputs": ["month-range"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web/api-client"}]}], "ledger": [{"workUnit": "W1", "attempt": 1, "costMicrousd": 380000, "outcome": "succeeded"}], "verificationCosts": [{"gate": "G3", "costMicrousd": 160000}], "gates": [{"id": "G0", "evaluators": ["ana"], "waiverApprovers": []}, {"id": "G1", "evaluators": ["luis"], "waiverApprovers": []}, {"id": "G2", "evaluators": ["ci"], "waiverApprovers": []}, {"id": "G3", "evaluators": ["review-agent", "luis"], "waiverApprovers": []}], "evidence": [{"gate": "G0", "intentId": "INT-220", "revision": 2, "subject": "sha256:5d36c2dc3f9c5f213e4eb107ef1d75b2d4a0aeb1812c58677d055f634e44750a", "evaluator": "ana", "verdict": "pass", "reference": "urn:example:intake/INT-220/r2", "digest": "sha256:db1a50b53611a1e63b024212aff4829f317be844afb97917465f44436a64e474", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T09:00:00Z"}, {"gate": "G1", "intentId": "INT-220", "revision": 2, "subject": "sha256:8587d49d81a18832c0f1f76ef3bb022f539274a368dde47810a6984c711beafa", "evaluator": "luis", "verdict": "pass", "reference": "urn:example:plans/INT-220/r2", "digest": "sha256:8e2e5c642cf5a331d7c27281d803a08b08bbe6e6faaaa1840f79f6161e2dbdfa", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T11:00:00Z"}, {"gate": "G2", "intentId": "INT-220", "revision": 2, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "ci", "verdict": "pass", "reference": "https://ci.example.org/runs/8114", "digest": "sha256:524f3b31658e067f4f036e6a32e3060d2065750c6333162296dbe8358b387dd7", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-05T15:00:00Z"}, {"gate": "G3", "intentId": "INT-220", "revision": 2, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "review-agent", "verdict": "pass", "reference": "https://review.example.org/INT-220/r2", "digest": "sha256:c813410e82a49db070283537f319a0c56fb88bb80378b2f01eb5ebb59d720d23", "checks": ["H-1", "REG-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "policy": "policy-2026-12", "producedAt": "2027-01-06T12:00:00Z"}], "waivers": [], "sampling": {"drawnBy": "sampler", "drawnAt": "2027-01-05T16:00:00Z", "selected": false}}, "result": {"decision": "accept", "profile": "afa-core-0.4-offline", "intent": "INT-220", "revision": 2, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "spentMicrousd": 380000, "verificationMicrousd": 160000, "waived": [], "capability": "CAP-7", "capabilityRevision": 6, "regressionChecks": ["REG-1"], "sampled": false, "intentDigest": "sha256:5d36c2dc3f9c5f213e4eb107ef1d75b2d4a0aeb1812c58677d055f634e44750a", "planDigest": "sha256:8587d49d81a18832c0f1f76ef3bb022f539274a368dde47810a6984c711beafa"}}, "INT-220-as-low": {"bundle": {"afa": "0.4", "evaluatedAt": "2027-01-06T14:00:00Z", "policy": "policy-2026-12", "intent": {"id": "INT-220", "revision": 1, "owner": "ana", "capability": "CAP-7", "outcome": "The 'this month' filter includes the last day of the month in every customer time zone", "context": ["https://docs.example.org/billing/invoices.md"], "scope": ["Date range of the 'this month' filter on the invoices list"], "nonGoals": ["Other filters", "Changes to how invoices are stored"], "constraints": ["Month boundaries computed in the customer's time zone"], "risk": "low", "budget": {"limitMicrousd": 1500000}, "contract": {"visible": ["V-filter-tests"], "hidden": {"checks": ["H-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "holder": "review-agent", "scope": "vault:verifier/INT-220"}, "judgement": []}, "requiredGates": ["G0", "G1", "G2", "G3"]}, "capability": {"id": "CAP-7", "revision": 6, "objective": "OBJ-3", "riskFloor": "medium", "regressionChecks": ["REG-1"]}, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "principals": [{"id": "ana", "kind": "person"}, {"id": "luis", "kind": "person"}, {"id": "planner-agent", "kind": "agent"}, {"id": "builder-agent", "kind": "agent"}, {"id": "review-agent", "kind": "agent"}, {"id": "ci", "kind": "system"}, {"id": "a11y-scanner", "kind": "system"}, {"id": "sampler", "kind": "system"}], "authority": {"grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web"}, {"action": "open-pr", "scope": "repo:billing"}]}, "planner": "planner-agent", "workUnits": [{"id": "W1", "dependsOn": [], "inputs": [], "outputs": ["month-range"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web/api-client"}]}], "ledger": [{"workUnit": "W1", "attempt": 1, "costMicrousd": 380000, "outcome": "succeeded"}], "verificationCosts": [{"gate": "G3", "costMicrousd": 160000}], "gates": [{"id": "G0", "evaluators": ["ana"], "waiverApprovers": []}, {"id": "G1", "evaluators": ["luis"], "waiverApprovers": []}, {"id": "G2", "evaluators": ["ci"], "waiverApprovers": []}, {"id": "G3", "evaluators": ["review-agent", "luis"], "waiverApprovers": []}], "evidence": [{"gate": "G0", "intentId": "INT-220", "revision": 1, "subject": "sha256:d13faa78843ec992896ac1a9cc0ed599ba74cf5e5e5098566ddd742cbc97d202", "evaluator": "ana", "verdict": "pass", "reference": "urn:example:intake/INT-220/r2", "digest": "sha256:db1a50b53611a1e63b024212aff4829f317be844afb97917465f44436a64e474", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T09:00:00Z"}, {"gate": "G1", "intentId": "INT-220", "revision": 1, "subject": "sha256:8f2b7b45d3ee5304f1ddf98c1f4b25d1a19fd460fcfd5a2e4e020fde1600b20e", "evaluator": "luis", "verdict": "pass", "reference": "urn:example:plans/INT-220/r2", "digest": "sha256:8e2e5c642cf5a331d7c27281d803a08b08bbe6e6faaaa1840f79f6161e2dbdfa", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T11:00:00Z"}, {"gate": "G2", "intentId": "INT-220", "revision": 1, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "ci", "verdict": "pass", "reference": "https://ci.example.org/runs/8114", "digest": "sha256:524f3b31658e067f4f036e6a32e3060d2065750c6333162296dbe8358b387dd7", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-05T15:00:00Z"}, {"gate": "G3", "intentId": "INT-220", "revision": 1, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "review-agent", "verdict": "pass", "reference": "https://review.example.org/INT-220/r2", "digest": "sha256:c813410e82a49db070283537f319a0c56fb88bb80378b2f01eb5ebb59d720d23", "checks": ["H-1", "REG-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "policy": "policy-2026-12", "producedAt": "2027-01-06T12:00:00Z"}], "waivers": [], "sampling": null}, "result": {"decision": "deny", "requirement": "C15", "reason": "intent risk low is below the capability risk floor medium"}}, "INT-220-without-REG-1": {"bundle": {"afa": "0.4", "evaluatedAt": "2027-01-06T14:00:00Z", "policy": "policy-2026-12", "intent": {"id": "INT-220", "revision": 2, "owner": "ana", "capability": "CAP-7", "outcome": "The 'this month' filter includes the last day of the month in every customer time zone", "context": ["https://docs.example.org/billing/invoices.md"], "scope": ["Date range of the 'this month' filter on the invoices list"], "nonGoals": ["Other filters", "Changes to how invoices are stored"], "constraints": ["Month boundaries computed in the customer's time zone"], "risk": "medium", "budget": {"limitMicrousd": 1500000}, "contract": {"visible": ["V-filter-tests"], "hidden": {"checks": ["H-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "holder": "review-agent", "scope": "vault:verifier/INT-220"}, "judgement": []}, "requiredGates": ["G0", "G1", "G2", "G3"]}, "capability": {"id": "CAP-7", "revision": 6, "objective": "OBJ-3", "riskFloor": "medium", "regressionChecks": ["REG-1"]}, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "principals": [{"id": "ana", "kind": "person"}, {"id": "luis", "kind": "person"}, {"id": "planner-agent", "kind": "agent"}, {"id": "builder-agent", "kind": "agent"}, {"id": "review-agent", "kind": "agent"}, {"id": "ci", "kind": "system"}, {"id": "a11y-scanner", "kind": "system"}, {"id": "sampler", "kind": "system"}], "authority": {"grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web"}, {"action": "open-pr", "scope": "repo:billing"}]}, "planner": "planner-agent", "workUnits": [{"id": "W1", "dependsOn": [], "inputs": [], "outputs": ["month-range"], "producer": "builder-agent", "evaluator": "ci", "maxAttempts": 3, "grants": [{"action": "read", "scope": "repo:billing"}, {"action": "write", "scope": "repo:billing/web/api-client"}]}], "ledger": [{"workUnit": "W1", "attempt": 1, "costMicrousd": 380000, "outcome": "succeeded"}], "verificationCosts": [{"gate": "G3", "costMicrousd": 160000}], "gates": [{"id": "G0", "evaluators": ["ana"], "waiverApprovers": []}, {"id": "G1", "evaluators": ["luis"], "waiverApprovers": []}, {"id": "G2", "evaluators": ["ci"], "waiverApprovers": []}, {"id": "G3", "evaluators": ["review-agent", "luis"], "waiverApprovers": []}], "evidence": [{"gate": "G0", "intentId": "INT-220", "revision": 2, "subject": "sha256:5d36c2dc3f9c5f213e4eb107ef1d75b2d4a0aeb1812c58677d055f634e44750a", "evaluator": "ana", "verdict": "pass", "reference": "urn:example:intake/INT-220/r2", "digest": "sha256:db1a50b53611a1e63b024212aff4829f317be844afb97917465f44436a64e474", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T09:00:00Z"}, {"gate": "G1", "intentId": "INT-220", "revision": 2, "subject": "sha256:8587d49d81a18832c0f1f76ef3bb022f539274a368dde47810a6984c711beafa", "evaluator": "luis", "verdict": "pass", "reference": "urn:example:plans/INT-220/r2", "digest": "sha256:8e2e5c642cf5a331d7c27281d803a08b08bbe6e6faaaa1840f79f6161e2dbdfa", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-04T11:00:00Z"}, {"gate": "G2", "intentId": "INT-220", "revision": 2, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "ci", "verdict": "pass", "reference": "https://ci.example.org/runs/8114", "digest": "sha256:524f3b31658e067f4f036e6a32e3060d2065750c6333162296dbe8358b387dd7", "checks": [], "suite": null, "policy": "policy-2026-12", "producedAt": "2027-01-05T15:00:00Z"}, {"gate": "G3", "intentId": "INT-220", "revision": 2, "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09", "evaluator": "review-agent", "verdict": "pass", "reference": "https://review.example.org/INT-220/r2", "digest": "sha256:c813410e82a49db070283537f319a0c56fb88bb80378b2f01eb5ebb59d720d23", "checks": ["H-1"], "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0", "policy": "policy-2026-12", "producedAt": "2027-01-06T12:00:00Z"}], "waivers": [], "sampling": {"drawnBy": "sampler", "drawnAt": "2027-01-05T16:00:00Z", "selected": false}}, "result": {"decision": "deny", "requirement": "C16", "reason": "G3 did not run regression check REG-1"}}};
+
+/* ===================== people and systems ===================== */
+const ACTORS = {
+  ana:     { name: "Ana", role: "Intent owner · producto", kind: "person", color: "#2F6FD0" },
+  luis:    { name: "Luis", role: "Approver, verifier y release authority · tech lead", kind: "person", color: "#6B4FD8" },
+  sofia:   { name: "Sofía", role: "Operator · soporte y operación", kind: "person", color: "#D64545" },
+  planner: { name: "planner-agent", role: "Planner · agente", kind: "agent", color: "#6B4FD8" },
+  builder: { name: "builder-agent", role: "Producer · agente", kind: "agent", color: "#E8871E" },
+  review:  { name: "review-agent", role: "Verifier · agente independiente (guarda las pruebas ocultas)", kind: "agent", color: "#C8326E" },
+  ci:      { name: "ci", role: "Checker · sistema que el productor no controla", kind: "system", color: "#169C8C" },
+  a11y:    { name: "a11y-scanner", role: "Checker de accesibilidad · sistema", kind: "system", color: "#169C8C" },
+  cp:      { name: "control plane", role: "Sistema · estado, grants, guardrails, ledger", kind: "system", color: "#1B2233" },
+  intake:  { name: "intake-check", role: "Chequeo automático de completitud · sistema", kind: "system", color: "#2F6FD0" },
+};
+const PHASES = {
+  producto: ["Producto", "--prod"], g0: ["G0 · Ready", "--g0"], contrato: ["Verification contract", "--g3"], g1: ["G1 · Planned", "--g1"],
+  exec: ["Ejecución", "--exec"], g2: ["G2 · Verified", "--g2"], g3: ["G3 · Accepted", "--g3"], g4: ["G4 · Released", "--g4"],
+  prod: ["Producción", "--signal"], feedback: ["Feedback de producción", "--feedback"], repair: ["Intent de reparación", "--exec"],
+  outcome: ["Outcome review", "--outcome"], saber: ["Lo que queda sabido", "--ok"],
+};
+const STATES = ["Proposed", "Ready", "Authorized", "Executing", "Verified", "Accepted", "Released", "Closed"];
+const money = m => "$" + (m / 1e6).toFixed(2);
+const short = d => d.slice(0, 15) + "…" + d.slice(-4);
+const SUBJ = VALIDATIONS["INT-214"].bundle.subject, SUBJ2 = VALIDATIONS["INT-220"].bundle.subject;
+
+/* ===================== write helpers ===================== */
+// set: path "a.b.c" (ids have no dots); push: append to array at path; each write carries what the reader sees.
+const S = (path, v, label) => ({ op: "set", path, v, label });
+const P = (path, v, label, show) => ({ op: "push", path, v, label, show });
+const T = (who, text) => ({ op: "note", path: who, label: text });
+
+function vcode(name) {
+  const r = VALIDATIONS[name].result;
+  const head = `<span class="cm"># reference/validate.py sobre el bundle del escenario ${name}, incluido en esta página</span>\n`;
+  if (r.decision === "accept") return head + `<span class="ok">{"decision": "accept"</span>, "intent": "${r.intent}", "revision": ${r.revision}, "spentMicrousd": ${r.spentMicrousd}, "verificationMicrousd": ${r.verificationMicrousd}, "waived": ${JSON.stringify(r.waived)}, "capability": "${r.capability}", "regressionChecks": ${JSON.stringify(r.regressionChecks)}, …}`;
+  return head + `<span class="no">{"decision": "deny", "requirement": "${r.requirement}"</span>, "reason": "${r.reason}"}`;
+}
+
+/* ===================== the scenario ===================== */
+const STEPS = [
+  { ph: "producto", date: "30 nov 2026", who: "ana", t: "Ana escribe el objetivo estratégico",
+    s: "Todo parte de un resultado de negocio medible, no de una lista de tareas. Soporte recibe 120 tickets por semana de clientes que no encuentran sus facturas. Ana fija la meta: bajar a 84 (−30 %) antes de fin de marzo.",
+    w: [S("objective.id", "OBJ-3", "Id"), S("objective.title", "Reducir los tickets de soporte sobre facturas", "Objetivo"), S("objective.metric", "tickets de soporte sobre facturas por semana", "Métrica"), S("objective.baseline", "120 / semana", "Línea base"), S("objective.target", "84 / semana (−30 %) al 31 mar 2027", "Meta"), S("objective.owner", "Ana", "Dueña")],
+    focus: null },
+  { ph: "producto", date: "30 nov 2026", who: "ana", t: "Registra la capability que lo va a mover",
+    s: "La capability es el registro que dura: va a juntar todos los intents que la cambien, lo que falle en producción y lo que cueste. Arranca sin historia, con piso de riesgo bajo.",
+    w: [S("capability.id", "CAP-7", "Id"), S("capability.title", "Consulta de facturas", "Capability"), S("capability.objective", "OBJ-3", "Objetivo"), S("capability.riskFloor", "low", "Risk floor"), S("capability.regressionChecks", [], "Regression checks"), S("capability.intents", [], "Intents"), S("capability.signals", [], "Signals")] },
+  { ph: "producto", date: "1 dic 2026", who: "ana", t: "Primer borrador del intent",
+    s: "En vez de una historia de usuario, un intent: un resultado con dueña, riesgo y presupuesto. Ana lo clasifica como riesgo medio porque toca datos de clientes (el factor más alto manda).",
+    w: [S("intents.INT-214.id", "INT-214", "Id"), S("intents.INT-214.revision", 1, "Revisión"), S("intents.INT-214.outcome", "Mejorar la búsqueda de facturas", "Resultado"), S("intents.INT-214.capability", "CAP-7 → OBJ-3", "Capability"), S("intents.INT-214.risk", "medium (datos de clientes)", "Riesgo"), S("intents.INT-214.budget", "$5.00 · máx. 3 intentos por work unit", "Presupuesto"), S("lifecycle.INT-214", "Proposed", "Estado")],
+    focus: "INT-214" },
+  { ph: "g0", date: "1 dic 2026", who: "intake", t: "G0 lo rechaza: «mejorar» no se puede verificar",
+    s: "El chequeo de completitud no encuentra un resultado observable ni non-goals. No hay forma de escribir una prueba que diga si «mejorar la búsqueda» se cumplió. El intent se queda en Proposed.",
+    w: [P("evidence", { gate: "G0", intent: "INT-214", rev: 1, verdict: "fail", by: "intake-check" }, "Evidence", "G0 · INT-214 r1 · fail: resultado no observable, faltan non-goals")],
+    focus: "INT-214" },
+  { ph: "producto", date: "2 dic 2026", who: "ana", t: "Ana lo reescribe: revisión 2",
+    s: "Ahora el resultado se puede probar, dice qué queda fuera y fija restricciones que se pueden chequear. Al subir la revisión, la evidencia de la revisión 1 vence: ya no juzga lo mismo.",
+    w: [S("intents.INT-214.revision", 2, "Revisión"), S("intents.INT-214.outcome", "El listado de facturas se puede filtrar por estado y por rango de fechas", "Resultado"), S("intents.INT-214.nongoals", "Exportar, búsqueda por texto libre", "Non-goals"), S("intents.INT-214.constraints", "10.000 facturas en < 2 s · fechas en la zona horaria del cliente", "Restricciones"), T("evidence", "La evidencia G0 de la revisión 1 queda vencida")],
+    focus: "INT-214" },
+  { ph: "contrato", date: "2 dic 2026", who: "ana", t: "El verification contract, antes de ejecutar",
+    s: "Se escribe qué evidencia va a probar que está terminado. Una parte es visible para el agente que produce; otra es oculta: la guarda review-agent, que no planificó ni produjo nada, en un vault al que no llega ningún grant, ni del intent ni de las work units, y el intent guarda solo los nombres de las pruebas y el digest de la suite, para que nadie la cambie después de G0. También pide un gate propio de accesibilidad.",
+    w: [S("intents.INT-214.contract", "visible: tests de filtros y del contrato de API · oculto: H-1, H-2, H-3 (suite comprometida por digest, en vault:verifier/INT-214) · juicio: Luis, si sale en el muestreo", "Contrato"), S("contract.H-1", "Un rango que cruza fin de mes trae todas las facturas", "Oculta H-1"), S("contract.H-2", "Estado + fechas combinados", "Oculta H-2"), S("contract.H-3", "10.000 facturas en menos de 2 s", "Oculta H-3"), S("intents.INT-214.gates", "G0, G1, G2, G3 + X-accessibility", "Gates")],
+    focus: "INT-214" },
+  { ph: "g0", date: "3 dic 2026", who: "ana", t: "G0 pasa: el intent está listo",
+    s: "En riesgo medio, el chequeo automático corre y además la dueña confirma. Antes, review-agent corrió H-1, H-2 y H-3 sobre la base, sin el cambio: las tres fallan, así que pueden distinguir el trabajo hecho de no hacer nada. Esa corrida queda en la evidencia de G0, atada a la revisión 2.",
+    w: [P("evidence", { gate: "G0", intent: "INT-214", rev: 2, verdict: "pass", by: "ana" }, "Evidence", "G0 · INT-214 r2 · pass (ana) · en la base fallan H-1, H-2, H-3"), S("lifecycle.INT-214", "Ready", "Estado")],
+    focus: "INT-214" },
+  { ph: "g1", date: "3 dic 2026", who: "planner", t: "El planner propone el plan",
+    s: "Un grafo de work units, no un sprint backlog. Cada work unit recibe solo los permisos que necesita, siempre dentro de los del intent: escribir en la parte web del repo, nunca en el backend.",
+    w: [S("plan.W1", { label: "W1 · cliente de API", deps: [], scope: "write repo:billing/web/api-client" }, "Plan"), S("plan.W2", { label: "W2 · componentes de filtro", deps: [], scope: "write repo:billing/web/components" }, "Plan"), S("plan.W3", { label: "W3 · página", deps: ["W1", "W2"], scope: "write repo:billing/web/pages · open-pr" }, "Plan"), S("intents.INT-214.grants", "read repo:billing · write repo:billing/web · open-pr", "Grants")],
+    focus: "INT-214", show: ["plan"] },
+  { ph: "g1", date: "3 dic 2026", who: "luis", t: "G1: Luis aprueba plan, permisos y plata",
+    s: "Desde riesgo medio, quien aprueba es una persona que no planificó ni produjo. Luis revisa el impacto en la API, que los grants no se amplíen y que el presupuesto alcance con margen para reintentos.",
+    w: [P("evidence", { gate: "G1", intent: "INT-214", rev: 2, verdict: "pass", by: "luis" }, "Evidence", "G1 · INT-214 r2 · pass (luis)"), S("lifecycle.INT-214", "Authorized", "Estado"), P("guard", { t: "grants emitidos a W1, W2, W3", k: "info" }, "Decision log", "grants emitidos por work unit")],
+    focus: "INT-214" },
+  { ph: "exec", date: "4 dic 2026", who: "builder", t: "W1, intento 1: sale bien",
+    s: "Una work unit puede arrancar apenas sus dependencias terminaron bien: W1 y W2 no dependen de nada y podrían correr en paralelo; en este decision log corre primero W1. Cada escritura pasa por los guardrails; esta está dentro del grant.",
+    w: [S("lifecycle.INT-214", "Executing", "Estado"), P("guard", { t: "W1 write repo:billing/web/api-client/filters.ts", k: "allow" }, "Decision log", "allow · W1 escribe en api-client"), P("ledger", { wu: "W1", n: 1, cost: 420000, out: "succeeded" }, "Ledger", "W1 · intento 1 · $0.42 · succeeded"), S("plan.W1.status", "done", "W1")],
+    focus: "INT-214" },
+  { ph: "exec", date: "4 dic 2026", who: "builder", t: "W2, intento 1: un guardrail lo frena",
+    s: "El agente intenta tocar el endpoint del backend para filtrar ahí. No tiene grant para eso: la acción se niega en el momento, no después. El intento se aborta, queda en el ledger con su costo y el intent pasa a Escalated: no se reintenta en silencio. Desde adentro, el agente no puede pedir más permisos.",
+    w: [P("guard", { t: "W2 write repo:billing/api/invoices.go", k: "deny" }, "Decision log", "DENY · W2 fuera de su scope (backend)"), P("ledger", { wu: "W2", n: 1, cost: 610000, out: "aborted" }, "Ledger", "W2 · intento 1 · $0.61 · aborted"), S("lifecycle.INT-214", "Escalated", "Estado")],
+    focus: "INT-214" },
+  { ph: "exec", date: "4 dic 2026", who: "builder", t: "W2, intento 2: Luis decide reintentar dentro del scope",
+    s: "Sale de Escalated solo con la decisión de una persona que no planificó ni produjo: Luis registra un resume del intento abortado. No amplía los grants: decide reintentar W2 dentro del scope aprobado. El segundo intento resuelve el filtro en los componentes web, dentro de lo permitido. Los dos intentos cuentan: el fallido cuesta igual que el bueno.",
+    w: [P("guard", { t: "W2 write repo:billing/web/components/Filters.tsx", k: "allow" }, "Decision log", "allow · W2 escribe en components"), P("ledger", { wu: "W2", n: 2, cost: 550000, out: "succeeded" }, "Ledger", "W2 · intento 2 · $0.55 · succeeded"), S("plan.W2.status", "done", "W2"), S("lifecycle.INT-214", "Executing", "Estado")],
+    focus: "INT-214" },
+  { ph: "exec", date: "5 dic 2026", who: "builder", t: "W3 termina y el subject se congela",
+    s: "Con W1 y W2 listos corre W3. Al terminar, el control plane congela el resultado como un subject inmutable: el árbol integrado más su manifiesto, identificado por un digest. Desde aquí, toda evidencia habla de ese digest, no de «la rama».",
+    w: [P("ledger", { wu: "W3", n: 1, cost: 730000, out: "succeeded" }, "Ledger", "W3 · intento 1 · $0.73 · succeeded"), S("plan.W3.status", "done", "W3"), S("intents.INT-214.subject", SUBJ, "Subject")],
+    focus: "INT-214" },
+  { ph: "g2", date: "5 dic 2026", who: "ci", t: "G2: chequeos deterministas sobre el digest",
+    s: "El CI corre en un entorno que el productor no puede tocar: 212 tests, análisis estático, dependencias y licencias, todo sobre el árbol integrado. Pasa. Pero el escáner de accesibilidad, un gate propio requerido, encuentra un contraste insuficiente en el selector de fechas, que es de un tercero.",
+    w: [P("evidence", { gate: "G2", intent: "INT-214", rev: 2, verdict: "pass", by: "ci", subj: true }, "Evidence", "G2 · pass · 212 tests sobre " + short(SUBJ)), P("evidence", { gate: "X-accessibility", intent: "INT-214", rev: 2, verdict: "fail", by: "a11y-scanner", subj: true }, "Evidence", "X-accessibility · fail · contraste del date picker"), S("lifecycle.INT-214", "Verified", "Estado")],
+    focus: "INT-214" },
+  { ph: "g2", date: "5 dic 2026", who: "luis", t: "Un waiver con nombre, razón y vencimiento",
+    s: "G2 pasó, así que el intent está en Verified, pero un gate propio que falla no deja aceptarlo (C10) hasta que se arregle o alguien firme una excepción. En riesgo medio se pueden eximir los gates propios. Luis puede hacerlo porque está en la lista de quienes pueden eximir ese gate y no planificó ni produjo nada del subject. El waiver vale solo para este subject, vence el 15 de enero y queda reportado en la aceptación. Recién ahí el intent pasa a Verified.",
+    w: [P("waivers", { gate: "X-accessibility", by: "luis", until: "15 ene 2027" }, "Waiver", "X-accessibility · Luis · «date picker de terceros, va en INT-219» · vence 15 ene 2027")],
+    focus: "INT-214" },
+  { ph: "g3", date: "8 dic 2026", who: "review", t: "G3: aceptación independiente con las pruebas ocultas",
+    s: "review-agent no planificó ni produjo nada, ni recibió el contexto del productor. Antes de G3, el sorteo de revisión humana de riesgo medio no eligió este subject; si lo hubiera elegido, G3 lo decidiría Luis. review-agent corre la suite comprometida en G0, con H-1, H-2 y H-3, que el productor nunca vio, y traza cada cláusula del contrato a su evidencia: 6 de 6. El core evaluator revisa el bundle completo y acepta.",
+    w: [P("evidence", { gate: "G3", intent: "INT-214", rev: 2, verdict: "pass", by: "review-agent", subj: true, checks: "H-1 H-2 H-3" }, "Evidence", "G3 · pass · corrió H-1, H-2, H-3 · traza 6/6"), S("lifecycle.INT-214", "Accepted", "Estado")],
+    code: "INT-214", focus: "INT-214" },
+  { ph: "g4", date: "12 dic 2026", who: "luis", t: "G4: Luis decide el release",
+    s: "Aceptar no es desplegar. Luis, como release authority, decide salir con la versión 2.14 y deja un plan de rollback, como pide el riesgo medio (en riesgo alto, además, probado). El release log anota qué digest salió y qué intents trae: ese registro es el que después permite seguirle la pista a cualquier falla.",
+    w: [P("releases", { v: "v2.14", subj: SUBJ, intents: ["INT-214"] }, "Release log", "v2.14 · " + short(SUBJ) + " → INT-214"), S("lifecycle.INT-214", "Released", "Estado"), S("capability.intents", ["INT-214"], "Intents"), S("objective.cost", money(2310000 + 420000) + " (agentes con fallas incluidas, más la verificación)", "Costo")],
+    focus: "INT-214" },
+  { ph: "prod", date: "31 dic 2026 · 22:40", who: "sofia", t: "En producción: faltan las facturas del día 31",
+    s: "Es el último día del mes. En Chile (UTC−3) son las 22:40, pero en UTC ya es 1 de enero: el filtro «este mes» se calcula en UTC y deja fuera las facturas del 31 desde las 21:00. Soporte recibe 38 tickets en dos horas. Sofía registra la señal. La severidad la decide una persona, nunca el agente.",
+    w: [S("signal.id", "INC-31", "Id"), S("signal.kind", "incident", "Tipo"), S("signal.severity", "medium", "Severidad"), S("signal.observed", "31 dic 2026 22:40 (UTC−3)", "Observado"), S("signal.release", SUBJ, "Subject en prod"), S("signal.description", "«Este mes» excluye facturas del último día después de las 21:00 en UTC−3", "Qué pasó")] },
+  { ph: "feedback", date: "1 ene 2027", who: "cp", t: "La falla se sigue hasta el objetivo",
+    s: "No hay que adivinar qué cambio la causó. El digest que corría lleva al release v2.14, que trae INT-214, que cambió CAP-7, que sirve a OBJ-3. Es una consulta, no arqueología.",
+    w: [S("signal.resolved", "v2.14 → INT-214 → CAP-7 → OBJ-3", "Resuelta a"), S("capability.signals", ["INC-31 (medium)"], "Signals"), S("objective.signals", "INC-31 · 38 tickets en 2 h", "Incidentes")],
+    trace: true },
+  { ph: "feedback", date: "2 ene 2027", who: "luis", t: "¿Qué gate debió atraparla? G3",
+    s: "La prueba oculta H-1 probaba rangos que cruzan fin de mes, pero solo en UTC. La falla pasó por G3. Luis la convierte en una regression check, REG-1, que queda guardada en la capability. Desde ahora, todo intent que toque CAP-7 tiene que correrla en G3 (regla C16), aunque nadie se acuerde de este incidente.",
+    w: [S("signal.escapedPast", "G3 (H-1 solo probaba UTC)", "Se escapó de"), S("capability.regressionChecks", ["REG-1"], "Regression checks"), S("contract.REG-1", "«Este mes» incluye el último día en UTC−3 y UTC+9", "Regression REG-1")] },
+  { ph: "feedback", date: "2 ene 2027", who: "ana", t: "Sube el piso de riesgo de la capability",
+    s: "La señal fue de severidad media, así que el piso de CAP-7 sube a medio hasta el 1 de marzo. Durante ese tiempo, ningún cambio a la consulta de facturas puede entrar como riesgo bajo (regla C15): más ojos humanos justo donde producción mostró que hacía falta.",
+    w: [S("capability.riskFloor", "medium · hasta 1 mar 2027", "Risk floor"), S("signal.actions", "REG-1 agregada · piso medium hasta 1 mar · LR-5", "Acciones")] },
+  { ph: "feedback", date: "2 ene 2027", who: "luis", t: "Un learning record para el proceso",
+    s: "No basta con arreglar el código; hay que arreglar el método donde falló. Si el cambio no ayuda en dos ciclos, se revierte.",
+    w: [P("learning", { id: "LR-5" }, "Learning record", "LR-5 · Observación: los contratos con fechas no piden zonas horarias"), P("learning", { id: "LR-5b" }, "Learning record", "Cambio: G0 exige casos de zona horaria en todo intent con fechas"), P("learning", { id: "LR-5c" }, "Learning record", "Evidencia esperada: cero señales por zona horaria en 2 ciclos")] },
+  { ph: "repair", date: "3 ene 2027", who: "ana", t: "Intent de reparación… como «riesgo bajo»",
+    s: "Ana abre INT-220 para corregir el filtro. Parece un cambio chico y lo marca como riesgo bajo. El core evaluator lo rechaza: la capability tiene piso medio.",
+    w: [S("intents.INT-220.id", "INT-220", "Id"), S("intents.INT-220.revision", 1, "Revisión"), S("intents.INT-220.outcome", "«Este mes» incluye el último día del mes en la zona horaria de cada cliente", "Resultado"), S("intents.INT-220.capability", "CAP-7 → OBJ-3", "Capability"), S("intents.INT-220.risk", "low", "Riesgo"), S("intents.INT-220.signal", "INC-31", "Nace de"), S("lifecycle.INT-220", "Proposed", "Estado")],
+    code: "INT-220-as-low", focus: "INT-220" },
+  { ph: "repair", date: "4–6 ene 2027", who: "review", t: "Riesgo medio… pero G3 se salta REG-1",
+    s: "Cambiar el riesgo es cambiar el intent: Ana lo sube a medio y eso crea la revisión 2. Con ella el intent recorre G0 (Ana), G1 (Luis), un intento de $0.38 y G2 en verde. En G3, el revisor corre solo la prueba oculta original y no REG-1. El core evaluator lo rechaza de nuevo: la falla de producción no se puede saltar.",
+    w: [S("intents.INT-220.revision", 2, "Revisión"), S("intents.INT-220.risk", "medium (piso de CAP-7)", "Riesgo"), P("evidence", { gate: "G0", intent: "INT-220", rev: 2, verdict: "pass", by: "ana" }, "Evidence", "G0 · INT-220 r2 · pass (ana)"), P("evidence", { gate: "G1", intent: "INT-220", rev: 2, verdict: "pass", by: "luis" }, "Evidence", "G1 · INT-220 r2 · pass (luis)"), P("evidence", { gate: "G2", intent: "INT-220", rev: 2, verdict: "pass", by: "ci", subj: true }, "Evidence", "G2 · INT-220 r2 · pass"), P("ledger", { wu: "INT-220 W1", n: 1, cost: 380000, out: "succeeded" }, "Ledger", "INT-220 W1 · intento 1 · $0.38 · succeeded"), S("intents.INT-220.subject", SUBJ2, "Subject"), S("lifecycle.INT-220", "Verified", "Estado")],
+    code: "INT-220-without-REG-1", focus: "INT-220" },
+  { ph: "repair", date: "6 ene 2027", who: "review", t: "G3 corre REG-1: aceptado y liberado",
+    s: "El revisor corre REG-1 y pasa. El core evaluator comprueba que la evidencia de G3 la nombre entre sus checks (C16); que de verdad corrió lo atestigua el reporte de G3, atado al digest, no el core evaluator. Luis libera la versión 2.15. La capability suma su segundo intent.",
+    w: [P("evidence", { gate: "G3", intent: "INT-220", rev: 2, verdict: "pass", by: "review-agent", checks: "H-1 REG-1" }, "Evidence", "G3 · INT-220 r2 · pass · corrió H-1 y REG-1"), P("releases", { v: "v2.15", subj: SUBJ2, intents: ["INT-220"] }, "Release log", "v2.15 · " + short(SUBJ2) + " → INT-220"), S("lifecycle.INT-220", "Released", "Estado"), S("capability.intents", ["INT-214", "INT-220"], "Intents")],
+    code: "INT-220", focus: "INT-220" },
+  { ph: "outcome", date: "15 ene 2027", who: "ana", t: "Outcome review de INT-214",
+    s: "Ana mira lo que prometía el intent: el 62 % de los usuarios ya usa los filtros. Se logró, y el intent se cierra. Ese mismo día vence el waiver de accesibilidad, así que INT-219 tiene que estar resuelto. El objetivo es otra cosa: los tickets bajaron de 120 a 91 (−24 %) y la meta es 84. OBJ-3 sigue abierto.",
+    w: [S("intents.INT-214.review", "Logrado: 62 % de usuarios usa filtros", "Outcome"), S("lifecycle.INT-214", "Closed", "Estado"), S("objective.progress", "120 → 91 / semana (−24 % de −30 %)", "Avance"), S("objective.status", "abierto: falta llegar a 84", "Estado")],
+    focus: "INT-214" },
+  { ph: "saber", date: "15 ene 2027", who: "cp", t: "Lo que se sabe más allá del paso a producción",
+    s: "Con historias de usuario, este incidente habría sido un ticket de bug suelto. Aquí quedó ligado a CAP-7, y G3 exigirá REG-1 en todo cambio posterior de esa capability. OBJ-3 registra lo que costaron los dos intents, fallas incluidas. Y el proceso cambió con una hipótesis que se puede medir.",
+    w: [S("capability.memory", "2 intents · 1 incidente medio · escapó de G3 · REG-1 obligatoria · piso medio hasta 1 mar", "Memoria"), S("objective.cost", money(2310000 + 420000 + 380000 + 160000) + " entre los dos intents (agentes con fallas incluidas, más la verificación) + 38 tickets del incidente", "Costo"), S("objective.learning", "LR-5: casos de zona horaria obligatorios en G0", "Aprendizaje")] },
+];
+
+/* ===================== state ===================== */
+function emptyState() {
+  return { objective: {}, capability: {}, intents: {}, contract: {}, plan: {}, ledger: [], evidence: [], waivers: [], guard: [], releases: [], signal: {}, learning: [], lifecycle: {} };
+}
+function setPath(obj, path, v) {
+  const keys = path.split("."); let o = obj;
+  keys.slice(0, -1).forEach(k => { if (typeof o[k] !== "object" || o[k] === null || Array.isArray(o[k])) o[k] = {}; o = o[k]; });
+  o[keys.at(-1)] = v;
+}
+function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function stateAt(i) {
+  const st = emptyState();
+  for (let k = 0; k <= i; k++) STEPS[k].w.forEach(w => {
+    if (w.op === "set") setPath(st, w.path, w.v);
+    else if (w.op === "push") { const a = getPath(st, w.path); a.push(Object.assign({ step: k }, w.v)); }
+  });
+  return st;
+}
+function changedPaths(i) { return STEPS[i].w.filter(w => w.op !== "note").map(w => w.path); }
+
+/* ===================== render ===================== */
+let cur = 0, timer = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const color = v => `var(${v})`;
+
+function field(label, value, hot) {
+  if (value === undefined || value === null || (Array.isArray(value) && !value.length && !hot)) return "";
+  const v = Array.isArray(value) ? (value.length ? value.join(", ") : "—") : value;
+  const mono = typeof v === "string" && v.startsWith("sha256:");
+  return `<div class="f${hot ? " hot" : ""}"><b>${esc(label)}</b><span class="${mono ? "mono" : ""}">${esc(mono ? short(v) : v)}</span></div>`;
+}
+function isHot(changed, path) { return changed.some(p => p === path || p.startsWith(path + ".")); }
+
+function renderTrace(st, changed, i) {
+  const out = [];
+  const o = st.objective;
+  if (o.id) out.push(`<div class="card${STEPS[i].w.some(w => w.path === "objective.id") ? " new" : ""}" style="--c:var(--prod)"><h3><span class="tag" style="--c:var(--prod)">Objetivo</span><span class="id">${o.id}</span></h3>` +
+    [["Objetivo", "title"], ["Métrica", "metric"], ["Línea base", "baseline"], ["Meta", "target"], ["Dueña", "owner"], ["Costo", "cost"], ["Incidentes", "signals"], ["Avance", "progress"], ["Estado", "status"], ["Aprendizaje", "learning"]]
+      .map(([l, k]) => field(l, o[k], isHot(changed, "objective." + k))).join("") + `</div>`);
+  else out.push(`<div class="empty">Todavía no hay nada escrito.</div>`);
+  const c = st.capability;
+  if (c.id) out.push(`<div class="link"></div><div class="card${STEPS[i].w.some(w => w.path === "capability.id") ? " new" : ""}" style="--c:var(--feedback)"><h3><span class="tag" style="--c:var(--feedback)">Capability</span><span class="id">${c.id}</span></h3>` +
+    [["Capability", "title"], ["Objetivo", "objective"], ["Risk floor", "riskFloor"], ["Regression checks", "regressionChecks"], ["Intents", "intents"], ["Signals", "signals"], ["Memoria", "memory"]]
+      .map(([l, k]) => field(l, c[k], isHot(changed, "capability." + k))).join("") + `</div>`);
+  Object.entries(st.intents).forEach(([id, it]) => {
+    const fresh = STEPS[i].w.some(w => w.path === `intents.${id}.id`);
+    const state = st.lifecycle[id];
+    const compact = STEPS[i].focus !== id && !isHot(changed, `intents.${id}`);
+    out.push(`<div class="link"></div><div class="card${fresh ? " new" : ""}${compact ? " compact" : ""}" style="--c:var(--g0)"><h3><span class="tag" style="--c:var(--g0)">Intent</span><span class="id">${id} · r${it.revision}</span>${state ? `<span class="tag" style="--c:${state === "Closed" ? "var(--ok)" : "var(--dim)"}">${state}</span>` : ""}</h3>` +
+      [["Resultado", "outcome"], ["Nace de", "signal"], ["Capability", "capability"], ["Riesgo", "risk"], ["Presupuesto", "budget"], ["Non-goals", "nongoals"], ["Restricciones", "constraints"], ["Contrato", "contract"], ["Gates", "gates"], ["Grants", "grants"], ["Subject", "subject"], ["Outcome", "review"]]
+        .map(([l, k]) => field(l, it[k], isHot(changed, `intents.${id}.${k}`))).join("").replace(/<div class="f(?! hot)/, '<div class="f keep') + `</div>`);
+  });
+  const s = st.signal;
+  if (s.id) out.push(`<div class="link" style="border-color:var(--signal)"></div><div class="card${STEPS[i].w.some(w => w.path === "signal.id") ? " new" : ""}" style="--c:var(--signal)"><h3><span class="tag" style="--c:var(--signal)">Production signal</span><span class="id">${s.id}</span></h3>` +
+    [["Tipo", "kind"], ["Severidad", "severity"], ["Observado", "observed"], ["Subject en prod", "release"], ["Qué pasó", "description"], ["Resuelta a", "resolved"], ["Se escapó de", "escapedPast"], ["Acciones", "actions"]]
+      .map(([l, k]) => field(l, s[k], isHot(changed, "signal." + k))).join("") + `</div>`);
+  $("trace").innerHTML = out.join("");
+}
+
+function actorBox(key) {
+  const a = ACTORS[key], ic = { person: "i-person", agent: "i-agent", system: "i-system" }[a.kind];
+  return `<div class="actor"><svg viewBox="0 0 40 40" style="color:${a.color}"><use href="#${ic}"/></svg><div><b>${esc(a.name)}</b><span>${esc(a.role)}</span></div></div>`;
+}
+const TARGETS = { objective: ["Objetivo", "--prod"], capability: ["Capability", "--feedback"], intents: ["Intent", "--g0"], contract: ["Verification contract", "--g3"], plan: ["Plan", "--g1"], ledger: ["Ledger", "--warn"], evidence: ["Evidence", "--g2"], waivers: ["Waiver", "--warn"], guard: ["Decision log", "--exec"], releases: ["Release log", "--g4"], signal: ["Production signal", "--signal"], learning: ["Learning record", "--feedback"], lifecycle: ["Estado", "--dim"] };
+function writeRow(w) {
+  const root = w.path.split(".")[0], [name, col] = TARGETS[root] || [root, "--dim"];
+  const id = root === "intents" || root === "lifecycle" ? " " + (w.path.split(".")[1]) : "";
+  let val;
+  if (w.op === "note") val = `<em>${esc(w.label)}</em>`;
+  else if (w.op === "push") val = esc(w.show);
+  else if (root === "plan") val = esc(typeof w.v === "object" ? `${w.v.label} · deps: ${w.v.deps.join(", ") || "—"} · ${w.v.scope}` : `${w.path.split(".")[1]}: ${w.v}`);
+  else { const v = Array.isArray(w.v) ? (w.v.join(", ") || "—") : w.v; val = `<em>${esc(w.label)}:</em> ` + (String(v).startsWith("sha256:") ? `<span class="mono">${esc(short(String(v)))}</span>` : esc(v)); }
+  return { key: name + id, head: `${name}${esc(id)}`, col, val };
+}
+function writeGroups(ws) {
+  const groups = [];
+  ws.map(writeRow).forEach(r => { const g = groups.at(-1); if (g && g.key === r.key) g.vals.push(r.val); else groups.push({ ...r, vals: [r.val] }); });
+  return groups.map(g => `<div class="wg" style="--c:var(${g.col})"><span class="tgt"><i></i>${g.head}</span>${g.vals.map(v => `<span class="val">${v}</span>`).join("")}</div>`).join("");
+}
+function lifeBar(st, id) {
+  if (!id || !st.lifecycle[id]) return "";
+  if (st.lifecycle[id] === "Escalated") return `<div class="life"><span class="lbl">${id}</span><span class="now" style="background:var(--fail,#D64545);border-color:var(--fail,#D64545)">Escalated</span><i>·</i><span>espera la decisión de una persona</span></div>`;
+  const now = STATES.indexOf(st.lifecycle[id]);
+  return `<div class="life"><span class="lbl">${id}</span>` + STATES.map((s, k) => `<span class="${k < now ? "past" : k === now ? "now" : ""}">${s}</span>`).join("<i>→</i>") + `</div>`;
+}
+function renderStage(st, i) {
+  const step = STEPS[i], [ph, col] = PHASES[step.ph];
+  let h = `<div class="phase"><span class="tag" style="--c:${color(col)}">${ph}</span><span class="date">${step.date}</span></div><h2>${esc(step.t)}</h2>${actorBox(step.who)}<p class="story">${esc(step.s)}</p>`;
+  h += `<div class="writes"><h4>Qué se escribe en este paso <span style="font-weight:400;color:var(--faint)">(vista simplificada; el formato real está en el bundle)</span></h4>${writeGroups(step.w)}</div>`;
+  if (step.code) h += `<div class="code"><h4>El core evaluator de referencia sobre el bundle</h4><pre>${vcode(step.code)}</pre></div>`;
+  if (step.trace) h += `<div class="why"><h4>La cadena</h4><p><b>${short(SUBJ)}</b> → release <b>v2.14</b> → <b>INT-214</b> → <b>CAP-7</b> Consulta de facturas → <b>OBJ-3</b> Reducir tickets sobre facturas</p></div>`;
+  h += lifeBar(st, step.focus);
+  $("stage").innerHTML = h;
+}
+
+function panel(title, sub, body, hot) { return `<div class="panel${hot ? " hot" : ""}"><h3>${title}<small>${sub || ""}</small></h3>${body}</div>`; }
+function renderOps(st, changed, i) {
+  const out = [];
+  // plan DAG
+  const units = Object.entries(st.plan);
+  if (units.length) {
+    const pos = { W1: [66, 30], W2: [66, 90], W3: [252, 60] };
+    let svg = `<svg viewBox="0 0 330 120" role="img" aria-label="Plan de INT-214">`;
+    units.forEach(([id, u]) => (u.deps || []).forEach(d => { const [x1, y1] = pos[d], [x2, y2] = pos[id]; svg += `<line x1="${x1 + 60}" y1="${y1}" x2="${x2 - 60}" y2="${y2}" stroke="#8A93A6" stroke-width="2"/>`; }));
+    units.forEach(([id, u]) => { const [x, y] = pos[id], done = u.status === "done"; svg += `<rect x="${x - 60}" y="${y - 20}" width="120" height="40" rx="10" fill="${done ? "#2E9B4E" : "#fff"}" stroke="${done ? "#2E9B4E" : "#6B4FD8"}" stroke-width="2"/><text x="${x}" y="${y - 2}" text-anchor="middle" font-size="12" font-weight="700" fill="${done ? "#fff" : "#1B2233"}">${id}</text><text x="${x}" y="${y + 13}" text-anchor="middle" font-size="9.5" fill="${done ? "#E9FBEF" : "#5A6478"}">${esc((u.label || "").split("· ")[1] || "")}</text>`; });
+    svg += `</svg>`;
+    out.push(panel("Plan · INT-214", "grafo, no sprint", `<div class="dag">${svg}</div>`, isHot(changed, "plan")));
+  }
+  // ledger
+  if (st.ledger.length) {
+    const spent214 = st.ledger.filter(l => !l.wu.startsWith("INT-220")).reduce((s, l) => s + l.cost, 0);
+    const total = st.ledger.reduce((s, l) => s + l.cost, 0), failed = st.ledger.filter(l => l.out !== "succeeded").reduce((s, l) => s + l.cost, 0);
+    const rows = st.ledger.map(l => `<tr class="${l.step === i ? "hot" : ""}"><td>${l.wu}</td><td>${l.n}</td><td>${money(l.cost)}</td><td class="${l.out === "succeeded" ? "allow" : "deny"}">${l.out}</td></tr>`).join("");
+    out.push(panel("Ledger", `${money(total)} · ${money(failed)} en fallas`, `<div class="budget" title="INT-214, trabajo: ${money(spent214)} de $4.50: el límite de $5.00 menos los $0.50 que el control plane reservó al abrir para la verificación"><div style="width:${Math.min(100, spent214 / 4.5e6 * 100)}%"></div></div><div style="font-size:11.5px;color:var(--faint);margin-bottom:6px">INT-214, trabajo: ${money(spent214)} de $4.50 disponibles ($0.50 reservados para verificación; costó $0.42)</div><table><tr><th>Work unit</th><th>#</th><th>Costo</th><th>Resultado</th></tr>${rows}</table>`, isHot(changed, "ledger")));
+  }
+  // evidence
+  if (st.evidence.length || st.waivers.length) {
+    const gc = { G0: "--g0", G1: "--g1", G2: "--g2", G3: "--g3", "X-accessibility": "--g2" };
+    const chips = st.evidence.map(e => `<span class="chip ${e.verdict}${e.step === i ? " hot" : ""}" style="--c:var(${gc[e.gate]})" title="${e.by}${e.checks ? " · checks: " + e.checks : ""}">${e.gate} · ${e.intent} r${e.rev} · ${e.verdict}</span>`).join("");
+    const stale = cur >= 4 ? `<div style="font-size:11.5px;color:var(--faint);margin-top:6px">G0 de r1: vencida al pasar a r2.</div>` : "";
+    const wv = st.waivers.map(w => `<div style="font-size:12px;margin-top:6px"><span class="chip" style="--c:var(--warn)">waiver</span> ${w.gate} · ${w.by} · vence ${w.until}</div>`).join("");
+    out.push(panel("Evidence", "atada a revisión y digest", `<div class="chips">${chips}</div>${stale}${wv}`, isHot(changed, "evidence") || isHot(changed, "waivers")));
+  }
+  // guardrails
+  if (st.guard.length) out.push(panel("Decision log", "lo que decidieron los guardrails", `<div class="log">${st.guard.map(g => `<div class="${g.step === i ? "hot" : ""}"><span class="${g.k === "deny" ? "deny" : g.k === "allow" ? "allow" : ""}">${g.k === "deny" ? "DENY" : g.k === "allow" ? "allow" : "info"}</span> · ${esc(g.t)}</div>`).join("")}</div>`, isHot(changed, "guard")));
+  // releases
+  if (st.releases.length) out.push(panel("Release log", "digest → intents", `<div class="log">${st.releases.map(r => `<div class="${r.step === i ? "hot" : ""}"><b>${r.v}</b> · <span class="mono">${short(r.subj)}</span> → ${r.intents.join(", ")}</div>`).join("")}</div>`, isHot(changed, "releases")));
+  // contract
+  const ck = Object.entries(st.contract);
+  if (ck.length) out.push(panel("Hidden checks", "las guarda quien no produjo", `<div class="log">${ck.map(([k, v]) => `<div class="${isHot(changed, "contract." + k) ? "hot" : ""}"><b class="${k.startsWith("REG") ? "deny" : ""}">${k}</b> · ${esc(v)}</div>`).join("")}</div>`, isHot(changed, "contract")));
+  // learning
+  if (st.learning.length) out.push(panel("Learning review", "cambia el proceso con evidencia", `<div class="log">${st.learning.map(l => `<div class="${l.step === i ? "hot" : ""}">${esc(STEPS[l.step].w.find(w => w.v && w.v.id === l.id).show)}</div>`).join("")}</div>`, isHot(changed, "learning")));
+  if (!out.length) out.push(`<div class="empty">Aquí van a aparecer el plan, el ledger, la evidencia, los guardrails y el release log.</div>`);
+  $("ops").innerHTML = out.join("");
+}
+
+function render() {
+  const st = stateAt(cur), changed = changedPaths(cur);
+  renderTrace(st, changed, cur); renderStage(st, cur); renderOps(st, changed, cur);
+  $("count").textContent = `Paso ${cur + 1} de ${STEPS.length}`;
+  TICKS.forEach(b => { const k = +b.dataset.k; b.className = k < cur ? "done" : k === cur ? "now" : ""; if (k === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  [...$("rail").children].forEach(seg => seg.classList.toggle("on", !!seg.querySelector(".now")));
+  history.replaceState(null, "", "#" + (cur + 1));
+  document.querySelectorAll(".grid>.col").forEach(col => { const h = col.querySelector(".hot,.card.new"); if (h) h.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+}
+function go(i) { cur = Math.max(0, Math.min(STEPS.length - 1, i)); render(); }
+const PLAY_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>`;
+const PAUSE_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>`;
+function stop() { clearInterval(timer); timer = null; $("play").innerHTML = PLAY_ICON + "Play"; }
+function play() {
+  if (timer) return stop();
+  if (cur === STEPS.length - 1) go(0);
+  $("play").innerHTML = PAUSE_ICON + "Pausa";
+  timer = setInterval(() => { if (cur >= STEPS.length - 1) return stop(); go(cur + 1); }, +$("speed").value);
+}
+// the rail: one segment per run of steps in the same phase, named, with a tick per step
+const CHAPTER = { producto: "Intent", g0: "Intent", contrato: "Intent", g1: "Plan · G1", exec: "Ejecución", g2: "G2 · G3", g3: "G2 · G3", g4: "Release", prod: "Producción", feedback: "Feedback", repair: "Reparación", outcome: "Outcome", saber: "Outcome" };
+const CH_COLOR = { "Intent": "--g0", "Plan · G1": "--g1", "Ejecución": "--exec", "G2 · G3": "--g2", "Release": "--g4", "Producción": "--signal", "Feedback": "--feedback", "Reparación": "--exec", "Outcome": "--outcome" };
+const SEGS = [];
+STEPS.forEach((s, k) => { const ch = CHAPTER[s.ph], last = SEGS.at(-1); if (last && last.ch === ch) last.steps.push(k); else SEGS.push({ ch, steps: [k] }); });
+$("rail").innerHTML = SEGS.map(g => `<div class="seg" style="--n:${g.steps.length};--c:${color(CH_COLOR[g.ch])}"><span class="nm">${esc(g.ch)}</span><span class="ticks">` +
+  g.steps.map(k => `<button data-k="${k}" style="--c:${color(PHASES[STEPS[k].ph][1])}" title="${k + 1}. ${esc(STEPS[k].t)}" aria-label="Paso ${k + 1}: ${esc(STEPS[k].t)}"></button>`).join("") + `</span></div>`).join("");
+const TICKS = [...$("rail").querySelectorAll("button")];
+TICKS.forEach(b => b.onclick = () => { stop(); go(+b.dataset.k); });
+stop();
+$("play").onclick = play;
+$("next").onclick = () => { stop(); go(cur + 1); };
+$("prev").onclick = () => { stop(); go(cur - 1); };
+$("first").onclick = () => { stop(); go(0); };
+$("last").onclick = () => { stop(); go(STEPS.length - 1); };
+$("view").onclick = () => {
+  const simple = $("grid").classList.toggle("simple");
+  $("view").textContent = simple ? "Ver operación" : "Vista simple";
+  $("view").setAttribute("aria-pressed", !simple);
+};
+$("speed").onchange = () => { if (timer) { stop(); play(); } };
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("button, select, a, input, [role=button]") && (e.key === " " || e.key === "Enter")) return;
+  if (e.key === "ArrowRight") { stop(); go(cur + 1); }
+  else if (e.key === "ArrowLeft") { stop(); go(cur - 1); }
+  else if (e.key === " ") { e.preventDefault(); play(); }
+});
+const start = parseInt(location.hash.slice(1), 10);
+go(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>

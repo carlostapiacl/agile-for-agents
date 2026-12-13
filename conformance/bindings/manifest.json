@@ -1,0 +1,29 @@
+[
+ {
+  "id": "intoto.high-risk",
+  "binding": "in-toto",
+  "input": "spec/examples/high-risk.json",
+  "expected": "high-risk.intoto.json"
+ },
+ {
+  "id": "intoto.low-risk",
+  "binding": "in-toto",
+  "input": "spec/examples/low-risk.json",
+  "expected": "low-risk.intoto.json"
+ },
+ {
+  "id": "intoto.medium-risk-waiver",
+  "binding": "in-toto",
+  "input": "spec/examples/medium-risk-waiver.json",
+  "expected": "medium-risk-waiver.intoto.json"
+ },
+ {
+  "id": "otel.runtime-log-medium",
+  "binding": "opentelemetry",
+  "input": "spec/examples/runtime-log-medium.jsonl",
+  "parameters": {
+   "intentId": "INT-214"
+  },
+  "expected": "runtime-log-medium.otlp.json"
+ }
+]

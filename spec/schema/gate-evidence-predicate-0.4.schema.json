@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:afa:predicate:gate-evidence:0.4",
+  "title": "AFA gate evidence predicate for in-toto Statement v1, version 0.4",
+  "description": "The predicate of an in-toto Statement whose predicateType is urn:afa:predicate:gate-evidence:0.4: the bundle's gate evidence record without `subject`, which moves to the Statement's subject (spec/bindings/IN-TOTO.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate",
+    "intentId",
+    "revision",
+    "evaluator",
+    "verdict",
+    "reference",
+    "digest",
+    "checks",
+    "suite",
+    "policy",
+    "producedAt"
+  ],
+  "properties": {
+    "gate": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/gateId"
+    },
+    "intentId": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/id"
+    },
+    "revision": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/positive"
+    },
+    "evaluator": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/principal"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reference": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/uri"
+    },
+    "digest": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/digest"
+    },
+    "checks": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids"
+    },
+    "suite": {
+      "oneOf": [
+        {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The hidden suite a G3 run used; null on every other gate"
+    },
+    "policy": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/id"
+    },
+    "producedAt": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/time"
+    },
+    "unstable": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids",
+      "description": "Checks that both passed and failed on the subject; a gate cannot pass with any (AEP 0012). Absent means none"
+    },
+    "baseRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "failed",
+        "passed"
+      ],
+      "properties": {
+        "base": {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/digest"
+        },
+        "failed": {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids"
+        },
+        "passed": {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids"
+        }
+      },
+      "description": "G0 only: the hidden checks run on the base the work starts from (AEP 0012)"
+    },
+    "findings": {
+      "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids",
+      "description": "G3 only: exploratory checks outside the committed contract that failed on the subject; they can deny, never accept (AEP 0012)"
+    }
+  }
+}
