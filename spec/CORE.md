@@ -62,7 +62,8 @@ Money is integer micro-USD. Gate ids are the core gates `G0` to `G3` or custom g
 increments on every change to the record. `checks` lists the ids of the checks an evaluator ran (may
 be empty). `suite` is the digest of the hidden suite a G3 run used, and null on every other gate.
 A work unit's `inputs` and `outputs` are artifact ids: an input that another unit outputs ties the two
-units together; an input nobody outputs comes from outside the plan. The work unit's `evaluator`
+units together; an input nobody outputs comes from outside the plan. The control plane hands a unit its
+inputs: a grant is needed only for what the unit fetches itself (AEP 0017). The work unit's `evaluator`
 checks its output before dependents start.
 
 Times are `YYYY-MM-DDTHH:MM:SSZ`: ASCII digits, UTC, whole seconds, a valid calendar date, and

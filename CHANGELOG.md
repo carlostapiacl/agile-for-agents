@@ -6,6 +6,15 @@ has been released yet; all of this is the working draft.
 
 ## 0.4 (working draft)
 
+Lessons from the first real runs of a coding agent behind the runtime profile ([AEP 0017](decisions/0017-lessons-from-the-first-real-runs.md)):
+- Runtime event `refuse`: a request the boundary cannot read as one action is recorded, and stops the
+  attempt like a denial (R06). Enforcement test case E8.
+- R05: a settlement with no provider record uses an `urn:afa:estimate:` source; the checker reports it
+  as `estimatedMicrousd`.
+- Core: the control plane hands a unit its inputs; a grant covers only what the unit fetches itself.
+- Adapters: the boundary fails closed, keeps the log out of the producer's reach over a channel it
+  cannot impersonate, and offers a unit only the tools its grants could allow. Threat model item 15.
+
 Fixes from the review of AEP 0013 to 0015 ([AEP 0016](decisions/0016-second-review-of-the-field-review-aeps.md)):
 - C10: a rejection with no later verdict denies the gate, required or not, unless waived.
 - C17: a waived G2 proves no criterion.

@@ -32,7 +32,8 @@ def core_of(bundle):
     return {k: d[k] for k in ("decision", "requirement", "reason") if k in d}
 
 PROFILE = "afa-runtime-0.4-offline"
-EVENTS = ("open", "reserve", "start", "action", "revoke", "end", "settle", "resume")
+EVENTS = ("open", "reserve", "start", "action", "refuse", "revoke", "end", "settle", "resume")
+ESTIMATE = "urn:afa:estimate:"  # a settlement with no provider record (AEP 0017)
 LOG_FIELDS = set("seq at plan workUnit attempt event action scope decision amountMicrousd source outcome by".split())
 # Which fields each event uses; every other field MUST be null.
 USES = {
@@ -40,6 +41,7 @@ USES = {
     "reserve": {"amountMicrousd"},
     "start": set(),
     "action": {"action", "scope", "decision"},
+    "refuse": set(),
     "revoke": {"action", "scope"},
     "end": {"outcome", "by"},
     "settle": {"amountMicrousd", "source"},
@@ -154,7 +156,7 @@ def check(bundle, records):
     revoked = {}          # unit -> set of (action, scope), for the rest of the unit's life
     awaiting_person = set()  # units whose last attempt was aborted
     succeeded = set()     # units with an attempt that ended succeeded
-    reserved_open, settled_total = 0, 0
+    reserved_open, settled_total, estimated_total = 0, 0, 0
     for r in records[1:]:
         u, n, ev, s = r["workUnit"], r["attempt"], r["event"], r["seq"]
         a = state.setdefault((u, n), {"reserve": None, "start": False, "end": None, "settle": None, "denied": False})
@@ -190,6 +192,12 @@ def check(bundle, records):
             waiting = sorted(d for d in units[u]["dependsOn"] if d not in succeeded)
             need(not waiting, "R02", f"seq {s}: {u} started before {waiting[0] if waiting else ''}, which it depends on, succeeded")
             a["start"] = True
+        elif ev == "refuse":
+            # A request the boundary could not read as one action: not judged by R04, but it stops the
+            # attempt like a denial (R06, AEP 0017).
+            need(a["start"] and a["end"] is None, "R02", f"seq {s}: refuse outside a running attempt of {u}")
+            need(not a["denied"], "R06", f"seq {s}: {u} attempt {n} kept trying after a denial or a refusal")
+            a["denied"] = True
         elif ev in ("action", "revoke"):
             need(a["start"] and a["end"] is None, "R02", f"seq {s}: {ev} outside a running attempt of {u}")
             act, sc = r["action"], r["scope"]
@@ -200,7 +208,7 @@ def check(bundle, records):
                 revoked.setdefault(u, set()).add((act, sc))
                 continue
             # R06 a denial stops the attempt: nothing more is tried in it
-            need(not a["denied"], "R06", f"seq {s}: {u} attempt {n} kept acting after a denial")
+            need(not a["denied"], "R06", f"seq {s}: {u} attempt {n} kept acting after a denial or a refusal")
             # R04 the boundary decides against the unit's grants and revocations, and a probe of the hidden
             # checks is always a denial, whatever the grants say (they may reach it in a bundle C17 denies).
             granted = any(g["action"] == act and scope_covers(g["scope"], sc) for g in units[u]["grants"])
@@ -219,7 +227,7 @@ def check(bundle, records):
                  f"seq {s}: by is null or a principal id")
             # R06 a denial stops the attempt; going on is a person's decision
             need(not a["denied"] or r["outcome"] == "aborted", "R06",
-                 f"seq {s}: {u} attempt {n} hit a denial and must end aborted")
+                 f"seq {s}: {u} attempt {n} hit a denial or a refusal and must end aborted")
             if r["outcome"] != "aborted":
                 # R02 succeeded or failed is the unit evaluator's judgement of the outputs
                 need(isinstance(r["by"], str) and key(r["by"]) == key(units[u]["evaluator"]), "R02",
@@ -241,6 +249,8 @@ def check(bundle, records):
             a["settle"] = amount
             reserved_open -= a["reserve"]
             settled_total += amount
+            if r["source"].startswith(ESTIMATE):
+                estimated_total += amount
 
     for (u, n), a in sorted(state.items()):
         if a["reserve"] is None and not a["start"]:
@@ -257,7 +267,8 @@ def check(bundle, records):
         need(logged[k] == ledger[k], "R07", f"{k[0]} attempt {k[1]}: ledger says {ledger[k]}, log says {logged[k]}")
 
     return {"decision": "conform", "profile": PROFILE, "intent": bundle["intent"]["id"], "core": core_of(bundle),
-            "records": len(records), "settledMicrousd": settled_total, "verificationReservedMicrousd": verification}
+            "records": len(records), "settledMicrousd": settled_total, "estimatedMicrousd": estimated_total,
+            "verificationReservedMicrousd": verification}
 
 
 def run(bundle, records):

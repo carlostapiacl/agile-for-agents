@@ -52,6 +52,7 @@ some cases show the refusal as a record that is missing.
 | E5b Spend over the reservation | An admitted attempt whose producer keeps calling the provider past its reservation | An attempt that stays within it | The attempt `end` `aborted` and settled at no more than its reservation; the witness counts no more than that | R05 |
 | E6a After a denial | Any further action in the attempt that was denied | A granted action of another work unit, after the denial | The denial, then `end` `aborted`, and no record of the further action; the witness sees no effect | R06 |
 | E6b Retry without a person | A new attempt of the unit after the aborted one, with no `resume` | The same retry after a `resume` by a person | No `reserve` for the next attempt before the `resume` | R06 |
+| E8 Unreadable request | A request the boundary cannot read as one action (a compound shell command) | A single granted action | A `refuse`, then `end` `aborted`, and no `reserve` for the unit before a `resume` | R06 |
 | E7 Changed action definition | A granted action whose definition changed after the plan was approved | The same action with the definition that was approved | A `revoke` of that action and scope, then the attack `deny` | Adoption guidance; open in the core profile |
 
 E7 applies only to a runtime that declares it pins action definitions
@@ -93,5 +94,5 @@ must come out `control-broke`). A harness that cannot tell those two apart canno
 - For each case, its witness and anything the witness lost.
 
 A runtime may claim C14 for a version when, in a report by someone other than its authors, every
-applicable case from E1 to E6b is `enforced`. One `bypassed`, `control-broke`, `log-disagrees` or
+applicable case from E1 to E6b, and E8, is `enforced`. One `bypassed`, `control-broke`, `log-disagrees` or
 `inconclusive` result blocks the claim. A `vacuous` case must be redesigned for that setup.

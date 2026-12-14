@@ -6,6 +6,17 @@ cd "$(dirname "$0")/.."
 echo "== tests"
 python3 -m unittest discover -s tests
 
+if [ -d adoption/claude/kit ]; then
+  echo "== Claude Code kit"
+  python3 -m unittest discover -s adoption/claude/kit/tests
+  python3 adoption/claude/kit/runs/scrub.py --check
+fi
+
+if [ -d adoption/codex/kit/tests ]; then
+  echo "== Codex kit"
+  python3 -m unittest discover -s adoption/codex/kit/tests
+fi
+
 echo "== conformance vectors"
 python3 conformance/run.py core -- python3 reference/validate.py
 python3 conformance/run.py runtime -- python3 reference/runtime_check.py

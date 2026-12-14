@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agile for Agents · the process</title>
+<title>Agile for Agents (AFA): a method and specification for accepting work done by AI agents</title>
+<meta name="description" content="An open method and specification for deciding which work done by AI agents to accept: gates with evidence, permissions on every action, and an enforcement test run on Claude Code and Codex.">
+<link rel="canonical" href="https://carlostapiacl.github.io/agile-for-agents/">
+<link rel="alternate" hreflang="es" href="https://carlostapiacl.github.io/agile-for-agents/es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agile for Agents (AFA)">
+<meta property="og:description" content="An open method and specification for deciding which work done by AI agents to accept: gates with evidence, permissions on every action, and an enforcement test run on Claude Code and Codex.">
+<meta property="og:url" content="https://carlostapiacl.github.io/agile-for-agents/">
+<meta property="og:image" content="https://carlostapiacl.github.io/agile-for-agents/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#F4F6FA; --ink:#1B2233; --dim:#5A6478; --faint:#667085; --line:#D6DBE6; --card:#FFFFFF;
@@ -123,6 +134,23 @@ table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var
 .anti div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
 .anti b{color:var(--fail)}
 .anti em{font-style:normal;color:var(--ok);font-weight:600}
+.intro{max-width:1440px;margin:0 auto 18px;padding:0 4px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:baseline}
+.intro p{margin:0;max-width:72ch;color:var(--dim);font-size:16px}
+.intro p b{color:var(--ink);font-weight:600}
+.paths{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:14px}
+.paths a{text-decoration:none}
+.paths a:hover{text-decoration:underline}
+.scroll-hint{display:none;align-items:center;gap:8px;margin:0;padding:10px 18px 0;font-size:13px;color:var(--faint)}
+.scroll-hint svg{width:16px;height:16px;flex:none}
+@media (max-width:1100px){.scroll-hint{display:flex}}
+.scroll-hint[hidden]{display:none}
+.matrix.evidence th[scope=row]{white-space:normal;width:30%}
+@media (max-width:700px){
+  .matrix.evidence thead{display:none}
+  .matrix.evidence tr,.matrix.evidence th,.matrix.evidence td{display:block;width:auto}
+  .matrix.evidence th[scope=row]{width:auto;border-bottom:0;padding-bottom:2px}
+}
+.evidence-note{color:var(--faint);font-size:14px;margin:12px 0 0;max-width:90ch}
 footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-size:13px}
 #ah path,#ahd path{fill:var(--arrow)}
 .top-tools{display:inline-flex;gap:8px;align-items:center}
@@ -158,8 +186,17 @@ document.documentElement.setAttribute("data-theme",t)})();
 </header>
 
 <main>
+<div class="intro">
+  <p><b>AFA is an open method and specification for deciding which work done by AI agents to accept.</b> A person sets the intent and how it will be verified. Agents plan and produce within the approved permissions and budget, and every gate leaves evidence anyone can check without taking the agent's word for it.</p>
+  <nav class="paths" aria-label="Where to go next">
+    <a href="#evidencia">What has been measured</a>
+    <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/README.md">Read the specification</a>
+    <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ADAPTERS.md">Implement it on a runtime</a>
+  </nav>
+</div>
 <div class="stage">
-<div class="scroll">
+<p class="scroll-hint" id="scroll-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe the diagram to see the whole flow</p>
+<div class="scroll" id="map-scroll">
 <svg id="map" viewBox="0 0 1560 640" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">AFA swimlane diagram</title>
 <desc id="map-desc">An intent moves left to right through five gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), production and outcome review. Each gate appears in the lane of its decision-maker, whether a person, an agent or the system. The risk tier determines who decides. The objective and the capability that receives production signals are shown above, and the records created at each stage are shown below.</desc>
@@ -203,6 +240,22 @@ document.documentElement.setAttribute("data-theme",t)})();
 <div class="example" id="example" aria-live="polite"></div>
 </div>
 
+<section aria-labelledby="ev-h" id="evidencia">
+  <h2 id="ev-h">What has been measured</h2>
+  <p class="lead">Each row comes from a recorded run. The authors ran the enforcement test and the whole flow, so they do not yet count as a C14 claim, which needs a run by someone else.</p>
+  <div class="tablewrap"><table class="matrix evidence">
+    <thead><tr><th>Measurement</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Enforcement test on Claude Code and on Codex</th><td>E1, E2, E3, E4, E5a, E6a, E6b and E8 <b>enforced</b> on both runtimes, 29 runs on each, by the same test. E5b is inconclusive on a subscription, which has no provider spend record, and E7 does not apply (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>).</td></tr>
+    <tr><th scope="row">Whole flow on a <a href="https://github.com/carlostapiacl/afa-claude-code-demo">demo repository</a></th><td>G0 and G1 approved on GitHub, the agents' work behind the boundary, G2 and G3 on GitHub Actions with provenance attestations, and the bundle assembled from that evidence. With Claude Code, <b>deny C10</b>: the G3 reviewer found a defect the hidden checks had let through. With Codex, <b>accept</b> on the third revision of the plan; the first two stopped because the plan was missing a read grant.</td></tr>
+    <tr><th scope="row">Conformance vectors</th><td>A second implementation, written from the specification alone, runs them (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">vectors</a>).</td></tr>
+    <tr><th scope="row">Rules in shadow mode</th><td>Applied read-only to 895 tasks an agent team had already accepted: they show what is missing from the records.</td></tr>
+    <tr><th scope="row">Whether the method works better than others</th><td>Not measured. It needs a controlled experiment.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="evidence-note">What these runs taught is in proposals <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0017-lessons-from-the-first-real-runs.md">0017</a> and <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md">0018</a>. The reports of each run are kept in the research repository.</p>
+</section>
+
 <section aria-labelledby="det-h">
   <h2 id="det-h">In detail</h2>
   <p class="lead">Select any part of the diagram to open it. The same details are grouped by topic here.</p>
@@ -238,7 +291,7 @@ document.documentElement.setAttribute("data-theme",t)})();
       <tr><th scope="row">Evidence and waivers</th><td><a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/IN-TOTO.md">in-toto Statement v1</a> in a DSSE envelope</td><td>I01–I05</td></tr>
       <tr><th scope="row">Instructions for each role</th><td>A section of <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/AAIF.md">AGENTS.md</a> per work unit. Agent Skills for the planner, producer and verifier</td><td>A01–A02, S01–S02</td></tr>
       <tr><th scope="row">Producer tools</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: these tools keep hidden checks private</td></tr>
-      <tr><th scope="row">Enforcement test</th><td>Cases with an attack and a control, a baseline without enforcement and a witness outside the runtime (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>)</td><td>E1–E7 for C14: defined and awaiting execution</td></tr>
+      <tr><th scope="row">Enforcement test</th><td>Cases with an attack and a control, a baseline without enforcement and a witness outside the runtime (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>)</td><td>E1–E8 for C14: run by the authors on Claude Code and Codex (<a href="#evidencia">what has been measured</a>)</td></tr>
       <tr><th scope="row">Delegation between agents</th><td>A2A 1.0.0, informative mapping</td><td>—</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +367,7 @@ const NODES = {
     ["What they enforce", ["Authority and scope of each grant", "Budget and rate limits", "Sandbox boundaries: files, network and processes"]],
     ["How guardrails differ from gates", "Guardrails enforce limits on individual actions. They produce a decision log that later gates use as evidence."],
     ["On a violation", "The action is denied and the attempt ends. A retry requires an explicit decision from a person."],
-    ["How it is tested", "The enforcement test pairs an action the runtime must deny with one it must allow. A witness the runtime cannot write to observes them. The protocol is defined and has yet to be run against a runtime."],
+    ["How it is tested", "The enforcement test pairs an action the runtime must deny with one it must allow. A witness the runtime cannot write to observes them. The authors ran it on Claude Code and on Codex, and every applicable attack was denied."],
     ["Rule", "A rule that is not enforced at the moment of action is a suggestion. A context file that says ‘Do not touch production’ makes a request. An enforced boundary blocks the action."]] },
   g2: { t: "G2 · Verified", s: "Executing → Verified", c: "g2", gate: "G2", b: [
     ["Question", "Does the exact subject pass all deterministic checks?"],
@@ -873,6 +926,14 @@ document.getElementById("anti").innerHTML = ANTI.map(([a, b, c]) => `<div><b>${a
 document.querySelectorAll(".seg button[data-risk]").forEach(b => b.onclick = () => { risk = b.dataset.risk; render(); });
 
 render();
+(function () {  // the scroll hint: only while the diagram overflows and nobody has moved it yet
+  const box = document.getElementById("map-scroll"), hint = document.getElementById("scroll-hint");
+  const fits = () => box.scrollWidth <= box.clientWidth + 4;
+  const check = () => { hint.hidden = fits() || box.scrollLeft > 24; };
+  box.addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", check);
+  check();
+})();
 </script>
 <script>
 document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {

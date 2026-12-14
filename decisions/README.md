@@ -47,3 +47,5 @@ for review. Number and title stay for life; a later change is a new proposal tha
 | [0014](0014-human-decisions-during-the-work.md) | A record of human decisions during the work | Accepted (2026-12-12) |
 | [0015](0015-criteria-trace.md) | A trace from each acceptance criterion to the checks that prove it | Accepted (2026-12-12) |
 | [0016](0016-second-review-of-the-field-review-aeps.md) | Fixes from the review of AEP 0013 to 0015 | Accepted (2026-12-12) |
+| [0017](0017-lessons-from-the-first-real-runs.md) | Lessons from the first real runs: refused requests, estimated costs, inputs, the boundary | Accepted (2026-12-13) |
+| [0018](0018-lessons-from-the-enforcement-test-and-the-first-flow.md) | Lessons from the first enforcement test and the first whole flow | Draft (2026-12-14) |

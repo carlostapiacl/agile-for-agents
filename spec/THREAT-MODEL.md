@@ -110,6 +110,11 @@ Still open, not covered by any test and not claimed to pass:
 14. A criterion reworded under the same intent revision. G2 and G3 evidence binds the revision
     number, not the intent digest, so it survives a reworded criterion when G0 and G1 are decided
     again; only the gate order, with trusted times, shows it ([AEP 0016](../decisions/0016-second-review-of-the-field-review-aeps.md)).
+15. A boundary the producer can talk around. A hook inside the producer's sandbox that writes the log,
+    or that asks a decision service over a channel the producer can replace, lets the producer write or
+    forge decisions; a hook that fails open lets calls through when it breaks. The profile checks the
+    log, not how it was written ([adapters](ADAPTERS.md#the-boundary-in-practice),
+    [AEP 0017](../decisions/0017-lessons-from-the-first-real-runs.md)).
 
 ## Rules for implementers
 

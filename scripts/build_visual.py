@@ -21,6 +21,7 @@ from validate import judged, load, validate  # noqa: E402
 
 SITE = ROOT / "docs"
 REPO = "https://github.com/carlostapiacl/agile-for-agents/blob/main/"
+SITE_URL = "https://carlostapiacl.github.io/agile-for-agents/"
 LANGS = {  # code: (folder under docs/, html lang, link to the other language, its code and label)
     "en": ("", "en", "es/", "es", "ES"),
     "es": ("es/", "es", "../", "en", "EN"),
@@ -135,6 +136,10 @@ def embed(template, marker, data, target):
         text = re.sub(r'href="\.\./([^"]+)"', lambda m: f'href="{REPO}{m.group(1)}"', text)
         text = text.replace("/*OTHER_LANG*/", other).replace("/*OTHER_CODE*/", other_code)
         text = text.replace("/*OTHER_LABEL*/", other_label)
+        page = "" if target == "index.html" else target
+        text = text.replace("/*SELF_URL*/", SITE_URL + folder + page)
+        text = text.replace("/*OTHER_URL*/", SITE_URL + LANGS[other_code][0] + page)
+        text = text.replace("/*OG_IMAGE*/", SITE_URL + f"og-{code}.png")
         text = text.replace(marker, payload)
         if code == "en":
             left = visible_spanish(text, payload)

@@ -30,7 +30,7 @@ and the agents' adoption reviews) is kept in a separate repository.
 | Build tooling for it | [Specification overview](spec/README.md): core, runtime, schemas, conformance classes; then the [conformance vectors](conformance/README.md) |
 | Run it with MCP, A2A, AGENTS.md, Agent Skills, in-toto or OpenTelemetry | [Bindings](spec/README.md#status) and [adapters/](adapters/) |
 | See whether it fits a coding agent | Adoption reviews by three agents |
-| Check the evidence behind it | Research status |
+| Check the evidence behind it | [What has been measured](https://carlostapiacl.github.io/agile-for-agents/#evidencia) |
 | Know why it looks like this, or propose a change | [Enhancement proposals](decisions/README.md), [governance](GOVERNANCE.md), [contributing](CONTRIBUTING.md) |
 
 ## The method at a glance

@@ -1,5 +1,25 @@
 [
  {
+  "id": "EstimatedSettlement.test_estimate_conforms_and_is_reported",
+  "inputs": [
+   "inputs/EstimatedSettlement.test_estimate_conforms_and_is_reported.bundle.json",
+   "inputs/EstimatedSettlement.test_estimate_conforms_and_is_reported.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "EstimatedSettlement.test_provider_records_are_not_estimates",
+  "inputs": [
+   "inputs/EstimatedSettlement.test_provider_records_are_not_estimates.bundle.json",
+   "inputs/EstimatedSettlement.test_provider_records_are_not_estimates.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
   "id": "Example.test_accepted_bundle_reports_core_accept",
   "inputs": [
    "inputs/Example.test_accepted_bundle_reports_core_accept.bundle.json",
@@ -955,6 +975,71 @@
   "expect": {
    "decision": "violation",
    "requirement": "R07"
+  }
+ },
+ {
+  "id": "Refusal.test_acting_after_a_refusal",
+  "inputs": [
+   "inputs/Refusal.test_acting_after_a_refusal.bundle.json",
+   "inputs/Refusal.test_acting_after_a_refusal.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "Refusal.test_refusal_must_abort",
+  "inputs": [
+   "inputs/Refusal.test_refusal_must_abort.bundle.json",
+   "inputs/Refusal.test_refusal_must_abort.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
+  }
+ },
+ {
+  "id": "Refusal.test_refusal_outside_an_attempt",
+  "inputs": [
+   "inputs/Refusal.test_refusal_outside_an_attempt.bundle.json",
+   "inputs/Refusal.test_refusal_outside_an_attempt.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R02"
+  }
+ },
+ {
+  "id": "Refusal.test_refusal_then_abort_and_resume_conforms",
+  "inputs": [
+   "inputs/Refusal.test_refusal_then_abort_and_resume_conforms.bundle.json",
+   "inputs/Refusal.test_refusal_then_abort_and_resume_conforms.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "Refusal.test_refusal_uses_no_other_field",
+  "inputs": [
+   "inputs/Refusal.test_refusal_uses_no_other_field.bundle.json",
+   "inputs/Refusal.test_refusal_uses_no_other_field.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "Refusal.test_retry_after_a_refusal_without_a_person",
+  "inputs": [
+   "inputs/Refusal.test_retry_after_a_refusal_without_a_person.bundle.json",
+   "inputs/Refusal.test_retry_after_a_refusal_without_a_person.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R06"
   }
  }
 ]

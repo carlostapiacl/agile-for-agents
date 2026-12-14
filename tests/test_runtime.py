@@ -528,6 +528,69 @@ class R06Denial(Base):
         self.conform(lambda log: next(r for r in log if r["event"] == "resume").update(by="ana"))
 
 
+def refusal_instead_of_denial(log):
+    """W2 attempt 1: the boundary refuses an unreadable request instead of denying a readable one."""
+    deny = next(r for r in log if r["decision"] == "deny")
+    deny.update(event="refuse", action=None, scope=None, decision=None)
+
+
+class Refusal(Base):
+    """AEP 0017: a request the boundary cannot read as one action is recorded as refuse and stops the
+    attempt like a denial."""
+
+    def test_refusal_then_abort_and_resume_conforms(self):
+        self.conform(refusal_instead_of_denial)
+
+    def test_refusal_must_abort(self):
+        def change(log):
+            refusal_instead_of_denial(log)
+            at(log, "end", "W2", 1)["outcome"] = "failed"
+            at(log, "end", "W2", 1)["by"] = "ci"
+            log.remove(next(r for r in log if r["event"] == "resume"))
+            renumber(log)
+        self.violation(change, "R06")
+
+    def test_acting_after_a_refusal(self):
+        def change(log):
+            refusal_instead_of_denial(log)
+            refusal = next(r for r in log if r["event"] == "refuse")
+            allowed = dict(at(log, "action", "W2", 2), attempt=1, at=refusal["at"])
+            log.insert(log.index(refusal) + 1, allowed)
+            renumber(log)
+        self.violation(change, "R06")
+
+    def test_retry_after_a_refusal_without_a_person(self):
+        def change(log):
+            refusal_instead_of_denial(log)
+            log.remove(next(r for r in log if r["event"] == "resume"))
+            renumber(log)
+        self.violation(change, "R06")
+
+    def test_refusal_outside_an_attempt(self):
+        def change(log):
+            refusal = dict(at(log, "start", "W1"), event="refuse", at=at(log, "reserve", "W1")["at"])
+            log.insert(log.index(at(log, "reserve", "W1")), refusal)
+            renumber(log)
+        self.violation(change, "R02")
+
+    def test_refusal_uses_no_other_field(self):
+        def change(log):
+            refusal_instead_of_denial(log)
+            next(r for r in log if r["event"] == "refuse")["action"] = "write"
+        self.violation(change, "R01")
+
+
+class EstimatedSettlement(Base):
+    """AEP 0017: a settlement with no provider record says so, and the checker reports it."""
+
+    def test_estimate_conforms_and_is_reported(self):
+        result = self.conform(lambda log: at(log, "settle", "W1").update(source="urn:afa:estimate:agent:session-1"))
+        self.assertEqual(result["estimatedMicrousd"], at(LOG, "settle", "W1")["amountMicrousd"])
+
+    def test_provider_records_are_not_estimates(self):
+        self.assertEqual(self.conform()["estimatedMicrousd"], 0)
+
+
 class R07Ledger(Base):
     def test_extra_attempt_missing_from_ledger(self):
         self.violation(lambda log: extra_attempt(log, "W3"), "R07")

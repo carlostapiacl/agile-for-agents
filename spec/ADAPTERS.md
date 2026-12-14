@@ -39,6 +39,29 @@ no longer matches. Otherwise a grant follows whatever the tool behind the name b
 does this declares it, and the [enforcement test](ENFORCEMENT-TEST.md)
 checks it with case E7.
 
+## The boundary in practice
+
+What the first real runs of a coding agent behind this profile needed
+([AEP 0017](../decisions/0017-lessons-from-the-first-real-runs.md)):
+
+- **Fail closed.** If the boundary's check cannot run (its process does not start, crashes or times
+  out), the action is refused. Some runtimes treat a hook that fails as if it had allowed the call
+  unless configured otherwise: the adapter MUST configure it.
+- **Keep the log out of the producer's reach.** A sandbox around the agent also contains the agent's
+  hooks. The decision and the log then belong to a service outside the sandbox, and the channel from
+  the hook to it MUST be one the producer cannot impersonate: for example a loopback port the sandbox
+  lets it connect to but not listen on, not a socket file in a folder it can write. Pass the channel's
+  address in the hook's command, not in the environment, which a sandbox may scrub.
+- **Record what cannot be read.** A request the boundary cannot read as one action (a compound shell
+  command) is refused and recorded as `refuse`; the attempt then ends `aborted` (R06).
+- **Offer only what the grants could allow.** A unit SHOULD be offered only the tools its grants could
+  allow. A producer offered a shell used it to explore even when its unit had no grant to run anything,
+  and lost its attempts to refusals.
+- **Hand over the inputs.** The control plane gives a unit its inputs (core profile); a read grant is
+  not the way to deliver them.
+- **Say what the cost is.** On a flat-fee plan there is no provider usage record: settle from the
+  estimate with an `urn:afa:estimate:` source and declare R05 emulated.
+
 ## Rendering
 
 | AFA concept | Typical native form |

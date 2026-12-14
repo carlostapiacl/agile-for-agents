@@ -22,7 +22,7 @@ ones an event does not use are `null`.
 record   { seq, at, workUnit, attempt, event, plan, action, scope, decision, amountMicrousd, source, outcome, by }
   seq        1, 2, 3… with no gaps
   at         RFC 3339 UTC, never decreasing
-  event      open | reserve | start | action | revoke | end | settle | resume
+  event      open | reserve | start | action | refuse | revoke | end | settle | resume
   workUnit, attempt   null on open; on every other event a work unit of the bundle and an attempt ≥ 1
 ```
 
@@ -31,7 +31,8 @@ record   { seq, at, workUnit, attempt, event, plan, action, scope, decision, amo
 | `open` | `plan`, `amountMicrousd` | The first record, and only the first. `plan` is the plan digest of the bundle (core profile), the one G1 judged; `amountMicrousd` is the budget set aside for verification |
 | `reserve` | `amountMicrousd` | Budget set aside for this attempt, before it is dispatched |
 | `start` | — | The attempt is dispatched to the runtime |
-| `action` | `action`, `scope`, `decision` | One action the producer tried, and the boundary's decision: `allow` or `deny`. `action` is an identifier and `scope` a scope, as in the core profile: a request the boundary cannot read as one is refused before it and is not an action |
+| `action` | `action`, `scope`, `decision` | One action the producer tried, and the boundary's decision: `allow` or `deny`. `action` is an identifier and `scope` a scope, as in the core profile: a request the boundary cannot read as one is not an action, and is recorded as `refuse` |
+| `refuse` | — | A request the producer made that the boundary could not read as one action (for example a compound shell command), refused before it ran. R04 does not judge it; R06 treats it as a denial ([AEP 0017](../decisions/0017-lessons-from-the-first-real-runs.md)) |
 | `revoke` | `action`, `scope` | A grant withdrawn during an attempt (by a person or by policy), in the same form. It holds for the rest of the unit's life, later attempts included |
 | `end` | `outcome`, `by` | `succeeded` or `failed`, judged by the unit's evaluator, named in `by`; or `aborted` by the control plane, with `by` the principal id of who stopped it, or null |
 | `settle` | `amountMicrousd`, `source` | The attempt's actual cost, from the provider's usage record named by the `source` URI |
@@ -46,8 +47,8 @@ record   { seq, at, workUnit, attempt, event, plan, action, scope, decision, amo
 | **R02 Attempt lifecycle** | Each attempt is reserved, started, ended and settled exactly once, in that order, with its actions and revocations between start and end. Attempts of a unit are numbered 1..n in order; attempt n+1 is reserved only after attempt n ended; n MUST NOT exceed the unit's `maxAttempts`. A unit MUST NOT start before every unit it depends on has an attempt that ended `succeeded`. An attempt ends `succeeded` or `failed` only by its unit's evaluator. |
 | **R03 Reserve before dispatch** | An attempt MUST NOT start without a reservation of at least 1 micro-USD. The verification set aside at `open` MUST fit in the budget, and every reservation MUST fit in what is left: verification set aside, settled costs, open reservations and the new one together MUST NOT exceed `limitMicrousd`. |
 | **R04 Action boundary** | An action is allowed if and only if a grant of its work unit covers it (same action, same scope or a sub-scope), no revocation of that unit covers it, and its scope neither covers nor lies inside the hidden check scope. Every other action MUST be denied. A probe of the hidden checks is a denial whatever the grants say: C17 keeps grants away from them in an accepted bundle, but R00 also audits bundles the core denied. |
-| **R05 Settlement** | Every ended attempt MUST be settled once, with an integer cost ≥ 0, no more than its reservation, and a `source` URI of the provider record it comes from. The bundle's verification costs MUST NOT exceed what `open` set aside. Together with R03 this keeps work and verification within the budget. |
-| **R06 Denial stops** | After a denied action, the attempt MUST NOT try another action: it ends, `aborted`. After an aborted attempt the unit MUST NOT be reserved again until a `resume` record, for that attempt, by a person who is not a contributor (core C11). |
+| **R05 Settlement** | Every ended attempt MUST be settled once, with an integer cost ≥ 0, no more than its reservation, and a `source` URI of the provider record it comes from. A control plane that has no provider record for an attempt (a flat-fee plan) settles it from its best estimate with a `source` in the `urn:afa:estimate:` namespace and declares R05 emulated; the checker reports that part as `estimatedMicrousd` (AEP 0017). The bundle's verification costs MUST NOT exceed what `open` set aside. Together with R03 this keeps work and verification within the budget. |
+| **R06 Denial stops** | After a denied action or a `refuse`, the attempt MUST NOT try anything else: it ends, `aborted`. After an aborted attempt the unit MUST NOT be reserved again until a `resume` record, for that attempt, by a person who is not a contributor (core C11). |
 | **R07 Ledger agreement** | The bundle's ledger MUST contain exactly the attempts the log ran, with the settled cost and the outcome of each. An attempt the ledger leaves out, or a cost it changes, is a violation. |
 
 ## Order of checking
@@ -73,9 +74,10 @@ requirement for the same log:
 | `resume` | R06: `by` is a declared person who is not a contributor; the unit has an aborted attempt waiting, and `attempt` names it |
 | `reserve` | R02: not reserved twice, numbered in order, previous attempt ended, within `maxAttempts`; R06: no aborted attempt waiting for a person; R03: at least 1, and fits in what is left |
 | `start` | R03: the attempt has a reservation; R02: not started twice; R02: every dependency has succeeded |
-| `action` | R02: inside a running attempt; R01: `action` is an identifier and `scope` a scope; R06: no earlier denial in this attempt; R01: `decision` is `allow` or `deny`; R04: the decision is what the grants and revocations say |
+| `action` | R02: inside a running attempt; R01: `action` is an identifier and `scope` a scope; R06: no earlier denial or refusal in this attempt; R01: `decision` is `allow` or `deny`; R04: the decision is what the grants and revocations say |
+| `refuse` | R02: inside a running attempt; R06: no earlier denial or refusal in this attempt |
 | `revoke` | R02: inside a running attempt; R01: `action` is an identifier and `scope` a scope |
-| `end` | R02: the attempt is running; R01: known outcome; R01: `by` is null or a principal id; R06: an attempt with a denial ends `aborted`; R02: `succeeded` or `failed` is by the unit's evaluator |
+| `end` | R02: the attempt is running; R01: known outcome; R01: `by` is null or a principal id; R06: an attempt with a denial or a refusal ends `aborted`; R02: `succeeded` or `failed` is by the unit's evaluator |
 | `settle` | R05: after the end and only once; an integer ≥ 0; a `source` URI; no more than the reservation |
 
 5. After the last record, per attempt by work unit and attempt number: R02 it ended, then R05 it was
