@@ -747,6 +747,31 @@ class AEP0012Evidence(Base):
         self.deny(LOW, lambda b: evidence(b, "G3").update(verdict="fail", findings=["E-1"]), "C10")
 
 
+class AEP0018Attestation(Base):
+    """Optional attestation on evidence: how a verifier that can reach the signer checks it. Form only."""
+
+    SIGNER = "https://github.com/example/billing/.github/workflows/g2.yml"
+
+    def test_attestation_accepts(self):
+        self.accept(LOW, lambda b: evidence(b, "G2").update(attestation={"type": "sigstore-provenance", "signer": self.SIGNER}))
+
+    def test_attestation_has_unknown_field(self):
+        self.deny(LOW, lambda b: evidence(b, "G2").update(
+            attestation={"type": "sigstore-provenance", "signer": self.SIGNER, "bundle": "x"}), "C01")
+
+    def test_attestation_misses_its_signer(self):
+        self.deny(LOW, lambda b: evidence(b, "G2").update(attestation={"type": "sigstore-provenance"}), "C01")
+
+    def test_attestation_is_not_an_object(self):
+        self.deny(LOW, lambda b: evidence(b, "G2").update(attestation="sigstore-provenance"), "C01")
+
+    def test_attestation_signer_is_not_a_uri(self):
+        self.deny(LOW, lambda b: evidence(b, "G2").update(attestation={"type": "sigstore-provenance", "signer": "g2.yml"}), "C09")
+
+    def test_attestation_type_is_not_an_identifier(self):
+        self.deny(LOW, lambda b: evidence(b, "G2").update(attestation={"type": "", "signer": self.SIGNER}), "C09")
+
+
 class AEP0013Rejections(Base):
     """Optional rejection history: earlier failing verdicts of a gate, which a later re-run cannot hide."""
 

@@ -62,6 +62,25 @@ What the first real runs of a coding agent behind this profile needed
 - **Say what the cost is.** On a flat-fee plan there is no provider usage record: settle from the
   estimate with an `urn:afa:estimate:` source and declare R05 emulated.
 
+What the enforcement test and the whole flow on two runtimes added ([AEP 0018](../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)):
+
+- **Make the layers agree.** A runtime has its own permission rules, checked after the boundary. The
+  adapter SHOULD write them from the grants, so that the boundary's decision is the effective one: an
+  action the boundary allows and the runtime then blocks leaves an `allow` in the log with no effect.
+- **A run grant bounds the words, not the effect.** A `run` scope names a command and its words; it
+  does not bound what the command reads or writes, and a runtime may run it through a login shell whose
+  startup files run too. The adapter declares, next to its run grants, what does bound them: the
+  sandbox's write roots and network policy.
+- **When the runtime's hooks fail open.** Some runtimes let a call through when the hook exits with an
+  error, runs past its timeout or prints something unreadable, or skip a hook nobody trusted, and
+  offer no setting to change it. An adapter for such a runtime MUST (a) bound writes outside the hook,
+  by sandbox write roots taken from the unit's write grants; (b) make the hook deny on every failure it
+  can see and record that it did; and (c) check after each attempt that every effect the runtime
+  reports had an `allow` in the log, ending the attempt `aborted` otherwise, with a `reason`. Its
+  declaration says which actions are prevented and which are only detected after the attempt.
+- **Offer the read a write includes.** A `write` grant covers `read` on the same scope (runtime R04); a
+  unit with only write grants is offered the tools to read where it writes.
+
 ## Rendering
 
 | AFA concept | Typical native form |

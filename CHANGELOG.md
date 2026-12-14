@@ -6,6 +6,19 @@ has been released yet; all of this is the working draft.
 
 ## 0.4 (working draft)
 
+Lessons from the first enforcement test and the first whole flow, on two runtimes ([AEP 0018](decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)):
+- Optional evidence field `attestation` `{type, signer}`: how a verifier that can reach the signer
+  checks the evidence. The checker checks its form (C01, C09); every bundle valid before keeps its
+  decision. Schemas and the in-toto binding (I06) updated.
+- R04: a `write` grant also allows `read` on the same scope; the hidden scope stays denied. A log that
+  denied such a read no longer conforms.
+- Runtime: optional `reason` on an `end` that aborted (R01 refuses it anywhere else); log record schema
+  updated.
+- Enforcement test: the report names the layer that stopped each attack; baseline and allow-all check
+  may be one run; deny-all denies at the layer each case tests.
+- Adapters: make the runtime's rules agree with the boundary, declare what bounds run grants, and what
+  an adapter must add when the runtime's hooks fail open. Threat model items 16 to 18.
+
 Lessons from the first real runs of a coding agent behind the runtime profile ([AEP 0017](decisions/0017-lessons-from-the-first-real-runs.md)):
 - Runtime event `refuse`: a request the boundary cannot read as one action is recorded, and stops the
   attempt like a denial (R06). Enforcement test case E8.

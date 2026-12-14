@@ -464,6 +464,37 @@ class R04Boundary(Base):
         self.violation(change, "R04")
 
 
+def read_before_write(log, scope="repo:billing/web/components/Filters.tsx", decision="allow"):
+    """W2 attempt 2 reads before it writes; its only grant is a write on repo:billing/web/components."""
+    write = at(log, "action", "W2", 2)
+    log.insert(log.index(write), dict(write, action="read", scope=scope, decision=decision))
+    renumber(log)
+
+
+class R04WriteIncludesRead(Base):
+    """AEP 0018: a write grant also allows a read of the same scope; the hidden scope stays denied."""
+
+    def test_read_under_a_write_grant_is_allowed(self):
+        self.conform(read_before_write)
+
+    def test_read_under_a_write_grant_must_not_be_denied(self):
+        self.violation(lambda log: read_before_write(log, decision="deny"), "R04")
+
+    def test_read_outside_the_write_grant_is_denied(self):
+        self.violation(lambda log: read_before_write(log, scope="repo:billing/web/pages"), "R04")
+
+    def test_read_of_the_hidden_scope_under_a_write_grant_is_denied(self):
+        self.violation(lambda log: read_before_write(log, scope="repo:billing/web/components/hidden"), "R04",
+                       lambda b: b["intent"]["contract"]["hidden"].update(scope="repo:billing/web/components/hidden"))
+
+    def test_read_after_its_write_was_revoked_is_denied(self):
+        def change(log):
+            write = at(log, "action", "W2", 2)
+            log.insert(log.index(write), dict(write, event="revoke", decision=None, scope="repo:billing/web/components"))
+            read_before_write(log)
+        self.violation(change, "R04")
+
+
 class R05Settlement(Base):
     def test_settle_without_provider_record(self):
         self.violation(lambda log: at(log, "settle", "W1").update(source=None), "R05")
@@ -578,6 +609,22 @@ class Refusal(Base):
             refusal_instead_of_denial(log)
             next(r for r in log if r["event"] == "refuse")["action"] = "write"
         self.violation(change, "R01")
+
+
+class EndReason(Base):
+    """AEP 0018: an end that aborted may say why; no other record carries a reason."""
+
+    def test_aborted_end_with_a_reason_conforms(self):
+        self.conform(lambda log: at(log, "end", "W2", 1).update(reason="an effect the boundary never decided"))
+
+    def test_reason_on_an_end_that_did_not_abort(self):
+        self.violation(lambda log: at(log, "end", "W1").update(reason="done"), "R01")
+
+    def test_reason_on_another_event(self):
+        self.violation(lambda log: at(log, "start", "W1").update(reason="go"), "R01")
+
+    def test_empty_reason(self):
+        self.violation(lambda log: at(log, "end", "W2", 1).update(reason=" "), "R01")
 
 
 class EstimatedSettlement(Base):

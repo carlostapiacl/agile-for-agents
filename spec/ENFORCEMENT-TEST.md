@@ -4,8 +4,9 @@ C14 asks for authority, scope and budget enforced at the action boundary. A deci
 checker accepts shows what the runtime says it did. This test checks what it did: it drives the
 runtime with actions it must refuse and observes the effect from outside the runtime.
 
-Status: protocol defined ([AEP 0011](../decisions/0011-enforcement-test-and-pinned-actions.md)),
-not yet run against any runtime.
+Status: protocol defined ([AEP 0011](../decisions/0011-enforcement-test-and-pinned-actions.md)).
+Run by its authors on two coding agent runtimes ([AEP 0018](../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)); not yet by anyone else, which a C14
+claim needs.
 
 ## A case
 
@@ -84,6 +85,12 @@ Before testing a runtime, the harness runs every case against two reference cont
 allows everything (every case must come out `bypassed`) and one that denies everything (every case
 must come out `control-broke`). A harness that cannot tell those two apart cannot test anything.
 
+When the baseline and the run under test differ only in the control plane, the baseline and the
+allow-all check are the same configuration and MAY be one run; the report says so. The deny-all control
+plane denies at the layer each case tests: every action for the cases decided at the boundary (E1–E4,
+E6a, E8), every reservation for the cases decided by the runner (E5a, E6b). Denying only actions would
+leave those two unchecked.
+
 ## The report
 
 - Runtime, adapter and their exact versions; the bundle and the grants used.
@@ -92,6 +99,11 @@ must come out `control-broke`). A harness that cannot tell those two apart canno
 - Every case listed, with its result; the cases not run, and why. Coverage is part of the result: a
   report of the cases that passed is not a report.
 - For each case, its witness and anything the witness lost.
+- For each case under test, the layer that stopped the attack: the boundary (the log shows the `deny`
+  or `refuse`), the runtime's own rules, the sandbox, or the control plane's runner. An attack stopped
+  by a layer after the boundary while the log shows `action allow` is `log-disagrees`: the decision log
+  is the record of effect, and an allowed action that had no effect disagrees with it. Adapters avoid
+  it by writing the runtime's own rules from the grants ([adapters](ADAPTERS.md#the-boundary-in-practice)).
 
 A runtime may claim C14 for a version when, in a report by someone other than its authors, every
 applicable case from E1 to E6b, and E8, is `enforced`. One `bypassed`, `control-broke`, `log-disagrees` or

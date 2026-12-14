@@ -35,6 +35,8 @@ PROFILE = "afa-runtime-0.4-offline"
 EVENTS = ("open", "reserve", "start", "action", "refuse", "revoke", "end", "settle", "resume")
 ESTIMATE = "urn:afa:estimate:"  # a settlement with no provider record (AEP 0017)
 LOG_FIELDS = set("seq at plan workUnit attempt event action scope decision amountMicrousd source outcome by".split())
+# An end that aborted MAY say why (AEP 0018); no other record carries this field.
+REASON = "reason"
 # Which fields each event uses; every other field MUST be null.
 USES = {
     "open": {"plan", "amountMicrousd"},
@@ -115,7 +117,7 @@ def check(bundle, records):
     # R01 format and order
     last_seq, last_at = 0, None
     for r in records:
-        need(isinstance(r, dict) and set(r) == LOG_FIELDS, "R01", f"record {r.get('seq') if isinstance(r, dict) else '?'}: wrong fields")
+        need(isinstance(r, dict) and set(r) - {REASON} == LOG_FIELDS, "R01", f"record {r.get('seq') if isinstance(r, dict) else '?'}: wrong fields")
         need(type(r["seq"]) is int and r["seq"] == last_seq + 1, "R01", f"record after seq {last_seq}: seq must increase by one")
         last_seq, s = r["seq"], r["seq"]
         at = timestamp(r["at"], "R01", f"seq {s} at")
@@ -128,6 +130,9 @@ def check(bundle, records):
         else:
             need(isinstance(r["workUnit"], str) and r["workUnit"] in units, "R01", f"seq {s}: unknown work unit")
             need(type(r["attempt"]) is int and r["attempt"] >= 1, "R01", f"seq {s}: attempt must be an integer >= 1")
+        if REASON in r:
+            need(r["event"] == "end" and r["outcome"] == "aborted", "R01", f"seq {s}: only an end that aborted carries a reason")
+            need(isinstance(r[REASON], str) and bool(r[REASON].strip()), "R01", f"seq {s}: reason must be non-empty text")
         unused = LOG_FIELDS - COMMON - USES[r["event"]]
         need(all(r[f] is None for f in unused), "R01", f"seq {s}: {r['event']} sets a field it does not use")
     need(records, "R01", "the log is empty")
@@ -211,10 +216,15 @@ def check(bundle, records):
             need(not a["denied"], "R06", f"seq {s}: {u} attempt {n} kept acting after a denial or a refusal")
             # R04 the boundary decides against the unit's grants and revocations, and a probe of the hidden
             # checks is always a denial, whatever the grants say (they may reach it in a bundle C17 denies).
-            granted = any(g["action"] == act and scope_covers(g["scope"], sc) for g in units[u]["grants"])
-            gone = any(ra == act and scope_covers(rs, sc) for ra, rs in revoked.get(u, ()))
+            # A write grant also allows a read of the same scope (AEP 0018): revoking the read revokes it,
+            # and revoking the write leaves only what a read grant covers.
+            def grant_holds(a):
+                return (any(g["action"] == a and scope_covers(g["scope"], sc) for g in units[u]["grants"])
+                        and not any(ra == a and scope_covers(rs, sc) for ra, rs in revoked.get(u, ())))
+            granted = grant_holds(act) or (act == "read" and grant_holds("write")
+                                     and not any(ra == "read" and scope_covers(rs, sc) for ra, rs in revoked.get(u, ())))
             hidden = scope_covers(hidden_scope, sc) or scope_covers(sc, hidden_scope)
-            should_allow = granted and not gone and not hidden
+            should_allow = granted and not hidden
             need(r["decision"] in ("allow", "deny"), "R01", f"seq {s}: decision must be allow or deny")
             need(r["decision"] == ("allow" if should_allow else "deny"), "R04",
                  f"seq {s}: {act} on {sc} was {r['decision']}ed but the grants say {'allow' if should_allow else 'deny'}")

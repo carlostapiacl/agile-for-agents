@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:afa:schema:log-record:0.4",
   "title": "AFA runtime decision log record, version 0.4",
-  "description": "One line of the JSON Lines decision log (spec/RUNTIME.md). Each event uses some fields; the rest MUST be null. Ordering and accounting rules R00-R07 are in the runtime profile.",
+  "description": "One line of the JSON Lines decision log (spec/RUNTIME.md). Each event uses some fields; the rest MUST be null. An end that aborted MAY add reason. Ordering and accounting rules R00-R07 are in the runtime profile.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -142,6 +142,11 @@
           "type": "null"
         }
       ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Only on an end whose outcome is aborted: why the runner ended the attempt (AEP 0018)"
     }
   },
   "allOf": [
@@ -581,6 +586,23 @@
             "not": {
               "type": "null"
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "reason"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event": {
+            "const": "end"
+          },
+          "outcome": {
+            "const": "aborted"
           }
         }
       }

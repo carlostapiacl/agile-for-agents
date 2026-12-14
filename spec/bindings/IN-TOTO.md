@@ -49,6 +49,13 @@ Requirements:
   identity of the predicate's `evaluator` (or, for a waiver, `approver`), established by the identity
   provider, not by the attestation. Checking that is outside this offline binding.
 
+- **I06** When an evidence record carries `attestation` ([AEP 0018](../../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)),
+  it stays in the predicate like every other field. It names the format of an attestation over the
+  evidence's `digest` (the report), not over this Statement: for `sigstore-provenance`, a SLSA build
+  provenance statement whose subject is the report and whose builder identity is `signer`. A verifier
+  that can reach the signer's transparency log checks that such an attestation exists; this offline
+  binding does not.
+
 The predicate type ids are URNs until AFA has a stable domain; if the predicates are proposed to the
 in-toto project as vetted predicates, their type URIs change in a new version of this binding.
 

@@ -91,6 +91,25 @@
     "findings": {
       "$ref": "urn:afa:schema:bundle:0.4#/$defs/ids",
       "description": "G3 only: exploratory checks outside the committed contract that failed on the subject; they can deny, never accept (AEP 0012)"
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "signer"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/id",
+          "description": "the attestation format, e.g. sigstore-provenance"
+        },
+        "signer": {
+          "$ref": "urn:afa:schema:bundle:0.4#/$defs/uri",
+          "description": "the identity that must have signed a statement over digest, e.g. the CI workflow"
+        }
+      },
+      "description": "How a verifier that can reach the signer checks this evidence; the offline checker checks its form only (AEP 0018)"
     }
   }
 }

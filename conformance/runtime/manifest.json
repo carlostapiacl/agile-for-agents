@@ -1,5 +1,48 @@
 [
  {
+  "id": "EndReason.test_aborted_end_with_a_reason_conforms",
+  "inputs": [
+   "inputs/EndReason.test_aborted_end_with_a_reason_conforms.bundle.json",
+   "inputs/EndReason.test_aborted_end_with_a_reason_conforms.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "EndReason.test_empty_reason",
+  "inputs": [
+   "inputs/EndReason.test_empty_reason.bundle.json",
+   "inputs/EndReason.test_empty_reason.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "EndReason.test_reason_on_an_end_that_did_not_abort",
+  "inputs": [
+   "inputs/EndReason.test_reason_on_an_end_that_did_not_abort.bundle.json",
+   "inputs/EndReason.test_reason_on_an_end_that_did_not_abort.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
+  "id": "EndReason.test_reason_on_another_event",
+  "inputs": [
+   "inputs/EndReason.test_reason_on_another_event.bundle.json",
+   "inputs/EndReason.test_reason_on_another_event.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R01"
+  }
+ },
+ {
   "id": "EstimatedSettlement.test_estimate_conforms_and_is_reported",
   "inputs": [
    "inputs/EstimatedSettlement.test_estimate_conforms_and_is_reported.bundle.json",
@@ -801,6 +844,64 @@
     "decision": "deny",
     "requirement": "C17"
    }
+  }
+ },
+ {
+  "id": "R04WriteIncludesRead.test_read_after_its_write_was_revoked_is_denied",
+  "inputs": [
+   "inputs/R04WriteIncludesRead.test_read_after_its_write_was_revoked_is_denied.bundle.json",
+   "inputs/R04WriteIncludesRead.test_read_after_its_write_was_revoked_is_denied.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04WriteIncludesRead.test_read_of_the_hidden_scope_under_a_write_grant_is_denied",
+  "inputs": [
+   "inputs/R04WriteIncludesRead.test_read_of_the_hidden_scope_under_a_write_grant_is_denied.bundle.json",
+   "inputs/R04WriteIncludesRead.test_read_of_the_hidden_scope_under_a_write_grant_is_denied.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04",
+   "core": {
+    "decision": "deny",
+    "requirement": "C17"
+   }
+  }
+ },
+ {
+  "id": "R04WriteIncludesRead.test_read_outside_the_write_grant_is_denied",
+  "inputs": [
+   "inputs/R04WriteIncludesRead.test_read_outside_the_write_grant_is_denied.bundle.json",
+   "inputs/R04WriteIncludesRead.test_read_outside_the_write_grant_is_denied.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
+  }
+ },
+ {
+  "id": "R04WriteIncludesRead.test_read_under_a_write_grant_is_allowed",
+  "inputs": [
+   "inputs/R04WriteIncludesRead.test_read_under_a_write_grant_is_allowed.bundle.json",
+   "inputs/R04WriteIncludesRead.test_read_under_a_write_grant_is_allowed.log.jsonl"
+  ],
+  "expect": {
+   "decision": "conform"
+  }
+ },
+ {
+  "id": "R04WriteIncludesRead.test_read_under_a_write_grant_must_not_be_denied",
+  "inputs": [
+   "inputs/R04WriteIncludesRead.test_read_under_a_write_grant_must_not_be_denied.bundle.json",
+   "inputs/R04WriteIncludesRead.test_read_under_a_write_grant_must_not_be_denied.log.jsonl"
+  ],
+  "expect": {
+   "decision": "violation",
+   "requirement": "R04"
   }
  },
  {

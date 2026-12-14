@@ -55,13 +55,14 @@ FIELDS = {
     "humanDecision": "id intentId revision by at question answer saw appliesTo",
     "rejection": "gate intentId revision subject evaluator reference digest checks policy producedAt reason",
     "criterion": "id statement checks",
+    "attestation": "type signer",
 }
 
 # Fields a record MAY carry (AEP 0012). Absent means none: a bundle without them is read as before.
 OPTIONAL = {
     "bundle": "rejections decisions",
     "contract": "criteria",
-    "evidence": "unstable baseRun findings",
+    "evidence": "unstable baseRun findings attestation",
 }
 
 
@@ -124,6 +125,14 @@ def digest(value, requirement, where):
 def uri(value, requirement, where):
     need(isinstance(value, str) and bool(URI.fullmatch(value)), requirement, f"{where}: must be a URI")
     return value
+
+
+def attestation(e, where):
+    """AEP 0018: how a verifier that can reach the signer checks the evidence. Only its form is checked here."""
+    if "attestation" in e:
+        a = record(e["attestation"], "attestation", f"{where} attestation")
+        ident(a["type"], "C09", f"{where} attestation type")
+        uri(a["signer"], "C09", f"{where} attestation signer")
 
 
 def timestamp(value, requirement, where):
@@ -433,6 +442,7 @@ def evaluate(b, judge=True):
             unique_ids(e["checks"], "C09", f"evidence[{n}] checks")
             unique_ids(e.get("unstable", []), "C09", f"evidence[{n}] unstable")
             unique_ids(e.get("findings", []), "C09", f"evidence[{n}] findings")
+            attestation(e, f"evidence[{n}]")
             if "baseRun" in e:
                 run = record(e["baseRun"], "baseRun", f"evidence[{n}] baseRun")
                 digest(run["base"], "C09", f"evidence[{n}] baseRun base")
@@ -486,6 +496,7 @@ def evaluate(b, judge=True):
             digest(e["suite"], "C09", "evidence for G3 suite")
         else:
             need(e["suite"] is None, "C09", f"evidence for {gid}: suite is only for G3")
+        attestation(e, f"evidence for {gid}")
         unstable = unique_ids(e.get("unstable", []), "C09", f"evidence for {gid} unstable")
         need(unstable <= checks, "C09", f"evidence for {gid}: an unstable check is not among the checks it ran")
         if "baseRun" in e:

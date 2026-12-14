@@ -45,7 +45,8 @@ bundle
   gates            [ { id, evaluators, waiverApprovers } ]
   evidence         [ { gate, intentId, revision, subject, evaluator, verdict, reference, digest,
                        checks, suite, policy, producedAt,
-                       unstable?, baseRun?, findings? } ]          ? optional (AEP 0012)
+                       unstable?, baseRun?, findings?, attestation? } ]
+                                                       ? optional (AEP 0012; attestation AEP 0018)
   waivers          [ { gate, intentId, revision, subject, approver, reason, expires } ]
   rejections?      [ { gate, intentId, revision, subject, evaluator, reference, digest,
                        checks, policy, producedAt, reason } ]       ? optional (AEP 0013)
@@ -54,6 +55,7 @@ bundle
   sampling         { drawnBy, drawnAt, selected } at medium risk; null at low and high
 grant              { action, scope }
 baseRun            { base, failed, passed }   G0 only: the hidden checks run on the base
+attestation        { type, signer }           how the evidence is verified (AEP 0018)
 ```
 
 Identifiers match `[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}`. Scopes are identifiers joined by `/`.
@@ -63,8 +65,17 @@ increments on every change to the record. `checks` lists the ids of the checks a
 be empty). `suite` is the digest of the hidden suite a G3 run used, and null on every other gate.
 A work unit's `inputs` and `outputs` are artifact ids: an input that another unit outputs ties the two
 units together; an input nobody outputs comes from outside the plan. The control plane hands a unit its
-inputs: a grant is needed only for what the unit fetches itself (AEP 0017). The work unit's `evaluator`
-checks its output before dependents start.
+inputs: a grant is needed only for what the unit fetches itself (AEP 0017). A planner SHOULD give a unit,
+as inputs or as read grants, everything its outputs build on (AEP 0018). A `write` grant also allows `read`
+on the same scope; the hidden scope stays out of reach whatever covers it (C17, runtime R04). The work
+unit's `evaluator` checks its output before dependents start.
+
+`attestation`, when present, says how a verifier that can reach the signer checks the evidence: `type`
+names the attestation format (`sigstore-provenance` for SLSA build provenance signed through Sigstore) and
+`signer` the identity that must have signed a statement over `digest` (for hosted CI, the workflow's URI).
+The offline checker checks its form only and still trusts the facts the bundle states
+([threat model](THREAT-MODEL.md)). A gate's policy MAY require it for evidence produced outside the
+control plane.
 
 Times are `YYYY-MM-DDTHH:MM:SSZ`: ASCII digits, UTC, whole seconds, a valid calendar date, and
 seconds from 00 to 59 (no leap second, so that every implementation orders times the same way). Digests are `sha256:` and 64
@@ -106,7 +117,7 @@ are decided before the subject exists, which is why they cannot be bound to it.
 | **C06 Authority** | Every work unit grant MUST be covered by an intent grant: same action and the same scope or a sub-scope of it (`a/b` is inside `a`; `ab` is not). Grants MUST NOT repeat: two grants with the same action and scopes that differ only in case are the same grant. Scopes compare case-insensitively, like principal ids. |
 | **C07 Cost** | Every ledger entry MUST reference a work unit. Attempts per work unit MUST be numbered 1..n without gaps or repeats, with n ≤ that unit's `maxAttempts`. Costs MUST be integers ≥ 0. Verification costs MUST name a gate defined in `gates`, at most once each, and MUST include G3 (its cost may be 0). The sum of all work costs, failures included, plus all verification costs MUST NOT exceed the limit. Every work unit's last attempt MUST be `succeeded`. |
 | **C08 Gates** | Every required gate MUST be defined. Gate ids MUST be unique and valid. Each gate MUST list at least one evaluator. Evaluators and waiver approvers MUST be declared principals. |
-| **C09 Evidence binding** | At most one evidence item per gate. Each MUST name a defined gate, the bundle's intent id and revision, the digest of what its gate judged (the intent digest for G0, the plan digest for G1, the subject for every other gate), and an evaluator listed for that gate. Verdict MUST be `pass` or `fail`. Reference MUST be a URI as defined under conventions. Digest MUST be `sha256:<64 hex>`. `checks` MUST be unique identifiers. `policy` MUST equal the bundle's `policy`: evidence produced under another policy version is stale. `producedAt` MUST NOT be later than `evaluatedAt`, and the core gates' evidence MUST follow each other in time: G0 no later than G1, G1 no later than G2, G2 no later than G3. `suite` MUST be a digest on G3 evidence and null on every other gate. `unstable`, when present, MUST be unique identifiers among `checks`. `baseRun` is only for G0: `base` a digest, `failed` and `passed` unique identifiers, none in both. `findings` is only for G3: unique identifiers, none of them a visible or hidden check of the contract. Each of the optional `rejections` (earlier failing verdicts) MUST name a defined gate, the bundle's intent id, a revision from 1 to the bundle's, a digest as `subject`, and an evaluator listed for that gate; `reference` a URI, `digest` a digest, `checks` unique identifiers, `policy` an identifier and `reason` non-empty text; its `producedAt` MUST NOT be later than `evaluatedAt` nor than the evidence of the same gate. |
+| **C09 Evidence binding** | At most one evidence item per gate. Each MUST name a defined gate, the bundle's intent id and revision, the digest of what its gate judged (the intent digest for G0, the plan digest for G1, the subject for every other gate), and an evaluator listed for that gate. Verdict MUST be `pass` or `fail`. Reference MUST be a URI as defined under conventions. Digest MUST be `sha256:<64 hex>`. `checks` MUST be unique identifiers. `policy` MUST equal the bundle's `policy`: evidence produced under another policy version is stale. `producedAt` MUST NOT be later than `evaluatedAt`, and the core gates' evidence MUST follow each other in time: G0 no later than G1, G1 no later than G2, G2 no later than G3. `suite` MUST be a digest on G3 evidence and null on every other gate. `unstable`, when present, MUST be unique identifiers among `checks`. `baseRun` is only for G0: `base` a digest, `failed` and `passed` unique identifiers, none in both. `findings` is only for G3: unique identifiers, none of them a visible or hidden check of the contract. `attestation`, when present, MUST have exactly `type` and `signer` (else C01); `type` MUST be an identifier and `signer` a URI. Each of the optional `rejections` (earlier failing verdicts) MUST name a defined gate, the bundle's intent id, a revision from 1 to the bundle's, a digest as `subject`, and an evaluator listed for that gate; `reference` a URI, `digest` a digest, `checks` unique identifiers, `policy` an identifier and `reason` non-empty text; its `producedAt` MUST NOT be later than `evaluatedAt` nor than the evidence of the same gate. |
 | **C10 Fail closed** | Every required gate MUST have passing evidence or a valid waiver. Any recorded evidence that fails MUST deny, unless a valid waiver covers that gate, even for gates that are not required. A gate MUST NOT pass with an `unstable` check: a check that passed and failed on the same subject decides nothing. A gate MUST NOT pass what it rejected: a rejection with the bundle's revision and policy and the digest its gate judges now denies a passing verdict of that gate, unless a valid waiver covers it; such a rejection with no later evidence for the gate denies too, required gate or not, unless a valid waiver covers it. |
 | **C11 Separation** | A *contributor* is the planner or the producer of any work unit. The G0, G2 and G3 evaluators MUST NOT be contributors, and the G2 and G3 gates MUST NOT list a contributor among their evaluators. At any risk, the G1 evaluator MUST NOT be the planner. The G3 evaluator MUST be a person or an agent, not a system. For medium and high risk, the G1 evaluator MUST be a person and MUST NOT be a contributor. For medium and high risk, the G0 evaluator MUST be the intent owner. For high risk, the G3 evaluator MUST be a person. Each of the optional `decisions` (human decisions during the work) MUST have a unique identifier as `id`, the bundle's intent id, a revision from 1 to the bundle's, and as `by` a declared person who is not a contributor; `at` MUST NOT be later than `evaluatedAt`; `question` and `answer` are non-empty text; `saw` is the digest of what the person was shown; `appliesTo` names at least one work unit or gate of the bundle. |
 | **C12 Waivers** | At most one waiver per gate. `G0` and `G3` MUST NOT be waived. Low risk MAY waive `G1`, `G2` and custom gates; medium MAY waive `G1` and custom gates; high MUST NOT waive any gate. A waiver MUST be bound, like evidence, to the bundle's intent id and revision and to the digest of what its gate judges, so it cannot be reused on another revision or subject. The approver MUST be a person listed in the gate's `waiverApprovers` and MUST NOT be a contributor; whoever waives G1 approves the plan without its usual review and answers for it. Reason MUST be non-empty. `expires` MUST be later than `evaluatedAt`. |

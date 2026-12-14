@@ -723,6 +723,65 @@
   }
  },
  {
+  "id": "AEP0018Attestation.test_attestation_accepts",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0018Attestation.test_attestation_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0018Attestation.test_attestation_is_not_an_object",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_is_not_an_object.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0018Attestation.test_attestation_misses_its_signer",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_misses_its_signer.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0018Attestation.test_attestation_signer_is_not_a_uri",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_signer_is_not_a_uri.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
+  "id": "AEP0018Attestation.test_attestation_type_is_not_an_identifier",
+  "inputs": [
+   "inputs/AEP0018Attestation.test_attestation_type_is_not_an_identifier.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C09"
+  }
+ },
+ {
   "id": "C01Format.test_bad_time",
   "inputs": [
    "inputs/C01Format.test_bad_time.bundle.json"

@@ -115,6 +115,16 @@ Still open, not covered by any test and not claimed to pass:
     forge decisions; a hook that fails open lets calls through when it breaks. The profile checks the
     log, not how it was written ([adapters](ADAPTERS.md#the-boundary-in-practice),
     [AEP 0017](../decisions/0017-lessons-from-the-first-real-runs.md)).
+16. A runtime whose own enforcement fails open. When the runtime lets a call through because its hook
+    failed, or skips the hook, the boundary holds only while nothing goes wrong. Sandbox write roots
+    prevent writes outside the grants; anything else is detected only by the check after the attempt,
+    which needs the runtime to report every effect ([AEP 0018](../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)).
+17. A run grant reaches everything its sandbox reaches. The boundary reads a command's words, not what
+    the command does: a grant to run `touch` writes wherever the sandbox lets it. What bounds a run
+    grant is the sandbox's write roots and network policy, declared by the adapter.
+18. Evidence whose attestation is not checked. `attestation` names the signer an evidence item must
+    have; the offline checker checks its form only. Until a verifier checks the signature against the
+    signer's transparency log, an edited report with a recomputed digest passes like the signed one.
 
 ## Rules for implementers
 
