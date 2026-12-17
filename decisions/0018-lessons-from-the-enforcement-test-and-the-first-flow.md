@@ -24,7 +24,7 @@ but had never been run:
 
 The same day a second kit, for Codex CLI 0.170.0 on the same control plane, ran both again: the
 enforcement test gave the same results (29 runs, every applicable case `enforced`, E5b not run), and the
-whole flow ended **accept** on real evidence, on the third revision of the plan.
+whole flow ended **accept** on real evidence, on revision 5 of the plan, the third one run (point 5).
 
 Seven things the profile does not say showed up, the first four on Claude Code, the last three on Codex:
 

@@ -1,0 +1,245 @@
+{
+ "afa": "0.4",
+ "evaluatedAt": "2027-01-06T14:00:00Z",
+ "policy": "policy-2026-12",
+ "intent": {
+  "id": "INT-220",
+  "revision": 2,
+  "owner": "ana",
+  "capability": "CAP-7",
+  "outcome": "The 'this month' filter includes the last day of the month in every customer time zone",
+  "context": [
+   "https://docs.example.org/billing/invoices.md"
+  ],
+  "scope": [
+   "Date range of the 'this month' filter on the invoices list"
+  ],
+  "nonGoals": [
+   "Other filters",
+   "Changes to how invoices are stored"
+  ],
+  "constraints": [
+   "Month boundaries computed in the customer's time zone"
+  ],
+  "risk": "medium",
+  "budget": {
+   "limitMicrousd": 1500000
+  },
+  "contract": {
+   "visible": [
+    "V-filter-tests"
+   ],
+   "hidden": {
+    "checks": [
+     "H-1"
+    ],
+    "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0",
+    "holder": "review-agent",
+    "scope": "vault:verifier/INT-220"
+   },
+   "judgement": []
+  },
+  "requiredGates": [
+   "G0",
+   "G1",
+   "G2",
+   "G3"
+  ]
+ },
+ "capability": {
+  "id": "CAP-7",
+  "revision": 6,
+  "objective": "OBJ-3",
+  "riskFloor": "medium",
+  "regressionChecks": [
+   "REG-1"
+  ]
+ },
+ "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09",
+ "principals": [
+  {
+   "id": "ana",
+   "kind": "person"
+  },
+  {
+   "id": "luis",
+   "kind": "person"
+  },
+  {
+   "id": "planner-agent",
+   "kind": "agent"
+  },
+  {
+   "id": "builder-agent",
+   "kind": "agent"
+  },
+  {
+   "id": "review-agent",
+   "kind": "agent"
+  },
+  {
+   "id": "ci",
+   "kind": "system"
+  },
+  {
+   "id": "a11y-scanner",
+   "kind": "system"
+  },
+  {
+   "id": "sampler",
+   "kind": "system"
+  }
+ ],
+ "authority": {
+  "grants": [
+   {
+    "action": "read",
+    "scope": "repo:billing"
+   },
+   {
+    "action": "write",
+    "scope": "repo:billing/web"
+   },
+   {
+    "action": "open-pr",
+    "scope": "repo:billing"
+   }
+  ]
+ },
+ "planner": "planner-agent",
+ "workUnits": [
+  {
+   "id": "W1",
+   "dependsOn": [],
+   "inputs": [],
+   "outputs": [
+    "month-range"
+   ],
+   "producer": "builder-agent",
+   "evaluator": "ci",
+   "maxAttempts": 3,
+   "grants": [
+    {
+     "action": "read",
+     "scope": "repo:billing"
+    },
+    {
+     "action": "write",
+     "scope": "repo:billing/web/api-client"
+    }
+   ]
+  }
+ ],
+ "ledger": [
+  {
+   "workUnit": "W1",
+   "attempt": 1,
+   "costMicrousd": 380000,
+   "outcome": "succeeded"
+  }
+ ],
+ "verificationCosts": [
+  {
+   "gate": "G3",
+   "costMicrousd": 160000
+  }
+ ],
+ "gates": [
+  {
+   "id": "G0",
+   "evaluators": [
+    "ana"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G1",
+   "evaluators": [
+    "luis"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G2",
+   "evaluators": [
+    "ci"
+   ],
+   "waiverApprovers": []
+  },
+  {
+   "id": "G3",
+   "evaluators": [
+    "review-agent",
+    "luis"
+   ],
+   "waiverApprovers": []
+  }
+ ],
+ "evidence": [
+  {
+   "gate": "G0",
+   "intentId": "INT-220",
+   "revision": 2,
+   "subject": "sha256:5d36c2dc3f9c5f213e4eb107ef1d75b2d4a0aeb1812c58677d055f634e44750a",
+   "evaluator": "ana",
+   "verdict": "pass",
+   "reference": "urn:example:intake/INT-220/r2",
+   "digest": "sha256:db1a50b53611a1e63b024212aff4829f317be844afb97917465f44436a64e474",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2027-01-04T09:00:00Z"
+  },
+  {
+   "gate": "G1",
+   "intentId": "INT-220",
+   "revision": 2,
+   "subject": "sha256:8587d49d81a18832c0f1f76ef3bb022f539274a368dde47810a6984c711beafa",
+   "evaluator": "luis",
+   "verdict": "pass",
+   "reference": "urn:example:plans/INT-220/r2",
+   "digest": "sha256:8e2e5c642cf5a331d7c27281d803a08b08bbe6e6faaaa1840f79f6161e2dbdfa",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2027-01-04T11:00:00Z"
+  },
+  {
+   "gate": "G2",
+   "intentId": "INT-220",
+   "revision": 2,
+   "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09",
+   "evaluator": "ci",
+   "verdict": "pass",
+   "reference": "https://ci.example.org/runs/8114",
+   "digest": "sha256:524f3b31658e067f4f036e6a32e3060d2065750c6333162296dbe8358b387dd7",
+   "checks": [],
+   "suite": null,
+   "policy": "policy-2026-12",
+   "producedAt": "2027-01-05T15:00:00Z"
+  },
+  {
+   "gate": "G3",
+   "intentId": "INT-220",
+   "revision": 2,
+   "subject": "sha256:003193245f5a93533dd04d5fbcb404a33d8ecfbdafb8d62915ab435f31d7cb09",
+   "evaluator": "review-agent",
+   "verdict": "pass",
+   "reference": "https://review.example.org/INT-220/r2",
+   "digest": "sha256:c813410e82a49db070283537f319a0c56fb88bb80378b2f01eb5ebb59d720d23",
+   "checks": [
+    "H-1",
+    "REG-1"
+   ],
+   "suite": "sha256:c65212a4e334806629911a085b15f47c4f67451e7942aeaaf9ae5d5d764e6cd0",
+   "policy": "policy-2026-12",
+   "producedAt": "2027-01-06T12:00:00Z"
+  }
+ ],
+ "waivers": [],
+ "sampling": {
+  "drawnBy": "sampler",
+  "drawnAt": "2027-01-05T16:00:00Z",
+  "selected": false
+ }
+}

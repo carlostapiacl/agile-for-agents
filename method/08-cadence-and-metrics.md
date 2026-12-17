@@ -20,7 +20,8 @@ the next intake review. It is not a commitment the agents work against.
 
 ## Learning loop
 
-Telemetry replaces the stand-up and feeds the retrospective. A learning record has:
+Telemetry replaces the stand-up as a status report and feeds the retrospective. Replanning stays a
+human decision, at the intent intake and the gate queue review. A learning record has:
 
 1. **Observation** from data: "G3 rejects 40 % of medium-risk intents for missing edge cases."
 2. **Hypothesis**: "the verification contracts do not list edge cases."
@@ -48,6 +49,12 @@ Report each with its denominator and the period. Never report a rate without the
 | Signals per capability | Production signals over intents released, per capability | Where the system is fragile |
 | Escape point | Signals by the gate that should have caught them | Which gate to fix first |
 | Cost per objective | All intent spend plus signal handling, per objective | What an outcome really cost |
+
+Gate wait time, lead time and the gate queue review do for the gates what work in progress, work item
+age and cycle time do in Kanban ([Kanban Guide](https://kanbanguides.org/the-kanban-guide/)). Lead time
+here runs from Proposed to Released. DORA's change lead time, one of its five software delivery metrics,
+measures a different span, so a comparison has to say which clock it uses
+([DORA metrics](https://dora.dev/guides/dora-metrics/), checked 2026-12-17).
 
 Lines of code, number of commits and code survival are not quality metrics. Removed code is not
 evidence of a defect, and added code is not evidence of value.

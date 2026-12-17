@@ -40,6 +40,26 @@ def scenario_bundles():
     base = load(ROOT / "spec" / "examples" / "medium-risk-waiver.json")
     bundles = {"INT-214": copy.deepcopy(base)}
 
+    # The story says G0 recorded the hidden checks failing on the base and G3 traced six criteria:
+    # the bundle carries both, so a reader who downloads it can follow the same trace.
+    story = bundles["INT-214"]
+    story["intent"]["contract"]["criteria"] = [
+        {"id": "AC-1", "statement": "The invoices list can be filtered by status",
+         "checks": ["V-filter-tests", "H-1"]},
+        {"id": "AC-2", "statement": "The invoices list can be filtered by date range",
+         "checks": ["V-filter-tests", "H-2"]},
+        {"id": "AC-3", "statement": "Date ranges use the customer's time zone", "checks": ["H-2"]},
+        {"id": "AC-4", "statement": "10,000 invoices are filtered in under 2 seconds", "checks": ["H-3"]},
+        {"id": "AC-5", "statement": "The invoices API keeps its contract", "checks": ["V-api-contract"]},
+        {"id": "AC-6", "statement": "Export and free-text search keep working", "checks": ["V-api-contract"]},
+    ]
+    for e in story["evidence"]:
+        if e["gate"] == "G0":
+            e["baseRun"] = {"base": digest("billing tree before INT-214"),
+                            "failed": ["H-1", "H-2", "H-3"], "passed": []}
+        if e["gate"] == "G2":
+            e["checks"] = ["V-filter-tests", "V-api-contract"]
+
     # INT-220: the repair intent after production incident INC-31.
     fix = copy.deepcopy(base)
     subject = digest("billing-ui tree 5e71")
@@ -140,6 +160,7 @@ def embed(template, marker, data, target):
         text = text.replace("/*SELF_URL*/", SITE_URL + folder + page)
         text = text.replace("/*OTHER_URL*/", SITE_URL + LANGS[other_code][0] + page)
         text = text.replace("/*OG_IMAGE*/", SITE_URL + f"og-{code}.png")
+        text = text.replace("/*SITE*/", SITE_URL)
         text = text.replace(marker, payload)
         if code == "en":
             left = visible_spanish(text, payload)
@@ -147,6 +168,28 @@ def embed(template, marker, data, target):
         out = SITE / folder / target
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
+
+
+def downloads(examples, bundles):
+    """docs/bundles/: the exact bundles the pages show, to run the core evaluator on them.
+
+    Also the medium example without its G3 evidence, the quickstart's first denial.
+    """
+    files = {f"{k}-risk.json": b for k, b in examples.items()}
+    files.update({f"{name}.json": b for name, b in bundles.items()})
+    no_g3 = copy.deepcopy(examples["medium"])
+    no_g3["evidence"] = [e for e in no_g3["evidence"] if e["gate"] != "G3"]
+    files["medium-risk-without-g3.json"] = no_g3
+    result = validate(no_g3)
+    assert (result["decision"], result.get("requirement")) == ("deny", "C10"), \
+        f"medium-risk-without-g3: expected deny C10, core evaluator said {result}"
+    folder = SITE / "bundles"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.json"):
+        if old.name not in files:
+            old.unlink()
+    for name, bundle in files.items():
+        (folder / name).write_text(json.dumps(bundle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main():
@@ -161,6 +204,7 @@ def main():
         got = r["decision"] if r["decision"] == "accept" else r["requirement"]
         assert got == want, f"scenario bundle {name}: expected {want}, core evaluator said {r}"
     embed("play-template.html", "/*VALIDATIONS*/null", results, "play.html")
+    downloads(examples, bundles)
     print("docs/ built (en at the root, es under es/); scenario decisions:",
           ", ".join(f"{n}={expected[n]}" for n in expected))
 

@@ -50,6 +50,10 @@ for page in docs/index.html docs/play.html docs/es/index.html docs/es/play.html;
     stale=1
   fi
 done
+if ! git diff --quiet -- docs/bundles 2>/dev/null || [ -n "$(git ls-files --others --exclude-standard -- docs/bundles 2>/dev/null)" ]; then
+  echo "docs/bundles was stale and has been rebuilt: review and stage it"
+  stale=1
+fi
 [ "$stale" -eq 0 ] || exit 1
 
 echo "== links"

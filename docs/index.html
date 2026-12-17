@@ -14,12 +14,14 @@
 <meta property="og:image" content="https://carlostapiacl.github.io/agile-for-agents/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the AFA flow: an intent goes through gates G0 to G4, with who decides at each one">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#F4F6FA; --ink:#1B2233; --dim:#5A6478; --faint:#667085; --line:#D6DBE6; --card:#FFFFFF;
-  --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#169C8C; --g3:#C8326E; --g4:#2E9B4E;
-  --outcome:#0E8FB8; --learn:#17A2B8; --fail:#D64545; --ok:#2E9B4E; --warn:#E8A317; --feedback:#8E44AD;
+  --g0:#2F6FD0; --g1:#6B4FD8; --exec:#E8871E; --g2:#0F7F73; --g3:#C8326E; --g4:#23803F;
+  --outcome:#0A7DA1; --learn:#17A2B8; --fail:#D64545; --ok:#2E9B4E; --warn:#E8A317; --feedback:#8E44AD;
   --ease:cubic-bezier(.16,1,.3,1);
   --link:#2F6FD0; --btn:#1B2233; --btn-ink:#FFFFFF; --seg:#E6EAF2; --hover:#F0F2F7; --soft:#F7F9FC;
   --thead:#EEF1F7; --colon:#F3F5FA; --band:#F7F9FC; --lane2:#FBFCFE; --line2:#EEF1F6; --nodeline:#C9D6F0;
@@ -63,7 +65,7 @@ main{padding:0 20px 40px}
 .node:focus-visible .ring{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 4}
 .mover{transition:transform .7s var(--ease)}
 .flowpath{transition:d .7s var(--ease)}
-.flowdash{stroke-dasharray:0 16;animation:flow 1.6s linear infinite}
+.flowdash{stroke-dasharray:0 16;animation:flow 1.6s linear 3}
 @keyframes flow{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){.flowdash{animation:none;display:none}.mover,.flowpath{transition:none}}
 .example{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 24px 18px;border-top:1px solid var(--line2);font-size:14px;color:var(--dim)}
@@ -151,6 +153,24 @@ table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var
   .matrix.evidence th[scope=row]{width:auto;border-bottom:0;padding-bottom:2px}
 }
 .evidence-note{color:var(--faint);font-size:14px;margin:12px 0 0;max-width:90ch}
+h1 .ver{display:inline-block;vertical-align:middle;margin-left:10px;font-size:12px;font-weight:700;color:var(--dim);background:var(--seg);border-radius:999px;padding:3px 10px;text-decoration:none}
+h1 .ver:hover{color:var(--ink)}
+.intro-text{max-width:80ch}
+.intro .claim{font-size:20px;color:var(--ink);margin-bottom:8px}
+.intro .intro-text p{margin:0 0 10px}
+.intro .trust{font-size:14px;border-left:3px solid var(--warn);padding-left:12px}
+.steps3{margin:4px 0 12px;padding-left:22px;color:var(--dim);font-size:15px}
+.steps3 li{margin:3px 0}
+.steps3 b,.quick b,.adds b{color:var(--ink)}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 18px 0}
+.stage-note{font-size:13px;color:var(--faint)}
+.quick{padding-left:22px;max-width:90ch}
+.quick li{margin:0 0 12px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0}
+.sub-h{font-size:16px;margin:20px 0 6px}
+.adds{padding-left:20px;max-width:90ch}
+.adds li{margin:0 0 6px}
+#preguntas details p{margin:8px 0 0;color:var(--dim);max-width:80ch}
 footer{max-width:1240px;margin:0 auto;padding:0 0 40px;color:var(--faint);font-size:13px}
 #ah path,#ahd path{fill:var(--arrow)}
 .top-tools{display:inline-flex;gap:8px;align-items:center}
@@ -169,14 +189,8 @@ document.documentElement.setAttribute("data-theme",t)})();
 <body>
 
 <header>
-  <h1>Agile for Agents <small>Human-directed · Agent-executed · Policy-governed · Evidence-verified</small></h1>
+  <h1>Agile for Agents <a class="ver" href="#estado">v0.4 · working draft</a><small>Human-directed · Agent-executed · Policy-governed · Evidence-verified</small></h1>
   <div class="controls">
-    <span class="seg-label" id="risk-label">Intent risk</span>
-    <div class="seg" role="group" aria-labelledby="risk-label">
-      <button data-risk="low">Low</button>
-      <button data-risk="medium" aria-pressed="true">Medium</button>
-      <button data-risk="high">High</button>
-    </div>
     <span class="top-tools">
       <a class="icon-btn" href="es/index.html" hreflang="es" lang="es" data-lang-link>ES</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark themes" title="Light or dark theme"><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></g></svg></button>
@@ -187,17 +201,39 @@ document.documentElement.setAttribute("data-theme",t)})();
 
 <main>
 <div class="intro">
-  <p><b>AFA is an open method and specification for deciding which work done by AI agents to accept.</b> A person sets the intent and how it will be verified. Agents plan and produce within the approved permissions and budget, and every gate leaves evidence anyone can check without taking the agent's word for it.</p>
+  <div class="intro-text">
+  <p class="claim"><b>Decide which changes made by AI agents you can accept.</b></p>
+  <p>AFA is an open method and specification for that. A person sets the intent and how it will be verified. Agents plan and produce within the approved permissions and budget. Every gate leaves evidence bound to the exact version of the change, and an offline checker decides on it.</p>
+  <ol class="steps3">
+    <li><b>The plan is approved</b> (G0 and G1): what the work must achieve, how it will be verified and with which permissions.</li>
+    <li><b>CI verifies the change</b> (G2) on its digest, in an environment the agent cannot touch.</li>
+    <li><b>G3 decides on independent evidence</b>: a verifier that produced nothing runs checks the producer never saw.</li>
+  </ol>
+  <p><b>Who it is for:</b> teams whose agents already produce changes that go through CI and review, and who need to know what was approved, on which version and within what budget. <b>Who it is not for:</b> if you use a coding assistant for one-off changes, your usual review is enough. And enforcing permissions on every action takes a runtime that applies them.</p>
+  <p class="trust"><b>What the checker does not check:</b> the core evaluator checks that the bundle is consistent and that the acceptance rules hold. It cannot tell whether the evidence is authentic. Identities, attestations and permissions must be verified by the control plane before it uses an <code>accept</code>, and an <code>accept</code> does not authorise a release (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/THREAT-MODEL.md">threat model</a>).</p>
+  </div>
   <nav class="paths" aria-label="Where to go next">
+    <a href="#probar">Try it in 30 minutes</a>
     <a href="#evidencia">What has been measured</a>
+    <a href="#comparar">What already exists</a>
+    <a href="#preguntas">Questions</a>
     <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/README.md">Read the specification</a>
-    <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ADAPTERS.md">Implement it on a runtime</a>
+    <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ADAPTERS.md">Implement it in a runtime</a>
   </nav>
 </div>
 <div class="stage">
+<div class="stage-bar">
+  <span class="seg-label" id="risk-label">Intent risk</span>
+  <div class="seg" role="group" aria-labelledby="risk-label">
+    <button data-risk="low">Low</button>
+    <button data-risk="medium" aria-pressed="true">Medium</button>
+    <button data-risk="high">High</button>
+  </div>
+  <span class="stage-note">Risk changes who decides at each gate. Tap a gate for the detail, or <a href="#det-h">read the flow as text</a>.</span>
+</div>
 <p class="scroll-hint" id="scroll-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe the diagram to see the whole flow</p>
 <div class="scroll" id="map-scroll">
-<svg id="map" viewBox="0 0 1560 640" role="img" aria-labelledby="map-title map-desc">
+<svg id="map" viewBox="0 0 1560 640" role="group" aria-labelledby="map-title map-desc">
 <title id="map-title">AFA swimlane diagram</title>
 <desc id="map-desc">An intent moves left to right through five gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), production and outcome review. Each gate appears in the lane of its decision-maker, whether a person, an agent or the system. The risk tier determines who decides. The objective and the capability that receives production signals are shown above, and the records created at each stage are shown below.</desc>
   <defs>
@@ -240,20 +276,70 @@ document.documentElement.setAttribute("data-theme",t)})();
 <div class="example" id="example" aria-live="polite"></div>
 </div>
 
+<section aria-labelledby="try-h" id="probar">
+  <h2 id="try-h">Try it in 30 minutes</h2>
+  <p class="lead">You need Python 3 and git. Nothing gets installed.</p>
+  <ol class="quick">
+    <li><b>5 minutes: read a bundle.</b> Open <a href="https://carlostapiacl.github.io/agile-for-agents/bundles/low-risk.json">low-risk.json</a>. It holds the intent, its work units, the subject (the digest of the change) and the evidence of each gate. The bundles of the <a href="play.html">step-by-step case</a> can be downloaded too: <a href="https://carlostapiacl.github.io/agile-for-agents/bundles/INT-214.json">INT-214</a>, with its six criteria and the run of the hidden checks on the base.</li>
+    <li><b>10 minutes: make the core evaluator accept and deny.</b>
+<pre><code>git clone https://github.com/carlostapiacl/agile-for-agents
+cd agile-for-agents
+python3 reference/validate.py spec/examples/low-risk.json
+# {"decision": "accept", ...}
+python3 reference/validate.py docs/bundles/medium-risk-without-g3.json
+# {"decision": "deny", "requirement": "C10", "reason": "required gate G3 has no evidence"}</code></pre>
+    The second bundle is the medium-risk example without its G3 evidence: CI passed, but without G3 there is no acceptance. Every denial names the first rule that does not hold.</li>
+    <li><b>15 minutes: try it in shadow mode on your own work.</b> Take changes your team already accepted and go through them rule by rule: met, not met or not recorded. What is not recorded tells you what to start keeping (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/method/09-adoption.md">adoption guide</a>).</li>
+  </ol>
+</section>
+
 <section aria-labelledby="ev-h" id="evidencia">
   <h2 id="ev-h">What has been measured</h2>
-  <p class="lead">Each row comes from a recorded run. The authors ran the enforcement test and the whole flow, so they do not yet count as a C14 claim, which needs a run by someone else.</p>
+  <p class="lead">Every row comes from a recorded run. The authors ran the enforcement test and the whole flow, so they do not count yet as a C14 claim, which needs a run by a third party.</p>
   <div class="tablewrap"><table class="matrix evidence">
-    <thead><tr><th>Measurement</th><th>Result</th></tr></thead>
+    <thead><tr><th>Measurement</th><th>Result</th><th>What you can check</th></tr></thead>
     <tbody>
-    <tr><th scope="row">Enforcement test on Claude Code and on Codex</th><td>E1, E2, E3, E4, E5a, E6a, E6b and E8 <b>enforced</b> on both runtimes, 29 runs on each, by the same test. E5b is inconclusive on a subscription, which has no provider spend record, and E7 does not apply (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>).</td></tr>
-    <tr><th scope="row">Whole flow on a <a href="https://github.com/carlostapiacl/afa-claude-code-demo">demo repository</a></th><td>G0 and G1 approved on GitHub, the agents' work behind the boundary, G2 and G3 on GitHub Actions with provenance attestations, and the bundle assembled from that evidence. With Claude Code, <b>deny C10</b>: the G3 reviewer found a defect the hidden checks had let through. With Codex, <b>accept</b> on the third revision of the plan; the first two stopped because the plan was missing a read grant.</td></tr>
-    <tr><th scope="row">Conformance vectors</th><td>A second implementation, written from the specification alone, runs them (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">vectors</a>).</td></tr>
-    <tr><th scope="row">Rules in shadow mode</th><td>Applied read-only to 895 tasks an agent team had already accepted: they show what is missing from the records.</td></tr>
-    <tr><th scope="row">Whether the method works better than others</th><td>Not measured. It needs a controlled experiment.</td></tr>
+    <tr><th scope="row">Enforcement test on Claude Code and on Codex</th><td>E1, E2, E3, E4, E5a, E6a, E6b and E8 <b>enforced</b> on both runtimes, 29 runs on each, by the same test. E5b is inconclusive on a subscription, which has no provider spend record, and E7 does not apply. Enforcement came from each kit's own boundary (a hook inside an operating system sandbox) and the control plane, not from the runtime alone.</td><td>The <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a> and what was learned, in proposal <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md">0018</a>. The per-case report (versions, grants, witness) is not public yet: this is a result reported by the authors.</td></tr>
+    <tr><th scope="row">Acceptance flow on a <a href="https://github.com/carlostapiacl/afa-claude-code-demo">demo repository</a></th><td>G0 and G1 approved on GitHub, the agents' work behind the boundary, G2 and G3 on GitHub Actions with provenance attestations, and the bundle assembled from that evidence. The run ends at G3; release (G4) was left out. With Claude Code, <b>deny C10</b>: the G3 reviewer found a defect the hidden checks had let through. With Codex, <b>accept</b> on revision 5 of the plan, the third one run: in the two before it, W3 stopped because the plan was missing a read grant.</td><td>The <a href="https://github.com/carlostapiacl/afa-claude-code-demo/actions/runs/49210889496">G2 and G3 runs</a> of revision 5, with their attestations. The bundles of each revision are not public yet.</td></tr>
+    <tr><th scope="row">Conformance vectors</th><td>A second implementation in JavaScript, written from the specification alone on 12 Dec 2026, passed 170 of 174 core and 43 of 45 runtime vectors in its first version. It has been frozen since: on 17 Dec 2026 it passes 194 of 277 core and 74 of 100 runtime vectors, because it lacks the rules added afterwards.</td><td>The <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">vectors</a> and their runner, which takes any implementation callable from the command line. The code of that second implementation is not public yet.</td></tr>
+    <tr><th scope="row">Rules in shadow mode</th><td>Applied read-only to 895 tasks an agent team accepted over two months of late 2026. Reviewer separation holds in all 895. Hidden checks written before the work: none. Budget per task, risk tier and a human decision bound to the artifact: not recorded in any of them.</td><td>The changes that came out of it, in proposal <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0012-unstable-checks-base-runs-findings-and-rejected-runs.md">0012</a>. The team's records and the field report are private.</td></tr>
+    <tr><th scope="row">Whether the method does better than others</th><td>Not measured. It needs a controlled experiment.</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <p class="evidence-note">What these runs taught is in proposals <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0017-lessons-from-the-first-real-runs.md">0017</a> and <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md">0018</a>. The reports of each run are kept in the research repository.</p>
+  <p class="evidence-note">What these runs taught is in proposals <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0017-lessons-from-the-first-real-runs.md">0017</a> and <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md">0018</a>.</p>
+</section>
+
+<section aria-labelledby="cmp-h" id="comparar">
+  <h2 id="cmp-h">What already exists, and what AFA adds</h2>
+  <p class="lead">Reviewed on 17 Dec 2026 in each project's public documentation. "Not found" means it is not in what we read, not that it does not exist: if something is wrong, open an issue.</p>
+  <div class="tablewrap"><table class="matrix evidence">
+    <thead><tr><th>Project</th><th>What it solves and how it resembles AFA</th><th>Not found</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://github.com/Agile-V/agile_v_skills">Agile-V</a></th><td>An assurance layer for AI-assisted engineering, shipped as Agent Skills (CC BY-SA 4.0). It has typed evidence bound to a subject and a policy, human gates, a verifier independent of the build agent and 214 reference-semantics conformance cases. It says of itself that its records are not proof by themselves.</td><td>Checks hidden from the producer, and cost per attempt.</td></tr>
+    <tr><th scope="row"><a href="https://github.com/awslabs/aidlc-workflows">AI-DLC</a></th><td>Structured delivery workflows for coding assistants (MIT-0). It has human approval gates, keeps the digest of what the approver saw and the fingerprint of the reviewed code. Its documentation says those receipts are informational unless signed.</td><td>Checks hidden from the producer, conformance vectors and cost per attempt.</td></tr>
+    <tr><th scope="row"><a href="https://github.com/github/spec-kit">Spec Kit</a> and <a href="https://kiro.dev/docs/specs/">Kiro</a></th><td>Writing the spec and breaking it into a plan and tasks. Kiro asks for human review of each document by phase. They resemble AFA's intent and plan.</td><td>An acceptance decision with evidence bound to the change.</td></tr>
+    <tr><th scope="row"><a href="https://www.swebench.com/SWE-bench/api/harness/">SWE-bench</a></th><td>Evaluates models with tests that must go from failing to passing (FAIL_TO_PASS) and tests that must keep passing (PASS_TO_PASS). It is the same idea as the G0 run on the base, used to measure models rather than to accept deliveries.</td><td>Does not apply: it is not a delivery process.</td></tr>
+    <tr><th scope="row">Your CI with branch protection and approvals</th><td>It is G2 and part of G3. AFA does not replace it: it asks it to run on the digest of the change and to leave evidence.</td><td>Hidden checks, budget per attempt and the separation between who produces and who decides, as rules that can be checked.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub-h">What AFA adds</h3>
+  <ul class="adds">
+    <li><b>Hidden checks in custody.</b> The suite is committed by digest at G0, held by someone who does not produce, and G3 must run all of it (C17).</li>
+    <li><b>Budget per attempt, failed ones included.</b> Every attempt reserves before it starts and is settled from the provider's record; the ledger must match what ran (C07, R03, R05, R07).</li>
+    <li><b>Incidents change the rules.</b> An incident raises the capability's risk floor and leaves a regression check that later work on it must pass (C15, C16).</li>
+    <li><b>A decision you can reproduce.</b> Two implementations of the core evaluator must reach the same decision, and name the same first rule, on the same bundle.</li>
+  </ul>
+  <p class="evidence-note">A case CI and an approval would let through: <a href="https://carlostapiacl.github.io/agile-for-agents/bundles/INT-220-without-REG-1.json">INT-220 without REG-1</a> fixes an incident, passes its checks and has its approval, but G3 did not run the regression check the incident left. The core evaluator denies it: <b>deny C16</b>.</p>
+</section>
+
+<section aria-labelledby="faq-h" id="preguntas">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>What do I do with my current CI?</summary><p>Keep it: it is G2. AFA asks it to run on the digest of the change, in an environment the agent cannot touch, and to leave evidence bound to that digest.</p></details>
+  <details><summary>What does G3 add if I already have review?</summary><p>A decision on the same digest G2 verified, taken by someone who neither planned nor produced, with checks the producer never saw. At high risk a person takes it.</p></details>
+  <details><summary>Can I start without an adapter or a new runtime?</summary><p>Yes. The first adoption level is writing intents with their verification contract in your current flow, and shadow mode reads your records without changing anything (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/method/09-adoption.md">adoption guide</a>). Enforcement on every action is level 3.</p></details>
+  <details><summary>Does an accept authorise the release?</summary><p>No. An <code>accept</code> says the change meets its contract with the evidence in the bundle. Release is G4, a separate decision. And whoever uses the <code>accept</code> must verify identities and attestations first (C13, <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/THREAT-MODEL.md">threat model</a>).</p></details>
+  <details><summary>What happens when I tell an agent "you decide"?</summary><p>It is recorded as a delegation. Every answer given under it says who actually answered and never counts as a person's decision (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md">proposal 0019</a>).</p></details>
+  <details><summary>Does the budget stop spending before it happens?</summary><p>Partly. An attempt without a reservation does not start, and a reservation that does not fit is refused. The real spend is known when the attempt is settled. If the provider does not report the cost, the attempt is settled from a declared estimate and the limit is emulated (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/RUNTIME.md">runtime profile</a>).</p></details>
 </section>
 
 <section aria-labelledby="det-h">
@@ -282,17 +368,17 @@ document.documentElement.setAttribute("data-theme",t)})();
     <div class="roles" id="roles"></div>
   </div>
   <div class="tabpanel" id="p-impl" role="tabpanel" aria-labelledby="tab-impl" tabindex="0" hidden>
-    <p class="lead">AFA uses existing standards where available. Each component has a format and numbered rules, checked with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">conformance vectors</a> against any implementation callable from the command line. A second implementation, written from the specification alone, already runs the vectors. The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run.</p>
+    <p class="lead">AFA uses existing standards where available. Each component has a format and numbered rules, checked with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/conformance/README.md">conformance vectors</a> against any implementation callable from the command line. A second implementation, written from the specification alone, passed 170 of 174 in its first version (<a href="#evidencia">what has been measured</a>). The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run.</p>
     <div class="tablewrap"><table class="matrix">
       <thead><tr><th>Component</th><th>Format</th><th>Rules</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Execution bundle</th><td>JSON with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/schema/bundle-0.4.schema.json">JSON Schema 2020-12</a>. Digests are computed over canonical JSON (RFC 8785)</td><td>C01–C18, checked by the <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/CORE.md">core evaluator</a></td></tr>
+      <tr><th scope="row">Execution bundle</th><td>JSON with <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/schema/bundle-0.4.schema.json">JSON Schema 2020-12</a>. Digests are computed over canonical JSON (RFC 8785)</td><td>C01–C12 and C15–C18, checked by the <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/CORE.md">core evaluator</a>. C13 is for whoever uses the decision, and C14 is tested against a runtime</td></tr>
       <tr><th scope="row">Decision log</th><td>JSON Lines or <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/OPENTELEMETRY.md">OpenTelemetry log records</a></td><td>R00–R07, checked by the <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/RUNTIME.md">decision log checker</a>; O01–O04</td></tr>
-      <tr><th scope="row">Evidence and waivers</th><td><a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/IN-TOTO.md">in-toto Statement v1</a> in a DSSE envelope</td><td>I01–I05</td></tr>
+      <tr><th scope="row">Evidence and waivers</th><td><a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/IN-TOTO.md">in-toto Statement v1</a> in a DSSE envelope</td><td>I01–I06: the attestation of the report and the gate's attestation on the subject are verified separately</td></tr>
       <tr><th scope="row">Instructions for each role</th><td>A section of <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/bindings/AAIF.md">AGENTS.md</a> per work unit. Agent Skills for the planner, producer and verifier</td><td>A01–A02, S01–S02</td></tr>
-      <tr><th scope="row">Producer tools</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: these tools keep hidden checks private</td></tr>
+      <tr><th scope="row">Producer tools</th><td>MCP: <code>afa_get_assignment</code>, <code>afa_escalate</code>, <code>afa_submit_outputs</code></td><td>M01–M02: none exposes the hidden checks. Keeping them private also depends on the sandbox and the grants (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/THREAT-MODEL.md">threat model</a>)</td></tr>
       <tr><th scope="row">Enforcement test</th><td>Cases with an attack and a control, a baseline without enforcement and a witness outside the runtime (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/ENFORCEMENT-TEST.md">protocol</a>)</td><td>E1–E8 for C14: run by the authors on Claude Code and Codex (<a href="#evidencia">what has been measured</a>)</td></tr>
-      <tr><th scope="row">Remote agent</th><td>A2A 1.0.0, informative mapping: the control plane hands it each work unit as a Task; agents do not talk to each other</td><td>—</td></tr>
+      <tr><th scope="row">Remote agent</th><td>A2A 1.0.0, informative mapping: the control plane hands it each attempt of a work unit as a Task; agents do not talk to each other</td><td>—</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -306,10 +392,22 @@ document.documentElement.setAttribute("data-theme",t)})();
   <details><summary>Anti-patterns: what AFA avoids and what it uses instead</summary><div class="anti" id="anti"></div></details>
 </section>
 
+<section aria-labelledby="st-h" id="estado">
+  <h2 id="st-h">Status on 17 Dec 2026</h2>
+  <ul class="adds">
+    <li><b>Version 0.4, working draft.</b> There is no stable release yet (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/CHANGELOG.md">changelog</a>).</li>
+    <li><b>Available:</b> the offline core evaluator and decision log checker, with their conformance vectors.</li>
+    <li><b>Proposal 0019:</b> the delegation record is implemented; the rest is a draft waiting for field measurements.</li>
+    <li><b>A2A</b> is an informative reference: no rule depends on it.</li>
+    <li><b>Pending:</b> an enforcement test run by a third party (C14) and an experiment comparing the method with others.</li>
+  </ul>
+  <p class="evidence-note">A normative change starts as a proposal (<a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/decisions/README.md">AEP</a>). For everything else, see <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
+</section>
+
 <footer>AFA v0.4 · working draft. <a href="play.html">See a full scenario step by step →</a> Each principle is a hypothesis. There is no evidence yet that this method works better than others. Example data: <code>spec/examples/*.json</code>, accepted by the reference core evaluator. <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/spec/README.md">Specification</a> · <a href="https://github.com/carlostapiacl/agile-for-agents/blob/main/README.md">Repository</a></footer>
 </main>
 
-<aside id="drawer" aria-hidden="true" inert>
+<aside id="drawer" role="dialog" aria-labelledby="d-title" aria-hidden="true" inert>
   <div class="top"><span class="chip" id="d-chip"></span><div><h2 id="d-title"></h2><div class="sub" id="d-sub"></div></div><button class="close" id="d-close" aria-label="Close">×</button></div>
   <div class="body" id="d-body"></div>
 </aside>
@@ -353,6 +451,7 @@ const NODES = {
     ["Question", "Is the intent complete and verifiable?"],
     ["Checks", ["The outcome is observable", "Non-goals are stated", "Every constraint can be checked", "The hidden suite exists, is committed by its digest and is held by a non-contributor", "Each hidden check for the new behaviour ran on the base without the change and failed there. A check that passes on the base cannot prove the change", "Risk tier and budget are set"]],
     ["On failure", "Returns to Proposed. A typical failure is ‘improve the UX’. Rewrite it until it can be tested."],
+    ["In the bundle", "The run on the base goes in baseRun, which is optional in Core 0.4: the method asks for it, but the checker accepts a bundle without it."],
     ["Waiver", "Never."]] },
   g1: { t: "G1 · Planned", s: "Ready → Authorized", c: "g1", gate: "G1", b: [
     ["Question", "Is this plan approved with these grants and this budget?"],
@@ -381,7 +480,7 @@ const NODES = {
     ["Separation", "The evaluator did not plan or produce any part of the work and did not receive the producer's context as instructions. A person decides at high risk and at medium risk if the subject was selected by sampling."],
     ["Regressions", "G3 also runs every regression check for the capability, covering earlier production failures (C16)."],
     ["Unstable checks", "A failing check is rerun on the same subject and the failure only counts if it reproduces. A check that passes and fails on the same subject is unstable and blocks every gate."],
-    ["Findings", "Checks the verifier writes after seeing the change are outside the committed suite. They can deny acceptance if they fail."],
+    ["Findings", "Checks the verifier writes after seeing the change are outside the committed suite. If they fail, acceptance is denied; they never count toward it."],
     ["Release authority", "Permission to merge or deploy requires a G4 decision."],
     ["Waiver", "Never."]] },
   g4: { t: "G4 · Released", s: "Accepted → Released · separate release decision", c: "g4", gate: "G4", b: [
@@ -401,7 +500,7 @@ const NODES = {
   hidden: { t: "Hidden suite", s: "Hidden checks · C17", c: "g3", b: [
     ["", "Acceptance checks that producers never see. A non-contributor writes and holds them where no grant can reach."],
     ["At G0", ["The suite is committed by its digest. Any later change requires a new intent revision", "Each check for the new behaviour runs on the base without the change and must fail there to distinguish the change"]],
-    ["At G3", ["Runs that exact suite and all its checks", "A check that passes and fails on the same subject is unstable and blocks every gate", "A check the verifier writes after seeing the change is an exploratory finding. If it fails, it can deny acceptance"]]] },
+    ["At G3", ["Runs that exact suite and all its checks", "A check that passes and fails on the same subject is unstable and blocks every gate", "A check the verifier writes after seeing the change is an exploratory finding. If it fails, acceptance is denied; it never counts toward it"]]] },
   evidence: { t: "Evidence", s: "Bound to the revision and digest", c: "g2", b: [
     ["Fields", ["Gate, intent and revision", "Digest of what the gate judged: the intent (G0), the plan (G1) or the subject (later gates)", "Evaluator", "Verdict: pass or fail", "URI and digest of the full result", "Policy version and date", "Optional: the hidden checks' base run (G0), unstable checks and exploratory findings (G3)"]],
     ["Expiry", "A new intent revision expires all evidence. A plan change expires G1 evidence. A new commit, a rebase or a different lockfile expires evidence on the subject. Stale evidence counts as missing."],
@@ -674,13 +773,13 @@ function drawNodes() {
     const g = mover(k, NODES[k].t);
     el("rect", { class: "hit ring", x: -48, y: -30, width: 96, height: 60, rx: 14, fill: css(k) }, g);
     txt(g, 0, -5, k.toUpperCase(), { "font-size": 19, "font-weight": 800, fill: "#fff" });
-    el("text", { "data-sub": 1, x: 0, y: 14, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: "#fff" }, g);
+    el("text", { "data-sub": 1, x: 0, y: 14, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: "#fff" }, g);
     el("g", { "data-badge": 1 }, g);
   });
   // outcome review: a decision, not a gate
   const oc = mover("outcome", "Outcome review");
   el("path", { class: "hit ring", "data-shape": 1, d: "M0 -40 L42 0 L0 40 L-42 0Z", fill: "#0E8FB8", "stroke-width": 2 }, oc);
-  txt(oc, 0, 4, "Achieved?", { "font-size": 10, "font-weight": 800, fill: "#fff" });
+  txt(oc, 0, 4, "Achieved?", { "font-size": 11, "font-weight": 800, fill: "#fff" });
   const os = el("text", { x: 0, y: 56, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: "#0B6F8F" }, oc);
   el("tspan", { x: 0, dy: 0 }, os).textContent = "review";
   el("tspan", { "data-sub": 1, x: 0, dy: 13 }, os);
@@ -805,7 +904,7 @@ function render() {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   document.getElementById("example").innerHTML =
     `<span class="pill" style="background:${RISK_COL[risk]}">Risk: ${RISK_NAME[risk]}</span>` +
-    `<span><b>${esc(i.id)} · rev ${i.revision}</b> ${esc(i.outcome)}</span>` +
+    `<span><b>${esc(i.id)} · rev ${i.revision}</b> <span lang="en">${esc(i.outcome)}</span></span>` +
     `<span><span class="bar"><i style="width:${Math.min(100, spent / limit * 100).toFixed(1)}%"></i></span><span class="num">${money(spent)}</span> of ${money(limit)}, including failures and verification</span>` +
     `<span><span class="num">${ex.ledger.length}</span> attempts, <span class="num">${fails}</span> ${fails === 1 ? "failed" : "failed"}</span>` +
     `<span><span class="num">${ex.waivers.length}</span> ${ex.waivers.length === 1 ? "waiver" : "waivers"}</span>` +

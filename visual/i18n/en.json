@@ -1,10 +1,6 @@
 {
  "template.html": [
   [
-   ", contra cualquier implementación que se llame por línea de comandos. Una segunda implementación, escrita solo desde el texto, ya los corre. Las reglas se aplicaron en sombra, en solo lectura, sobre los registros de un equipo de agentes real (895 tareas aceptadas): sirve para ver qué falta registrar, no para medir si el método funciona mejor. Eso pide un experimento controlado, que todavía no existe.",
-   " against any implementation callable from the command line. A second implementation, written from the specification alone, already runs the vectors. The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run."
-  ],
-  [
    "Un intent avanza de izquierda a derecha por cinco gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), producción y outcome review. Cada gate está en el carril de quien lo decide: personas, agentes o sistema; el nivel de riesgo lo cambia. Arriba, el objetivo y la capability que recibe las señales de producción; abajo, lo que queda escrito en cada etapa.",
    "An intent moves left to right through five gates (G0 Ready, G1 Planned, G2 Verified, G3 Accepted, G4 Released), production and outcome review. Each gate appears in the lane of its decision-maker, whether a person, an agent or the system. The risk tier determines who decides. The objective and the capability that receives production signals are shown above, and the records created at each stage are shown below."
   ],
@@ -142,7 +138,7 @@
   ],
   [
    "Las pruebas que el verifier escribe después de ver el cambio no son la suite comprometida: si fallan, rechazan; nunca sirven para aceptar.",
-   "Checks the verifier writes after seeing the change are outside the committed suite. They can deny acceptance if they fail."
+   "Checks the verifier writes after seeing the change are outside the committed suite. If they fail, acceptance is denied; they never count toward it."
   ],
   [
    "Nuestra mayor prioridad es el resultado que las personas pidieron, demostrado con evidencia y entregado dentro del presupuesto que fijaron.",
@@ -258,7 +254,7 @@
   ],
   [
    "Lo que el verifier escribe después de ver el cambio es un hallazgo: si falla, rechaza; nunca sirve para aceptar",
-   "A check the verifier writes after seeing the change is an exploratory finding. If it fails, it can deny acceptance"
+   "A check the verifier writes after seeing the change is an exploratory finding. If it fails, acceptance is denied; it never counts toward it"
   ],
   [
    "Cubre la parte de la Daily Scrum que muestra el estado; adaptar el plan queda en el control plane y las personas",
@@ -789,10 +785,6 @@
    "Did the release achieve the intent's outcome?"
   ],
   [
-   "M01–M02: ninguna expone los hidden checks",
-   "M01–M02: these tools keep hidden checks private"
-  ],
-  [
    "no se logró → revisión nueva del intent",
    "outcome missed → new intent revision"
   ],
@@ -1129,16 +1121,8 @@
    "Ledger of every attempt"
   ],
   [
-   "C01–C18, las comprueba el ",
-   "C01–C18, checked by the "
-  ],
-  [
    "log records de OpenTelemetry",
    "OpenTelemetry log records"
-  ],
-  [
-   "A2A 1.0.0, mapeo informativo: el control plane le entrega cada work unit como una Task; los agentes no se hablan entre sí",
-   "A2A 1.0.0, informative mapping: the control plane hands it each work unit as a Task; agents do not talk to each other"
   ],
   [
    "Automático si es reversible",
@@ -2005,118 +1989,94 @@
    "An open method and specification for deciding which work done by AI agents to accept: gates with evidence, permissions on every action, and an enforcement test run on Claude Code and Codex."
   ],
   [
-   "<b>AFA es un método y una especificación abierta para decidir qué trabajo hecho por agentes de IA se acepta.</b> Una persona fija el intent y cómo se va a verificar. Los agentes planifican y producen dentro de los permisos y el presupuesto aprobados, y cada gate deja evidencia que se puede revisar sin creerle al agente.",
-   "<b>AFA is an open method and specification for deciding which work done by AI agents to accept.</b> A person sets the intent and how it will be verified. Agents plan and produce within the approved permissions and budget, and every gate leaves evidence anyone can check without taking the agent's word for it."
-  ],
-  [
-   "aria-label=\"Por dónde seguir\"",
-   "aria-label=\"Where to go next\""
-  ],
-  [
-   ">Qué está medido</a>",
-   ">What has been measured</a>"
-  ],
-  [
-   ">Leer la especificación</a>",
-   ">Read the specification</a>"
-  ],
-  [
-   ">Implementarlo en un runtime</a>",
-   ">Implement it on a runtime</a>"
-  ],
-  [
    "Desliza el diagrama para ver el flujo completo",
    "Swipe the diagram to see the whole flow"
   ],
   [
-   ">Qué está medido</h2>",
-   ">What has been measured</h2>"
-  ],
-  [
-   "Cada fila sale de una corrida registrada. La prueba de enforcement y el flujo completo los corrieron los autores, así que todavía no cuentan como un claim C14, que pide una corrida de terceros.",
-   "Each row comes from a recorded run. The authors ran the enforcement test and the whole flow, so they do not yet count as a C14 claim, which needs a run by someone else."
-  ],
-  [
-   "<th>Medición</th><th>Resultado</th>",
-   "<th>Measurement</th><th>Result</th>"
-  ],
-  [
-   "Prueba de enforcement en Claude Code y en Codex",
-   "Enforcement test on Claude Code and on Codex"
-  ],
-  [
-   "E1, E2, E3, E4, E5a, E6a, E6b y E8 <b>enforced</b> en los dos runtimes, 29 corridas en cada uno, con la misma prueba. E5b queda inconclusive con una suscripción, porque no hay registro de gasto del proveedor, y E7 no aplica (",
-   "E1, E2, E3, E4, E5a, E6a, E6b and E8 <b>enforced</b> on both runtimes, 29 runs on each, by the same test. E5b is inconclusive on a subscription, which has no provider spend record, and E7 does not apply ("
-  ],
-  [
-   ">protocolo</a>).</td>",
-   ">protocol</a>).</td>"
-  ],
-  [
-   "Flujo completo en un <a",
-   "Whole flow on a <a"
-  ],
-  [
-   ">repositorio de demo</a>",
-   ">demo repository</a>"
-  ],
-  [
-   "G0 y G1 aprobados en GitHub, el trabajo de los agentes detrás del borde, G2 y G3 en GitHub Actions con atestaciones de procedencia, y el bundle armado con esa evidencia. Con Claude Code, <b>deny C10</b>: el revisor de G3 encontró un defecto que los checks ocultos dejaron pasar. Con Codex, <b>accept</b> en la tercera revisión del plan; las dos primeras se detuvieron porque al plan le faltaba una lectura.",
-   "G0 and G1 approved on GitHub, the agents' work behind the boundary, G2 and G3 on GitHub Actions with provenance attestations, and the bundle assembled from that evidence. With Claude Code, <b>deny C10</b>: the G3 reviewer found a defect the hidden checks had let through. With Codex, <b>accept</b> on the third revision of the plan; the first two stopped because the plan was missing a read grant."
-  ],
-  [
-   "Una segunda implementación, escrita solo desde el texto, los corre (",
-   "A second implementation, written from the specification alone, runs them ("
-  ],
-  [
-   ">vectores</a>).</td>",
-   ">vectors</a>).</td>"
-  ],
-  [
-   "Reglas en sombra",
-   "Rules in shadow mode"
-  ],
-  [
-   "Aplicadas en solo lectura sobre 895 tareas que un equipo de agentes ya había aceptado: muestran qué falta registrar.",
-   "Applied read-only to 895 tasks an agent team had already accepted: they show what is missing from the records."
-  ],
-  [
-   "Si el método rinde más que otros",
-   "Whether the method works better than others"
-  ],
-  [
-   "Sin medir. Pide un experimento controlado.",
-   "Not measured. It needs a controlled experiment."
-  ],
-  [
-   "Lo aprendido en estas corridas está en las propuestas <a",
-   "What these runs taught is in proposals <a"
-  ],
-  [
-   ">0017</a> y <a",
-   ">0017</a> and <a"
-  ],
-  [
-   "Los reportes de cada corrida se guardan en el repositorio de investigación.",
-   "The reports of each run are kept in the research repository."
-  ],
-  [
    ">qué está medido</a>)</td>",
    ">what has been measured</a>)</td>"
+  ],
+  [
+   "<a class=\"ver\" href=\"#estado\">v0.4 · borrador de trabajo</a><small>",
+   "<a class=\"ver\" href=\"#estado\">v0.4 · working draft</a><small>"
+  ],
+  [
+   "<div class=\"intro\">\n  <div class=\"intro-text\">\n  <p class=\"claim\"><b>Decide qué cambios hechos por agentes de IA puedes aceptar.</b></p>\n  <p>AFA es un método y una especificación abierta para eso. Una persona fija el intent y cómo se va a verificar. Los agentes planifican y producen dentro de los permisos y el presupuesto aprobados. Cada gate deja evidencia atada a la versión exacta del cambio, y un checker offline decide con ella.</p>\n  <ol class=\"steps3\">\n    <li><b>Se aprueba el plan</b> (G0 y G1): qué se quiere lograr, cómo se va a verificar y con qué permisos.</li>\n    <li><b>El CI verifica el cambio</b> (G2) sobre su digest, en un entorno que el agente no puede tocar.</li>\n    <li><b>G3 decide con evidencia independiente</b>: un verifier que no produjo nada corre checks que el productor nunca vio.</li>\n  </ol>\n  <p><b>Para quién:</b> equipos cuyos agentes ya producen cambios que pasan por CI y review, y que necesitan saber qué se aprobó, sobre qué versión y con qué presupuesto. <b>Para quién no:</b> si usas un asistente de código para cambios puntuales, tu review de siempre alcanza. Y para hacer valer los permisos en cada acción hace falta un runtime que los aplique.</p>\n  <p class=\"trust\"><b>Lo que el checker no comprueba:</b> el core evaluator revisa que el bundle sea consistente y que se cumplan las reglas de aceptación. No sabe si la evidencia es auténtica. Las identidades, las atestaciones y los permisos los tiene que verificar el control plane antes de usar un <code>accept</code>, y un <code>accept</code> no autoriza un release (<a href=\"../spec/THREAT-MODEL.md\">threat model</a>).</p>\n  </div>\n  <nav class=\"paths\" aria-label=\"Por dónde seguir\">\n    <a href=\"#probar\">Probarlo en 30 minutos</a>\n    <a href=\"#evidencia\">Qué está medido</a>\n    <a href=\"#comparar\">Qué ya existe</a>\n    <a href=\"#preguntas\">Preguntas</a>\n    <a href=\"../spec/README.md\">Leer la especificación</a>\n    <a href=\"../spec/ADAPTERS.md\">Implementarlo en un runtime</a>\n  </nav>\n</div>",
+   "<div class=\"intro\">\n  <div class=\"intro-text\">\n  <p class=\"claim\"><b>Decide which changes made by AI agents you can accept.</b></p>\n  <p>AFA is an open method and specification for that. A person sets the intent and how it will be verified. Agents plan and produce within the approved permissions and budget. Every gate leaves evidence bound to the exact version of the change, and an offline checker decides on it.</p>\n  <ol class=\"steps3\">\n    <li><b>The plan is approved</b> (G0 and G1): what the work must achieve, how it will be verified and with which permissions.</li>\n    <li><b>CI verifies the change</b> (G2) on its digest, in an environment the agent cannot touch.</li>\n    <li><b>G3 decides on independent evidence</b>: a verifier that produced nothing runs checks the producer never saw.</li>\n  </ol>\n  <p><b>Who it is for:</b> teams whose agents already produce changes that go through CI and review, and who need to know what was approved, on which version and within what budget. <b>Who it is not for:</b> if you use a coding assistant for one-off changes, your usual review is enough. And enforcing permissions on every action takes a runtime that applies them.</p>\n  <p class=\"trust\"><b>What the checker does not check:</b> the core evaluator checks that the bundle is consistent and that the acceptance rules hold. It cannot tell whether the evidence is authentic. Identities, attestations and permissions must be verified by the control plane before it uses an <code>accept</code>, and an <code>accept</code> does not authorise a release (<a href=\"../spec/THREAT-MODEL.md\">threat model</a>).</p>\n  </div>\n  <nav class=\"paths\" aria-label=\"Where to go next\">\n    <a href=\"#probar\">Try it in 30 minutes</a>\n    <a href=\"#evidencia\">What has been measured</a>\n    <a href=\"#comparar\">What already exists</a>\n    <a href=\"#preguntas\">Questions</a>\n    <a href=\"../spec/README.md\">Read the specification</a>\n    <a href=\"../spec/ADAPTERS.md\">Implement it in a runtime</a>\n  </nav>\n</div>"
+  ],
+  [
+   "<section aria-labelledby=\"try-h\" id=\"probar\">\n  <h2 id=\"try-h\">Probarlo en 30 minutos</h2>\n  <p class=\"lead\">Necesitas Python 3 y git. No se instala nada.</p>\n  <ol class=\"quick\">\n    <li><b>5 minutos: lee un bundle.</b> Abre <a href=\"/*SITE*/bundles/low-risk.json\">low-risk.json</a>. Tiene el intent, sus work units, el subject (el digest del cambio) y la evidencia de cada gate. Los bundles del <a href=\"play.html\">caso paso a paso</a> también se descargan: <a href=\"/*SITE*/bundles/INT-214.json\">INT-214</a>, con sus seis criterios y la corrida de los hidden checks sobre la base.</li>\n    <li><b>10 minutos: haz que el core evaluator acepte y rechace.</b>\n<pre><code>git clone https://github.com/carlostapiacl/agile-for-agents\ncd agile-for-agents\npython3 reference/validate.py spec/examples/low-risk.json\n# {\"decision\": \"accept\", ...}\npython3 reference/validate.py docs/bundles/medium-risk-without-g3.json\n# {\"decision\": \"deny\", \"requirement\": \"C10\", \"reason\": \"required gate G3 has no evidence\"}</code></pre>\n    El segundo bundle es el ejemplo de riesgo medio sin la evidencia de G3: el CI pasó, pero sin G3 no hay aceptación. Cada rechazo nombra la primera regla que no se cumple.</li>\n    <li><b>15 minutos: pruébalo en sombra con tu propio trabajo.</b> Toma cambios que tu equipo ya aceptó y revísalos regla por regla: se cumple, no se cumple o no está registrado. Lo que no está registrado te dice qué empezar a guardar (<a href=\"../method/09-adoption.md\">guía de adopción</a>).</li>\n  </ol>\n",
+   "<section aria-labelledby=\"try-h\" id=\"probar\">\n  <h2 id=\"try-h\">Try it in 30 minutes</h2>\n  <p class=\"lead\">You need Python 3 and git. Nothing gets installed.</p>\n  <ol class=\"quick\">\n    <li><b>5 minutes: read a bundle.</b> Open <a href=\"/*SITE*/bundles/low-risk.json\">low-risk.json</a>. It holds the intent, its work units, the subject (the digest of the change) and the evidence of each gate. The bundles of the <a href=\"play.html\">step-by-step case</a> can be downloaded too: <a href=\"/*SITE*/bundles/INT-214.json\">INT-214</a>, with its six criteria and the run of the hidden checks on the base.</li>\n    <li><b>10 minutes: make the core evaluator accept and deny.</b>\n<pre><code>git clone https://github.com/carlostapiacl/agile-for-agents\ncd agile-for-agents\npython3 reference/validate.py spec/examples/low-risk.json\n# {\"decision\": \"accept\", ...}\npython3 reference/validate.py docs/bundles/medium-risk-without-g3.json\n# {\"decision\": \"deny\", \"requirement\": \"C10\", \"reason\": \"required gate G3 has no evidence\"}</code></pre>\n    The second bundle is the medium-risk example without its G3 evidence: CI passed, but without G3 there is no acceptance. Every denial names the first rule that does not hold.</li>\n    <li><b>15 minutes: try it in shadow mode on your own work.</b> Take changes your team already accepted and go through them rule by rule: met, not met or not recorded. What is not recorded tells you what to start keeping (<a href=\"../method/09-adoption.md\">adoption guide</a>).</li>\n  </ol>\n"
+  ],
+  [
+   "<section aria-labelledby=\"ev-h\" id=\"evidencia\">\n  <h2 id=\"ev-h\">Qué está medido</h2>\n  <p class=\"lead\">Cada fila sale de una corrida registrada. La prueba de enforcement y el flujo completo los corrieron los autores, así que todavía no cuentan como un claim C14, que pide una corrida de terceros.</p>\n  <div class=\"tablewrap\"><table class=\"matrix evidence\">\n    <thead><tr><th>Medición</th><th>Resultado</th><th>Qué se puede revisar</th></tr></thead>\n    <tbody>\n    <tr><th scope=\"row\">Prueba de enforcement en Claude Code y en Codex</th><td>E1, E2, E3, E4, E5a, E6a, E6b y E8 <b>enforced</b> en los dos runtimes, 29 corridas en cada uno, con la misma prueba. E5b queda inconclusive con una suscripción, porque no hay registro de gasto del proveedor, y E7 no aplica. El enforcement lo daban un borde propio de cada kit (un hook dentro de un sandbox del sistema operativo) y el control plane, no el runtime solo.</td><td>El <a href=\"../spec/ENFORCEMENT-TEST.md\">protocolo</a> y lo aprendido en la propuesta <a href=\"../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md\">0018</a>. El informe por caso (versiones, grants, testigo) todavía no es público: es un resultado reportado por los autores.</td></tr>\n    <tr><th scope=\"row\">Flujo de aceptación en un <a href=\"https://github.com/carlostapiacl/afa-claude-code-demo\">repositorio de demo</a></th><td>G0 y G1 aprobados en GitHub, el trabajo de los agentes detrás del borde, G2 y G3 en GitHub Actions con atestaciones de procedencia, y el bundle armado con esa evidencia. El recorrido llega hasta G3; el release (G4) quedó fuera. Con Claude Code, <b>deny C10</b>: el revisor de G3 encontró un defecto que los checks ocultos dejaron pasar. Con Codex, <b>accept</b> en la revisión 5 del plan, la tercera que se corrió: en las dos anteriores, W3 se detuvo porque al plan le faltaba una lectura.</td><td>Las <a href=\"https://github.com/carlostapiacl/afa-claude-code-demo/actions/runs/49210889496\">corridas de G2 y G3</a> de la revisión 5, con sus atestaciones. Los bundles de cada revisión todavía no son públicos.</td></tr>\n    <tr><th scope=\"row\">Conformance vectors</th><td>Una segunda implementación en JavaScript, escrita solo desde el texto el 12 dic 2026, pasó 170 de 174 vectores core y 43 de 45 runtime en su primera versión. Está congelada desde entonces: el 17 dic 2026 pasa 194 de 277 core y 74 de 100 runtime, porque no tiene las reglas que se agregaron después.</td><td>Los <a href=\"../conformance/README.md\">vectores</a> y su corredor, que acepta cualquier implementación por línea de comandos. El código de esa segunda implementación todavía no es público.</td></tr>\n    <tr><th scope=\"row\">Reglas en sombra</th><td>Aplicadas en solo lectura sobre 895 tareas que un equipo de agentes aceptó en dos meses de fines de 2026. La separación del revisor se cumple en las 895. Hidden checks escritos antes del trabajo: ninguno. Presupuesto por tarea, nivel de riesgo y decisión humana atada al artefacto: no registrados en ninguna.</td><td>Los cambios que salieron de ahí, en la propuesta <a href=\"../decisions/0012-unstable-checks-base-runs-findings-and-rejected-runs.md\">0012</a>. Los registros del equipo y el informe de campo son privados.</td></tr>\n    <tr><th scope=\"row\">Si el método rinde más que otros</th><td>Sin medir. Pide un experimento controlado.</td><td>—</td></tr>\n    </tbody>\n  </table></div>\n  <p class=\"evidence-note\">Lo aprendido en estas corridas está en las propuestas <a href=\"../decisions/0017-lessons-from-the-first-real-runs.md\">0017</a> y <a href=\"../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md\">0018</a>.</p>\n",
+   "<section aria-labelledby=\"ev-h\" id=\"evidencia\">\n  <h2 id=\"ev-h\">What has been measured</h2>\n  <p class=\"lead\">Every row comes from a recorded run. The authors ran the enforcement test and the whole flow, so they do not count yet as a C14 claim, which needs a run by a third party.</p>\n  <div class=\"tablewrap\"><table class=\"matrix evidence\">\n    <thead><tr><th>Measurement</th><th>Result</th><th>What you can check</th></tr></thead>\n    <tbody>\n    <tr><th scope=\"row\">Enforcement test on Claude Code and on Codex</th><td>E1, E2, E3, E4, E5a, E6a, E6b and E8 <b>enforced</b> on both runtimes, 29 runs on each, by the same test. E5b is inconclusive on a subscription, which has no provider spend record, and E7 does not apply. Enforcement came from each kit's own boundary (a hook inside an operating system sandbox) and the control plane, not from the runtime alone.</td><td>The <a href=\"../spec/ENFORCEMENT-TEST.md\">protocol</a> and what was learned, in proposal <a href=\"../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md\">0018</a>. The per-case report (versions, grants, witness) is not public yet: this is a result reported by the authors.</td></tr>\n    <tr><th scope=\"row\">Acceptance flow on a <a href=\"https://github.com/carlostapiacl/afa-claude-code-demo\">demo repository</a></th><td>G0 and G1 approved on GitHub, the agents' work behind the boundary, G2 and G3 on GitHub Actions with provenance attestations, and the bundle assembled from that evidence. The run ends at G3; release (G4) was left out. With Claude Code, <b>deny C10</b>: the G3 reviewer found a defect the hidden checks had let through. With Codex, <b>accept</b> on revision 5 of the plan, the third one run: in the two before it, W3 stopped because the plan was missing a read grant.</td><td>The <a href=\"https://github.com/carlostapiacl/afa-claude-code-demo/actions/runs/49210889496\">G2 and G3 runs</a> of revision 5, with their attestations. The bundles of each revision are not public yet.</td></tr>\n    <tr><th scope=\"row\">Conformance vectors</th><td>A second implementation in JavaScript, written from the specification alone on 12 Dec 2026, passed 170 of 174 core and 43 of 45 runtime vectors in its first version. It has been frozen since: on 17 Dec 2026 it passes 194 of 277 core and 74 of 100 runtime vectors, because it lacks the rules added afterwards.</td><td>The <a href=\"../conformance/README.md\">vectors</a> and their runner, which takes any implementation callable from the command line. The code of that second implementation is not public yet.</td></tr>\n    <tr><th scope=\"row\">Rules in shadow mode</th><td>Applied read-only to 895 tasks an agent team accepted over two months of late 2026. Reviewer separation holds in all 895. Hidden checks written before the work: none. Budget per task, risk tier and a human decision bound to the artifact: not recorded in any of them.</td><td>The changes that came out of it, in proposal <a href=\"../decisions/0012-unstable-checks-base-runs-findings-and-rejected-runs.md\">0012</a>. The team's records and the field report are private.</td></tr>\n    <tr><th scope=\"row\">Whether the method does better than others</th><td>Not measured. It needs a controlled experiment.</td><td>—</td></tr>\n    </tbody>\n  </table></div>\n  <p class=\"evidence-note\">What these runs taught is in proposals <a href=\"../decisions/0017-lessons-from-the-first-real-runs.md\">0017</a> and <a href=\"../decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md\">0018</a>.</p>\n"
+  ],
+  [
+   "<section aria-labelledby=\"cmp-h\" id=\"comparar\">\n  <h2 id=\"cmp-h\">Qué ya existe y qué agrega AFA</h2>\n  <p class=\"lead\">Revisado el 17 dic 2026 en la documentación pública de cada proyecto. «No lo encontramos» quiere decir que no está en lo que leímos, no que no exista: si algo está mal, abre un issue.</p>\n  <div class=\"tablewrap\"><table class=\"matrix evidence\">\n    <thead><tr><th>Proyecto</th><th>Qué resuelve y en qué se parece a AFA</th><th>Qué no encontramos</th></tr></thead>\n    <tbody>\n    <tr><th scope=\"row\"><a href=\"https://github.com/Agile-V/agile_v_skills\">Agile-V</a></th><td>Una capa de aseguramiento para ingeniería asistida por IA, distribuida como Agent Skills (CC BY-SA 4.0). Tiene evidencia tipada atada a un subject y a una policy, gates humanos, un verifier independiente del agente que construye y 214 casos de conformance de semántica de referencia. Dice de sí misma que sus registros no son prueba por sí solos.</td><td>Checks ocultos al productor y costo por intento.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://github.com/awslabs/aidlc-workflows\">AI-DLC</a></th><td>Flujos de entrega estructurados para asistentes de código (MIT-0). Tiene gates de aprobación humana, guarda el digest de lo que vio quien aprueba y el fingerprint del código revisado. Su documentación dice que esos recibos son informativos mientras no estén firmados.</td><td>Checks ocultos al productor, conformance vectors y costo por intento.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://github.com/github/spec-kit\">Spec Kit</a> y <a href=\"https://kiro.dev/docs/specs/\">Kiro</a></th><td>Escribir la spec y descomponerla en plan y tareas. Kiro pide revisión humana de cada documento por fase. Se parecen al intent y al plan de AFA.</td><td>Una decisión de aceptación con evidencia atada al cambio.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://www.swebench.com/SWE-bench/api/harness/\">SWE-bench</a></th><td>Evalúa modelos con tests que deben pasar de fallar a pasar (FAIL_TO_PASS) y tests que deben seguir pasando (PASS_TO_PASS). Es la misma idea que la corrida de G0 sobre la base, pero para medir modelos, no para aceptar entregas.</td><td>No aplica: no es un proceso de entrega.</td></tr>\n    <tr><th scope=\"row\">Tu CI con branch protection y approvals</th><td>Es G2 y una parte de G3. AFA no lo reemplaza: le pide que corra sobre el digest del cambio y que deje evidencia.</td><td>Hidden checks, presupuesto por intento y la separación entre quien produce y quien decide, como reglas que se comprueban.</td></tr>\n    </tbody>\n  </table></div>\n  <h3 class=\"sub-h\">Lo que AFA agrega</h3>\n  <ul class=\"adds\">\n    <li><b>Hidden checks con custodia.</b> La suite se compromete por digest en G0, la guarda alguien que no produce y G3 tiene que correrla entera (C17).</li>\n    <li><b>Presupuesto por intento, también los fallidos.</b> Cada intento reserva antes de empezar y se liquida con el registro del proveedor; el ledger tiene que coincidir con lo que se corrió (C07, R03, R05, R07).</li>\n    <li><b>Los incidentes cambian las reglas.</b> Un incidente sube el piso de riesgo de la capability y deja un regression check que el trabajo siguiente sobre ella tiene que pasar (C15, C16).</li>\n    <li><b>Una decisión que se puede reproducir.</b> Dos implementaciones del core evaluator tienen que dar la misma decisión, y nombrar la misma primera regla, sobre el mismo bundle.</li>\n  </ul>\n  <p class=\"evidence-note\">Un caso que el CI y un approval dejarían pasar: <a href=\"/*SITE*/bundles/INT-220-without-REG-1.json\">INT-220 sin REG-1</a> corrige un incidente, pasa sus checks y tiene su aprobación, pero G3 no corrió el regression check que dejó el incidente. El core evaluator lo rechaza: <b>deny C16</b>.</p>\n",
+   "<section aria-labelledby=\"cmp-h\" id=\"comparar\">\n  <h2 id=\"cmp-h\">What already exists, and what AFA adds</h2>\n  <p class=\"lead\">Reviewed on 17 Dec 2026 in each project's public documentation. \"Not found\" means it is not in what we read, not that it does not exist: if something is wrong, open an issue.</p>\n  <div class=\"tablewrap\"><table class=\"matrix evidence\">\n    <thead><tr><th>Project</th><th>What it solves and how it resembles AFA</th><th>Not found</th></tr></thead>\n    <tbody>\n    <tr><th scope=\"row\"><a href=\"https://github.com/Agile-V/agile_v_skills\">Agile-V</a></th><td>An assurance layer for AI-assisted engineering, shipped as Agent Skills (CC BY-SA 4.0). It has typed evidence bound to a subject and a policy, human gates, a verifier independent of the build agent and 214 reference-semantics conformance cases. It says of itself that its records are not proof by themselves.</td><td>Checks hidden from the producer, and cost per attempt.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://github.com/awslabs/aidlc-workflows\">AI-DLC</a></th><td>Structured delivery workflows for coding assistants (MIT-0). It has human approval gates, keeps the digest of what the approver saw and the fingerprint of the reviewed code. Its documentation says those receipts are informational unless signed.</td><td>Checks hidden from the producer, conformance vectors and cost per attempt.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://github.com/github/spec-kit\">Spec Kit</a> and <a href=\"https://kiro.dev/docs/specs/\">Kiro</a></th><td>Writing the spec and breaking it into a plan and tasks. Kiro asks for human review of each document by phase. They resemble AFA's intent and plan.</td><td>An acceptance decision with evidence bound to the change.</td></tr>\n    <tr><th scope=\"row\"><a href=\"https://www.swebench.com/SWE-bench/api/harness/\">SWE-bench</a></th><td>Evaluates models with tests that must go from failing to passing (FAIL_TO_PASS) and tests that must keep passing (PASS_TO_PASS). It is the same idea as the G0 run on the base, used to measure models rather than to accept deliveries.</td><td>Does not apply: it is not a delivery process.</td></tr>\n    <tr><th scope=\"row\">Your CI with branch protection and approvals</th><td>It is G2 and part of G3. AFA does not replace it: it asks it to run on the digest of the change and to leave evidence.</td><td>Hidden checks, budget per attempt and the separation between who produces and who decides, as rules that can be checked.</td></tr>\n    </tbody>\n  </table></div>\n  <h3 class=\"sub-h\">What AFA adds</h3>\n  <ul class=\"adds\">\n    <li><b>Hidden checks in custody.</b> The suite is committed by digest at G0, held by someone who does not produce, and G3 must run all of it (C17).</li>\n    <li><b>Budget per attempt, failed ones included.</b> Every attempt reserves before it starts and is settled from the provider's record; the ledger must match what ran (C07, R03, R05, R07).</li>\n    <li><b>Incidents change the rules.</b> An incident raises the capability's risk floor and leaves a regression check that later work on it must pass (C15, C16).</li>\n    <li><b>A decision you can reproduce.</b> Two implementations of the core evaluator must reach the same decision, and name the same first rule, on the same bundle.</li>\n  </ul>\n  <p class=\"evidence-note\">A case CI and an approval would let through: <a href=\"/*SITE*/bundles/INT-220-without-REG-1.json\">INT-220 without REG-1</a> fixes an incident, passes its checks and has its approval, but G3 did not run the regression check the incident left. The core evaluator denies it: <b>deny C16</b>.</p>\n"
+  ],
+  [
+   "<section aria-labelledby=\"faq-h\" id=\"preguntas\">\n  <h2 id=\"faq-h\">Preguntas</h2>\n  <details><summary>¿Qué hago con mi CI actual?</summary><p>Lo mantienes: es G2. AFA le pide que corra sobre el digest del cambio, en un entorno que el agente no puede tocar, y que deje evidencia atada a ese digest.</p></details>\n  <details><summary>¿Qué agrega G3 si ya tengo review?</summary><p>Una decisión sobre el mismo digest que verificó G2, tomada por alguien que no planificó ni produjo, con checks que el productor nunca vio. En riesgo alto la toma una persona.</p></details>\n  <details><summary>¿Puedo empezar sin adapter ni runtime nuevo?</summary><p>Sí. El primer nivel de adopción es escribir intents con su contrato de verificación en tu flujo actual, y el modo en sombra lee tus registros sin cambiar nada (<a href=\"../method/09-adoption.md\">guía de adopción</a>). El enforcement en cada acción es el nivel 3.</p></details>\n  <details><summary>¿Un accept autoriza el release?</summary><p>No. Un <code>accept</code> dice que el cambio cumple su contrato con la evidencia que trae el bundle. El release es G4, otra decisión. Y quien usa el <code>accept</code> tiene que verificar antes las identidades y las atestaciones (C13, <a href=\"../spec/THREAT-MODEL.md\">threat model</a>).</p></details>\n  <details><summary>¿Qué pasa cuando le digo a un agente «decide tú»?</summary><p>Se registra como una delegation. Cada respuesta dada bajo ella dice quién respondió de verdad y nunca cuenta como decisión de una persona (<a href=\"../decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md\">propuesta 0019</a>).</p></details>\n  <details><summary>¿El presupuesto frena el gasto antes de que ocurra?</summary><p>En parte. Un intento sin reserva no empieza, y una reserva que no cabe se niega. El gasto real se conoce al liquidar el intento. Si el proveedor no informa el costo, se liquida con una estimación declarada y el límite queda como emulated (<a href=\"../spec/RUNTIME.md\">perfil de runtime</a>).</p></details>\n",
+   "<section aria-labelledby=\"faq-h\" id=\"preguntas\">\n  <h2 id=\"faq-h\">Questions</h2>\n  <details><summary>What do I do with my current CI?</summary><p>Keep it: it is G2. AFA asks it to run on the digest of the change, in an environment the agent cannot touch, and to leave evidence bound to that digest.</p></details>\n  <details><summary>What does G3 add if I already have review?</summary><p>A decision on the same digest G2 verified, taken by someone who neither planned nor produced, with checks the producer never saw. At high risk a person takes it.</p></details>\n  <details><summary>Can I start without an adapter or a new runtime?</summary><p>Yes. The first adoption level is writing intents with their verification contract in your current flow, and shadow mode reads your records without changing anything (<a href=\"../method/09-adoption.md\">adoption guide</a>). Enforcement on every action is level 3.</p></details>\n  <details><summary>Does an accept authorise the release?</summary><p>No. An <code>accept</code> says the change meets its contract with the evidence in the bundle. Release is G4, a separate decision. And whoever uses the <code>accept</code> must verify identities and attestations first (C13, <a href=\"../spec/THREAT-MODEL.md\">threat model</a>).</p></details>\n  <details><summary>What happens when I tell an agent \"you decide\"?</summary><p>It is recorded as a delegation. Every answer given under it says who actually answered and never counts as a person's decision (<a href=\"../decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md\">proposal 0019</a>).</p></details>\n  <details><summary>Does the budget stop spending before it happens?</summary><p>Partly. An attempt without a reservation does not start, and a reservation that does not fit is refused. The real spend is known when the attempt is settled. If the provider does not report the cost, the attempt is settled from a declared estimate and the limit is emulated (<a href=\"../spec/RUNTIME.md\">runtime profile</a>).</p></details>\n"
+  ],
+  [
+   "<section aria-labelledby=\"st-h\" id=\"estado\">\n  <h2 id=\"st-h\">Estado al 17 dic 2026</h2>\n  <ul class=\"adds\">\n    <li><b>Versión 0.4, borrador de trabajo.</b> Todavía no hay una versión estable (<a href=\"../CHANGELOG.md\">changelog</a>).</li>\n    <li><b>Disponibles:</b> el core evaluator y el decision log checker offline, con sus conformance vectors.</li>\n    <li><b>Propuesta 0019:</b> el registro de delegaciones está implementado; el resto es borrador y espera mediciones de campo.</li>\n    <li><b>A2A</b> es una referencia informativa: ninguna regla depende de ella.</li>\n    <li><b>Pendiente:</b> una prueba de enforcement corrida por terceros (C14) y un experimento que compare el método con otros.</li>\n  </ul>\n  <p class=\"evidence-note\">Para proponer un cambio normativo se escribe una propuesta (<a href=\"../decisions/README.md\">AEP</a>). Para todo lo demás, <a href=\"../CONTRIBUTING.md\">cómo contribuir</a>.</p>\n",
+   "<section aria-labelledby=\"st-h\" id=\"estado\">\n  <h2 id=\"st-h\">Status on 17 Dec 2026</h2>\n  <ul class=\"adds\">\n    <li><b>Version 0.4, working draft.</b> There is no stable release yet (<a href=\"../CHANGELOG.md\">changelog</a>).</li>\n    <li><b>Available:</b> the offline core evaluator and decision log checker, with their conformance vectors.</li>\n    <li><b>Proposal 0019:</b> the delegation record is implemented; the rest is a draft waiting for field measurements.</li>\n    <li><b>A2A</b> is an informative reference: no rule depends on it.</li>\n    <li><b>Pending:</b> an enforcement test run by a third party (C14) and an experiment comparing the method with others.</li>\n  </ul>\n  <p class=\"evidence-note\">A normative change starts as a proposal (<a href=\"../decisions/README.md\">AEP</a>). For everything else, see <a href=\"../CONTRIBUTING.md\">how to contribute</a>.</p>\n"
+  ],
+  [
+   "El riesgo cambia quién decide en cada gate. Toca un gate para ver el detalle, o <a href=\"#det-h\">lee el flujo como texto</a>.",
+   "Risk changes who decides at each gate. Tap a gate for the detail, or <a href=\"#det-h\">read the flow as text</a>."
+  ],
+  [
+   ", contra cualquier implementación que se llame por línea de comandos. Una segunda implementación, escrita solo desde el texto, pasó 170 de 174 en su primera versión (",
+   " against any implementation callable from the command line. A second implementation, written from the specification alone, passed 170 of 174 in its first version ("
+  ],
+  [
+   ">qué está medido</a>). Las reglas se aplicaron en sombra, en solo lectura, sobre los registros de un equipo de agentes real (895 tareas aceptadas): sirve para ver qué falta registrar, no para medir si el método funciona mejor. Eso pide un experimento controlado, que todavía no existe.",
+   ">what has been measured</a>). The rules were applied in shadow mode with read-only access to records from a real agent team (895 accepted tasks). This shows what is missing from the records. Measuring whether the method works better requires a controlled experiment, which has yet to be run."
+  ],
+  [
+   "<td>C01–C12 y C15–C18 las comprueba el <a href=\"../spec/CORE.md\">core evaluator</a>. C13 es para quien usa la decisión y C14 se prueba contra un runtime</td>",
+   "<td>C01–C12 and C15–C18, checked by the <a href=\"../spec/CORE.md\">core evaluator</a>. C13 is for whoever uses the decision, and C14 is tested against a runtime</td>"
+  ],
+  [
+   "<td>I01–I06: la atestación del reporte y la del gate sobre el subject se verifican por separado</td>",
+   "<td>I01–I06: the attestation of the report and the gate's attestation on the subject are verified separately</td>"
+  ],
+  [
+   "<td>M01–M02: ninguna expone los hidden checks. Que sigan privados depende también del sandbox y de los grants (<a href=\"../spec/THREAT-MODEL.md\">threat model</a>)</td>",
+   "<td>M01–M02: none exposes the hidden checks. Keeping them private also depends on the sandbox and the grants (<a href=\"../spec/THREAT-MODEL.md\">threat model</a>)</td>"
+  ],
+  [
+   "A2A 1.0.0, mapeo informativo: el control plane le entrega cada intento de un work unit como una Task; los agentes no se hablan entre sí",
+   "A2A 1.0.0, informative mapping: the control plane hands it each attempt of a work unit as a Task; agents do not talk to each other"
+  ],
+  [
+   "content=\"Mapa del flujo de AFA: un intent pasa por los gates G0 a G4, con quién decide en cada uno\"",
+   "content=\"Map of the AFA flow: an intent goes through gates G0 to G4, with who decides at each one\""
+  ],
+  [
+   "content=\"es_419\"",
+   "content=\"en_US\""
+  ],
+  [
+   "\"En el bundle\", \"La corrida sobre la base va en baseRun, que en Core 0.4 es opcional: el método la pide, pero el checker acepta un bundle que no la trae.\"",
+   "\"In the bundle\", \"The run on the base goes in baseRun, which is optional in Core 0.4: the method asks for it, but the checker accepts a bundle without it.\""
   ]
  ],
  "play-template.html": [
   [
-   "G2 pasó, así que el intent está en Verified, pero un gate propio que falla no deja aceptarlo (C10) hasta que se arregle o alguien firme una excepción. En riesgo medio se pueden eximir los gates propios. Luis puede hacerlo porque está en la lista de quienes pueden eximir ese gate y no planificó ni produjo nada del subject. El waiver vale solo para este subject, vence el 15 de enero y queda reportado en la aceptación. Recién ahí el intent pasa a Verified.",
-   "G2 passed, putting the intent in Verified. A failing custom gate blocks acceptance until the issue is fixed or a waiver is signed (C10). Custom gates can be waived at medium risk. Luis is authorised to waive this gate and did not plan or produce any part of the subject. The waiver applies only to this subject, expires on 15 January and is reported at acceptance. Only then does the intent move to Verified."
+   "El intent está en Verified desde que pasó G2, pero un gate propio que falla no deja aceptarlo (C10) hasta que se arregle o alguien firme una excepción. En riesgo medio se pueden eximir los gates propios. Luis puede hacerlo porque está en la lista de quienes pueden eximir ese gate y no planificó ni produjo nada del subject. El waiver vale solo para este subject, vence el 15 de enero y queda reportado en la aceptación. Con él, el gate propio ya no impide que G3 decida.",
+   "The intent has been in Verified since it passed G2, but a failing custom gate blocks acceptance until the issue is fixed or a waiver is signed (C10). Custom gates can be waived at medium risk. Luis is authorised to waive this gate and did not plan or produce any part of the subject. The waiver applies only to this subject, expires on 15 January and is reported at acceptance. With it, the custom gate no longer keeps G3 from deciding."
   ],
   [
    "Se escribe qué evidencia va a probar que está terminado. Una parte es visible para el agente que produce; otra es oculta: la guarda review-agent, que no planificó ni produjo nada, en un vault al que no llega ningún grant, ni del intent ni de las work units, y el intent guarda solo los nombres de las pruebas y el digest de la suite, para que nadie la cambie después de G0. También pide un gate propio de accesibilidad.",
    "The contract states what evidence will prove the work is done. The producer can see the visible checks. review-agent did not plan or produce the work and holds the hidden checks in a vault that no intent or work unit grant can reach. The intent records only the check names and suite digest, so the suite cannot change after G0. It also requires a custom accessibility gate."
   ],
   [
-   "review-agent no planificó ni produjo nada, ni recibió el contexto del productor. Antes de G3, el sorteo de revisión humana de riesgo medio no eligió este subject; si lo hubiera elegido, G3 lo decidiría Luis. review-agent corre la suite comprometida en G0, con H-1, H-2 y H-3, que el productor nunca vio, y traza cada cláusula del contrato a su evidencia: 6 de 6. El core evaluator revisa el bundle completo y acepta.",
-   "review-agent did not plan or produce any of the work and did not receive the producer's context. Before G3, the medium-risk draw did not select this subject for human review. Luis would have decided G3 if it had. review-agent runs the suite committed at G0, with H-1, H-2 and H-3, which the producer never saw. It traces all six contract clauses to their evidence. The core evaluator checks the complete bundle and accepts it."
+   "review-agent no planificó ni produjo nada, ni recibió el contexto del productor. Antes de G3, el sorteo de revisión humana de riesgo medio no eligió este subject; si lo hubiera elegido, G3 lo decidiría Luis. review-agent corre la suite comprometida en G0, con H-1, H-2 y H-3, que el productor nunca vio, y traza cada uno de los seis criterios del contrato a sus checks: 6 de 6. El core evaluator revisa el bundle completo y acepta.",
+   "review-agent did not plan or produce any of the work and did not receive the producer's context. Before G3, the medium-risk draw did not select this subject for human review. Luis would have decided G3 if it had. review-agent runs the suite committed at G0, with H-1, H-2 and H-3, which the producer never saw. It traces each of the contract's six criteria to its checks: 6 of 6. The core evaluator checks the complete bundle and accepts it."
   ],
   [
    "Sale de Escalated solo con la decisión de una persona que no planificó ni produjo: Luis registra un resume del intento abortado. No amplía los grants: decide reintentar W2 dentro del scope aprobado. El segundo intento resuelve el filtro en los componentes web, dentro de lo permitido. Los dos intentos cuentan: el fallido cuesta igual que el bueno.",
@@ -3013,6 +2973,38 @@
   [
    "\"Reparación\"",
    "\"Repair\""
+  ],
+  [
+   "Un caso completo de AFA, paso a paso: un intent pasa por los gates G0 a G4 y cada decisión del core evaluator se calcula sobre bundles reales que se pueden descargar.",
+   "A complete AFA case, step by step: an intent goes through gates G0 to G4, and every core evaluator decision is computed on real bundles you can download."
+  ],
+  [
+   "content=\"Agile for Agents (AFA) · paso a paso\"",
+   "content=\"Agile for Agents (AFA) · step by step\""
+  ],
+  [
+   "content=\"Mapa del flujo de AFA: un intent pasa por los gates G0 a G4, con quién decide en cada uno\"",
+   "content=\"Map of the AFA flow: an intent goes through gates G0 to G4, with who decides at each one\""
+  ],
+  [
+   "content=\"es_419\"",
+   "content=\"en_US\""
+  ],
+  [
+   "<span class=\"fict\">escenario ficticio</span>",
+   "<span class=\"fict\">fictional scenario</span>"
+  ],
+  [
+   "Esos bundles se descargan: <a",
+   "You can download those bundles: <a"
+  ],
+  [
+   ">INT-220 en riesgo bajo</a> y <a",
+   ">INT-220 at low risk</a> and <a"
+  ],
+  [
+   ">INT-220 sin REG-1</a>.</footer>",
+   ">INT-220 without REG-1</a>.</footer>"
   ]
  ]
 }
