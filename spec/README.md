@@ -54,7 +54,15 @@ as shown here.
 | [JSON Lines](https://jsonlines.org/) | The decision log: one JSON object per line, UTF-8 (a community convention, not an RFC) |
 | [in-toto Attestation Framework v1](https://github.com/in-toto/attestation/tree/main/spec/v1), [DSSE](https://github.com/secure-systems-lab/dsse) | In-toto binding |
 | [OpenTelemetry logs data model and OTLP](https://opentelemetry.io/docs/specs/otel/) | OpenTelemetry binding |
-| [AGENTS.md](https://agents.md/), [Agent Skills](https://agentskills.io/specification), [MCP 2026-07-28](https://modelcontextprotocol.io/specification), [A2A 1.0.0](https://a2a-protocol.org/latest/specification/) | AAIF binding |
+| [AGENTS.md](https://agents.md/), [Agent Skills](https://agentskills.io/specification), [MCP 2026-07-28](https://modelcontextprotocol.io/specification) | AAIF binding, normative rows |
+
+## Informative references
+
+Mapped in a binding but never required: no rule of this specification depends on them.
+
+| Reference | Used for |
+|---|---|
+| [A2A 1.0.0](https://a2a-protocol.org/latest/specification/) | AAIF binding: how a control plane dispatches a work unit attempt to an agent it reaches over A2A |
 
 ## Conformance classes
 

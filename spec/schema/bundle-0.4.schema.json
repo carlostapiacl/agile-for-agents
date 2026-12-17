@@ -609,7 +609,7 @@
     },
     "decisions": {
       "type": "array",
-      "description": "Optional (AEP 0014): decisions people took during the work, with who, when, a digest of what they saw and what each covers. Absent means none",
+      "description": "Optional (AEP 0014, 0019): decisions taken during the work, with who, when, a digest of what they saw and what each covers. Without `under`, `by` is a person; with `under`, the answer was given under that delegation and never counts as a person's decision. Absent means none",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -644,6 +644,61 @@
             "$ref": "#/$defs/text"
           },
           "answer": {
+            "$ref": "#/$defs/text"
+          },
+          "saw": {
+            "$ref": "#/$defs/digest"
+          },
+          "appliesTo": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/ids"
+              },
+              {
+                "minItems": 1
+              }
+            ]
+          },
+          "under": {
+            "$ref": "#/$defs/id",
+            "description": "Optional (AEP 0019): the delegation this answer was given under"
+          }
+        }
+      }
+    },
+    "delegations": {
+      "type": "array",
+      "description": "Optional (AEP 0019): scopes of questions a person handed to someone else, with when, what they saw and their instruction. Absent means none",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "intentId",
+          "revision",
+          "by",
+          "at",
+          "instruction",
+          "saw",
+          "appliesTo"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "intentId": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "$ref": "#/$defs/positive"
+          },
+          "by": {
+            "$ref": "#/$defs/principal"
+          },
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "instruction": {
             "$ref": "#/$defs/text"
           },
           "saw": {

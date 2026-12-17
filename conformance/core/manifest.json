@@ -782,6 +782,193 @@
   }
  },
  {
+  "id": "AEP0019Delegations.test_absent_delegations_change_nothing",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_absent_delegations_change_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_agent_answer_without_delegation",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_agent_answer_without_delegation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_answer_before_the_delegation",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_answer_before_the_delegation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_answer_by_the_delegating_person",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_answer_by_the_delegating_person.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_answer_outside_the_delegated_scope",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_answer_outside_the_delegated_scope.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_answer_under_an_unknown_delegation",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_answer_under_an_unknown_delegation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegated_answer_by_a_contributor",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegated_answer_by_a_contributor.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegated_answer_by_an_agent_accepts",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegated_answer_by_an_agent_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_alone_accepts",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_alone_accepts.bundle.json"
+  ],
+  "expect": {
+   "decision": "accept"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_and_decision_share_an_id",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_and_decision_share_an_id.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_applies_to_an_unknown_unit",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_applies_to_an_unknown_unit.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_applies_to_nothing",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_applies_to_nothing.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_by_a_contributor",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_by_a_contributor.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_by_an_agent",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_by_an_agent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_dated_after_the_evaluation",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_dated_after_the_evaluation.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_has_unknown_field",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_has_unknown_field.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_of_another_intent",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_of_another_intent.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_with_empty_instruction",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_with_empty_instruction.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C11"
+  }
+ },
+ {
+  "id": "AEP0019Delegations.test_delegation_without_what_was_seen",
+  "inputs": [
+   "inputs/AEP0019Delegations.test_delegation_without_what_was_seen.bundle.json"
+  ],
+  "expect": {
+   "decision": "deny",
+   "requirement": "C01"
+  }
+ },
+ {
   "id": "C01Format.test_bad_time",
   "inputs": [
    "inputs/C01Format.test_bad_time.bundle.json"

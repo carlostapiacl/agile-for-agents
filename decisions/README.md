@@ -49,3 +49,4 @@ for review. Number and title stay for life; a later change is a new proposal tha
 | [0016](0016-second-review-of-the-field-review-aeps.md) | Fixes from the review of AEP 0013 to 0015 | Accepted (2026-12-12) |
 | [0017](0017-lessons-from-the-first-real-runs.md) | Lessons from the first real runs: refused requests, estimated costs, inputs, the boundary | Accepted (2026-12-13) |
 | [0018](0018-lessons-from-the-enforcement-test-and-the-first-flow.md) | Lessons from the first enforcement test and the first whole flow, on Claude Code and Codex | Accepted (2026-12-14) |
+| [0019](0019-gates-that-cannot-decide-escalations-and-delegation.md) | Gates that cannot decide, escalations, and delegated answers: a week with one owner | Draft (2026-12-14); point 3 implemented |

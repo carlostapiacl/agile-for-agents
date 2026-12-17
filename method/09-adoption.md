@@ -47,6 +47,8 @@ From running gates with agents in practice ([AEP 0010](../decisions/0010-discrim
   everywhere; the bundle's `decisions` record only the answers that apply to its work units and gates,
   a wider one is policy) and consult them before escalating the same question again; ask again only on new data.
   Keep what the person was shown with each answer: without it, nobody can later tell what they approved.
+  When the person says "you decide", record a delegation and let the answers name it: an agent's answer
+  recorded as the person's makes the log claim a judgement nobody made.
 - **Amend, do not reinterpret.** When a planner finds a contract clause a person wrote cannot hold, it
   proposes a new wording with its reason and the person accepts or rejects it; a planner never
   rewrites the clause silently.

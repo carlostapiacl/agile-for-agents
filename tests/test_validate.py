@@ -952,6 +952,96 @@ class AEP0014HumanDecisions(Base):
         self.deny(LOW, lambda b: self.decision(b, appliesTo=["W9"]), "C11")
 
 
+
+class AEP0019Delegations(Base):
+    """A person hands a scope of questions to someone else; answers given under it are recorded as delegated."""
+
+    decision = AEP0014HumanDecisions.decision
+
+    def delegation(self, b, **over):
+        g = {"id": "DL-1", "intentId": b["intent"]["id"], "revision": b["intent"]["revision"], "by": "ana",
+             "at": "2026-12-10T09:00:00Z", "instruction": "Answer the export questions on W2; I review them on Friday",
+             "saw": "sha256:" + "f" * 64, "appliesTo": ["W2"]}
+        g.update(over)
+        b.setdefault("delegations", []).append(g)
+        return g
+
+    def delegated(self, b, gover=None, **over):
+        self.delegation(b, **(gover or {}))
+        return self.decision(b, by="review-agent", under="DL-1", **over)
+
+    def test_absent_delegations_change_nothing(self):
+        self.accept(LOW, lambda b: b.update(delegations=[]))
+
+    def test_delegation_alone_accepts(self):
+        self.accept(LOW, lambda b: self.delegation(b))
+
+    def test_delegated_answer_by_an_agent_accepts(self):
+        self.accept(LOW, lambda b: self.delegated(b))
+
+    def test_agent_answer_without_delegation(self):
+        self.deny(LOW, lambda b: self.decision(b, by="review-agent"), "C11")
+
+    def test_answer_under_an_unknown_delegation(self):
+        self.deny(LOW, lambda b: self.decision(b, by="review-agent", under="DL-9"), "C11")
+
+    def test_answer_outside_the_delegated_scope(self):
+        self.deny(LOW, lambda b: self.delegated(b, appliesTo=["W2", "W1"]), "C11")
+
+    def test_answer_before_the_delegation(self):
+        self.deny(LOW, lambda b: self.delegated(b, at="2026-12-10T08:00:00Z"), "C11")
+
+    def test_answer_by_the_delegating_person(self):
+        def change(b):
+            self.delegation(b)
+            self.decision(b, under="DL-1")
+        self.deny(LOW, change, "C11")
+
+    def test_delegated_answer_by_a_contributor(self):
+        def change(b):
+            b["principals"].append({"id": "helper", "kind": "agent"})
+            b["workUnits"][1]["producer"] = "helper"
+            self.delegation(b)
+            self.decision(b, by="helper", under="DL-1")
+        self.deny(LOW, change, "C11")
+
+    def test_delegation_by_an_agent(self):
+        self.deny(LOW, lambda b: self.delegated(b, gover={"by": "review-agent"}), "C11")
+
+    def test_delegation_by_a_contributor(self):
+        def change(b):
+            b["principals"].append({"id": "bea", "kind": "person"})
+            b["workUnits"][1]["producer"] = "bea"
+            self.delegation(b, by="bea")
+        self.deny(LOW, change, "C11")
+
+    def test_delegation_without_what_was_seen(self):
+        self.deny(LOW, lambda b: self.delegation(b).pop("saw"), "C01")
+
+    def test_delegation_with_empty_instruction(self):
+        self.deny(LOW, lambda b: self.delegation(b, instruction=" "), "C11")
+
+    def test_delegation_applies_to_nothing(self):
+        self.deny(LOW, lambda b: self.delegation(b, appliesTo=[]), "C11")
+
+    def test_delegation_applies_to_an_unknown_unit(self):
+        self.deny(LOW, lambda b: self.delegation(b, appliesTo=["W9"]), "C11")
+
+    def test_delegation_of_another_intent(self):
+        self.deny(LOW, lambda b: self.delegation(b, intentId="INT-999"), "C11")
+
+    def test_delegation_dated_after_the_evaluation(self):
+        self.deny(LOW, lambda b: self.delegation(b, at="2026-12-12T00:00:00Z"), "C11")
+
+    def test_delegation_and_decision_share_an_id(self):
+        def change(b):
+            self.delegation(b, id="D-1")
+            self.decision(b)
+        self.deny(LOW, change, "C11")
+
+    def test_delegation_has_unknown_field(self):
+        self.deny(LOW, lambda b: self.delegation(b, channel="chat"), "C01")
+
 class AEP0015CriteriaTrace(Base):
     """Each acceptance criterion names the checks that prove it; the intent commits its wording."""
 

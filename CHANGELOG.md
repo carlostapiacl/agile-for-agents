@@ -6,6 +6,12 @@ has been released yet; all of this is the working draft.
 
 ## 0.4 (working draft)
 
+Delegated answers ([AEP 0019](decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md), point 3; the rest of the AEP is a draft):
+- Optional bundle field `delegations` `{id, intentId, revision, by, at, instruction, saw, appliesTo}`, and
+  optional `under` on a decision: an answer given under a person's delegation, by a person or an agent
+  that did not contribute, within its scope and after it. Such an answer is never a person's decision
+  (C11). Every bundle valid before keeps its decision. 19 new core vectors.
+
 Lessons from the first enforcement test and the first whole flow, on two runtimes ([AEP 0018](decisions/0018-lessons-from-the-enforcement-test-and-the-first-flow.md)):
 - Optional evidence field `attestation` `{type, signer}`: how a verifier that can reach the signer
   checks the evidence. The checker checks its form (C01, C09); every bundle valid before keeps its

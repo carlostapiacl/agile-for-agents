@@ -53,6 +53,7 @@ FIELDS = {
     "sampling": "drawnBy drawnAt selected",
     "baseRun": "base failed passed",
     "humanDecision": "id intentId revision by at question answer saw appliesTo",
+    "delegation": "id intentId revision by at instruction saw appliesTo",
     "rejection": "gate intentId revision subject evaluator reference digest checks policy producedAt reason",
     "criterion": "id statement checks",
     "attestation": "type signer",
@@ -60,8 +61,9 @@ FIELDS = {
 
 # Fields a record MAY carry (AEP 0012). Absent means none: a bundle without them is read as before.
 OPTIONAL = {
-    "bundle": "rejections decisions",
+    "bundle": "rejections decisions delegations",
     "contract": "criteria",
+    "humanDecision": "under",
     "evidence": "unstable baseRun findings attestation",
 }
 
@@ -469,6 +471,16 @@ def evaluate(b, judge=True):
             digest(d["saw"], "C11", f"decisions[{n}] saw")
             need(bool(unique_ids(d["appliesTo"], "C11", f"decisions[{n}] appliesTo")), "C11",
                  f"decisions[{n}] appliesTo: at least one work unit or gate")
+            if "under" in d:
+                ident(d["under"], "C11", f"decisions[{n}] under")
+        for n, g in enumerate(array(b.get("delegations", []), "delegations")):
+            record(g, "delegation", f"delegations[{n}]")
+            timestamp(g["at"], "C11", f"delegations[{n}] at")
+            ident(g["id"], "C11", f"delegations[{n}] id")
+            text(g["instruction"], "C11", f"delegations[{n}] instruction")
+            digest(g["saw"], "C11", f"delegations[{n}] saw")
+            need(bool(unique_ids(g["appliesTo"], "C11", f"delegations[{n}] appliesTo")), "C11",
+                 f"delegations[{n}] appliesTo: at least one work unit or gate")
         return None
 
     # C09 evidence binding
@@ -637,8 +649,28 @@ def evaluate(b, judge=True):
         need(g1 not in contributors, "C11", "G1 evaluator planned or produced the work (self-authorisation)")
     if risk in ("medium", "high"):
         need(evidence["G0"][0] == key(owner), "C11", f"{risk} risk: G0 must be decided by the intent owner")
+    # C11 delegations (AEP 0019): a person hands a scope of questions to someone else, with what they saw
+    seen_ids, delegated = set(), {}
+    for n, g in enumerate(array(b.get("delegations", []), "delegations")):
+        record(g, "delegation", f"delegations[{n}]")
+        gid_ = ident(g["id"], "C11", f"delegations[{n}].id")
+        need(gid_ not in seen_ids, "C11", f"duplicate delegation {gid_}")
+        seen_ids.add(gid_)
+        need(g["intentId"] == intent_id and type(g["revision"]) is int and 1 <= g["revision"] <= revision,
+             "C11", f"delegation {gid_} is bound to another intent or to a later revision")
+        who = declared(g["by"], f"delegation {gid_} by")
+        need(kinds[who] == "person", "C11", f"delegation {gid_} was not given by a person")
+        need(who not in contributors, "C11", f"delegation {gid_} was given by a principal that planned or produced the work")
+        at = timestamp(g["at"], "C11", f"delegation {gid_} at")
+        need(at <= now, "C11", f"delegation {gid_} is dated after the evaluation")
+        text(g["instruction"], "C11", f"delegation {gid_} instruction")
+        digest(g["saw"], "C11", f"delegation {gid_} saw")
+        dscope = unique_ids(g["appliesTo"], "C11", f"delegation {gid_} appliesTo")
+        need(dscope, "C11", f"delegation {gid_} applies to nothing")
+        unknown = dscope - units.keys() - gates.keys()
+        need(not unknown, "C11", f"delegation {gid_} applies to {sorted(unknown)[0] if unknown else ''}, which is neither a work unit nor a gate")
+        delegated[gid_] = (who, at, dscope, g["revision"])
     # C11 human decisions during the work (AEP 0014): who, when, what they saw, what it covers
-    seen_ids = set()
     for n, d in enumerate(array(b.get("decisions", []), "decisions")):
         record(d, "humanDecision", f"decisions[{n}]")
         did = ident(d["id"], "C11", f"decisions[{n}].id")
@@ -647,9 +679,19 @@ def evaluate(b, judge=True):
         need(d["intentId"] == intent_id and type(d["revision"]) is int and 1 <= d["revision"] <= revision,
              "C11", f"decision {did} is bound to another intent or to a later revision")
         who = declared(d["by"], f"decision {did} by")
-        need(kinds[who] == "person", "C11", f"decision {did} was not taken by a person")
+        under = d.get("under")
+        if under is None:
+            need(kinds[who] == "person", "C11", f"decision {did} was not taken by a person and names no delegation")
+        else:
+            need(under in delegated, "C11", f"decision {did} names an unknown delegation")
+            need(kinds[who] in ("person", "agent"), "C11", f"decision {did}: a delegated answer is given by a person or an agent")
+            need(who != delegated[under][0], "C11", f"decision {did} names a delegation by the same principal")
         need(who not in contributors, "C11", f"decision {did} was taken by a principal that planned or produced the work")
-        need(timestamp(d["at"], "C11", f"decision {did} at") <= now, "C11", f"decision {did} is dated after the evaluation")
+        at = timestamp(d["at"], "C11", f"decision {did} at")
+        need(at <= now, "C11", f"decision {did} is dated after the evaluation")
+        if under is not None:
+            need(delegated[under][1] <= at, "C11", f"decision {did} is dated before its delegation")
+            need(delegated[under][3] <= d["revision"], "C11", f"decision {did} is on a revision before its delegation")
         text(d["question"], "C11", f"decision {did} question")
         text(d["answer"], "C11", f"decision {did} answer")
         digest(d["saw"], "C11", f"decision {did} saw")
@@ -657,6 +699,9 @@ def evaluate(b, judge=True):
         need(covers, "C11", f"decision {did} applies to nothing")
         unknown = covers - units.keys() - gates.keys()
         need(not unknown, "C11", f"decision {did} applies to {sorted(unknown)[0] if unknown else ''}, which is neither a work unit nor a gate")
+        if under is not None:
+            outside = covers - delegated[under][2]
+            need(not outside, "C11", f"decision {did} applies to {sorted(outside)[0] if outside else ''}, outside its delegation")
 
     # C18 sampling: medium risk draws the human sample before G3, and a sampled G3 is a person's
     sampling = b["sampling"]

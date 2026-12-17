@@ -1137,8 +1137,8 @@
    "OpenTelemetry log records"
   ],
   [
-   "A2A 1.0.0, mapeo informativo",
-   "A2A 1.0.0, informative mapping"
+   "A2A 1.0.0, mapeo informativo: el control plane le entrega cada work unit como una Task; los agentes no se hablan entre sí",
+   "A2A 1.0.0, informative mapping: the control plane hands it each work unit as a Task; agents do not talk to each other"
   ],
   [
    "Automático si es reversible",
@@ -1209,8 +1209,8 @@
    "Producer tools"
   ],
   [
-   "Delegación entre agentes",
-   "Delegation between agents"
+   "Agente remoto",
+   "Remote agent"
   ],
   [
    "Parte de la Sprint Review",

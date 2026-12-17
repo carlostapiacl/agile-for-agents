@@ -29,6 +29,13 @@ grants, enforces guardrails at the action boundary, records the ledger and refus
 transitions. It is the only thing allowed to move an intent between states, and it does so only on
 the decision of an authorised principal.
 
+Agents do not coordinate with each other. A producer gets its assignment and its inputs from the
+control plane and hands its outputs back to it; what one work unit needs from another is declared in
+the plan as an input and an output, not asked for while the work runs. When something is missing, the
+work is Blocked; when an agent cannot decide, it escalates to a person ([lifecycle](03-lifecycle.md)).
+A protocol between agents, such as A2A, is only how the control plane reaches an agent it does not
+run itself ([AAIF binding](../spec/bindings/AAIF.md#a2a)).
+
 ## Separation rules
 
 A *contributor* is the planner or a producer of any work unit of the subject.
@@ -49,4 +56,7 @@ for the outcome, the approver for the plan and spend, the verifier for acceptanc
 authority for shipping, the operator for exceptions. If no person can be named for a decision, the
 decision cannot be taken. A decision a person takes while the work runs is recorded in the bundle's
 `decisions`: who, when, the question and answer, a digest of what they were shown, and the work units
-or gates it covers.
+or gates it covers. When a person hands a set of questions to someone else ("answer the export questions,
+I review them on Friday"), the hand-over is a `delegation`, and each answer given under it names it in
+`under`. The record then says who actually answered, and a delegated answer never stands where the method
+needs a person ([AEP 0019](../decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md)).

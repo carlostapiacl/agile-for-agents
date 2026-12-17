@@ -17,7 +17,7 @@ specification and AGENTS.md as published at agentskills.io and agents.md in Dece
 | Producer's assignment (visible intent, unit, grants) | **AGENTS.md** | Normative: one section per work unit, rendered by the control plane ([below](#agentsmd)) |
 | Procedures per role | **Agent Skills** | Normative: `afa-planner`, `afa-producer`, `afa-verifier` ([adapters/skills](../../adapters/skills/)) |
 | Producer ↔ control plane | **MCP** | Normative: three tools a control plane offers producers, and what it must not offer ([below](#mcp)) |
-| Planner, producer and verifier across vendors | **A2A** | Informative mapping of work unit attempts to tasks ([below](#a2a)) |
+| Control plane ↔ an agent it reaches remotely | **A2A** | Informative mapping of work unit attempts to tasks ([below](#a2a)); never agent to agent |
 | Action boundary, decision log (C14, R04) | **agentgateway**, **Agent Router** | Informative: a gateway in front of MCP and A2A traffic is where grants are enforced and the decision log written |
 | Sandbox; keeping the hidden suite away from producers (C17) | **OpenSandbox** | Informative: producers and the verifier run in separate sandboxes; the hidden scope is mounted only in the verifier's |
 | Coding agent runtime | **goose** (and any other runtime) | Informative: the adapter of a runtime declares what it enforces ([adapters](../ADAPTERS.md)) |
@@ -71,7 +71,9 @@ defines the tools, each with its `inputSchema` and `outputSchema`:
 
 ## A2A
 
-Informative. When planner, producers and verifier are agents reached over A2A:
+Informative. When the control plane reaches the planner, a producer or the verifier over A2A. The
+control plane stays the only counterpart of every agent: agents do not send each other tasks, and
+what one work unit needs from another goes through the plan's inputs and outputs ([roles](../../method/02-roles.md#control-plane)).
 
 | AFA | A2A 1.0.0 |
 |---|---|

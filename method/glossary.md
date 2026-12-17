@@ -13,6 +13,7 @@
 | Contributor | The planner or a producer of any work unit. A contributor never decides G0, G2 or G3, is never listed as a G2 or G3 evaluator, never holds the hidden checks and never approves a waiver on that work; the planner never decides G1, and from medium risk no contributor does |
 | Control | A rule the system enforces rather than the team agreeing to it: guardrails, risk tiers and floors, waivers, budget and attempt limits, separation rules |
 | Control plane | The system that keeps state, schedules, grants authority, enforces guardrails, writes the decision log and reconciles it with the ledger |
+| Delegation | A person handing a scope of questions to someone else. Answers given under it name it, and never count as the person's decision ([AEP 0019](../decisions/0019-gates-that-cannot-decide-escalations-and-delegation.md)) |
 | Decision log | Append-only record the control plane writes while work runs: the plan it runs, reservations, every action and its allow or deny, revocations, outcomes and settled costs ([runtime profile](../spec/RUNTIME.md)). Its records are *decision log events* (`open`, `reserve`, `start`, `action`, `refuse`, `revoke`, `end`, `settle`, `resume`) |
 | Enforcement test | Independent test of a runtime for C14: each case pairs an action the runtime must refuse with one it must allow, runs once without enforcement and once under the runtime, and is judged by a witness the runtime cannot write ([protocol](../spec/ENFORCEMENT-TEST.md)) |
 | Escalation | Handing a decision to a person because an agent may not or cannot make it |
